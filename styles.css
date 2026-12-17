@@ -1911,3 +1911,43 @@ div[id="upcoming"] {
     max-width: none;
   }
 }
+
+/* Ảnh sản phẩm thật + JAN + thu mua/lời-lỗ (deal thật) */
+.deal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.deal-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #5b6b62;
+}
+.deal-jan {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #eef5f1;
+  border: 1px solid #dcebe3;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.deal-buyback {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.profit-pos { color: #0a7d4f; }
+.profit-neg { color: #c0392b; }
+
+.pill-store-other {
+  background: #eef5f1;
+  color: #0a7d4f;
+  border: 1px solid #cfe6da;
+}

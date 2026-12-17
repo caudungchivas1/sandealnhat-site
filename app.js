@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DỮ LIỆU MẪU — Đặt ở đầu file để dễ thay bằng deal và lịch thật sau này
+   DỮ LIỆU DEAL — Đặt ở đầu file để dễ cập nhật deal thật
    Lưu ý: Mọi chuỗi ngày dùng định dạng ISO 8601 (+09:00 giờ Nhật Bản JST)
    để hệ thống tự tính chữ đếm ngược hạn chót.
    ========================================================================== */
@@ -7,6 +7,7 @@
 const CATEGORIES_DATA = [
   { id: "electronics", name: "Điện tử & máy ảnh", icon: "camera" },
   { id: "pc", name: "PC & phụ kiện", icon: "laptop" },
+  { id: "apps", name: "App & dịch vụ số", icon: "apps" },
   { id: "appliances", name: "Gia dụng", icon: "appliance" },
   { id: "living", name: "Đời sống & nhà ở", icon: "home" },
   { id: "beauty", name: "Làm đẹp", icon: "sparkle" },
@@ -17,203 +18,167 @@ const CATEGORIES_DATA = [
 
 const FEATURED_SLIDES_DATA = [
   {
-    id: "feat-1",
+    id: "feat-oisix-20261217",
+    store: "Oisix",
+    isNew: true,
+    isSample: false,
+    title: "Bộ dùng thử Oisix 16 món giảm 77% còn ¥1,980, miễn phí giao hàng",
+    description:
+      "Bộ thực phẩm dùng thử lần đầu của Oisix gồm 16 món trị giá ¥8,900, nay còn ¥1,980 đã gồm thuế và miễn phí giao hàng. Chỉ dành cho khách chưa từng đặt Oisix, mỗi hộ một lần, số lượng có hạn.",
+    deadline: "2026-12-24T10:00:00+09:00",
+    highlightNumber: "77%",
+    highlightUnit: "OFF",
+    highlightTag: "Thực phẩm",
+    highlightCaption: "¥1,980 cho 16 món trị giá ¥8,900, miễn phí giao hàng",
+    editorialNote: "Không hủy được sau khi đặt; chuẩn bị cơm và trứng để nấu kèm hai món Kit trong bộ.",
+    category: "food",
+    url: "https://www.oisix.com/otameshi/lp/domo13?hosid=630"
+  },
+  {
+    id: "feat-audible-20261217",
     store: "Amazon",
     isNew: true,
-    isSample: true,
-    title: "Tai nghe chống ồn không dây chụp tai ANC — giảm sâu dịp cuối năm",
+    isSample: false,
+    title: "Audible Premium 3 tháng ¥99/tháng, tặng thẻ quà tặng Amazon ¥500",
     description:
-      "Mức giá thấp hơn đáng kể so với mặt bằng 90 ngày gần nhất, giao trực tiếp từ kho Amazon và hỗ trợ hoàn trả tiêu chuẩn.",
-    deadline: "2026-12-19T23:59:00+09:00",
-    highlightNumber: "38%",
-    highlightUnit: "OFF",
-    highlightTag: "Điện tử & máy ảnh",
-    highlightCaption: "Giá mẫu sau giảm: ¥27,800 (giá cũ ¥44,800)",
-    editorialNote: "Kiểm tra coupon trên trang sản phẩm trước khi thanh toán.",
-    category: "electronics",
-    url: "#"
+      "Đăng ký Audible qua trang chiến dịch trước 23:59 ngày 23/12: ba tháng đầu chỉ ¥99/tháng và nhận thêm thẻ quà tặng Amazon ¥500 gửi qua email chậm nhất 31/01/2027. Từ tháng thứ tư tự động gia hạn ¥1,500/tháng, hủy bất cứ lúc nào.",
+    deadline: "2026-12-23T23:59:00+09:00",
+    highlightNumber: "¥500",
+    highlightUnit: "quà tặng",
+    highlightTag: "App & dịch vụ số",
+    highlightCaption: "3 tháng đầu ¥99/tháng thay vì ¥1,500",
+    editorialNote: "Áp dụng cho đối tượng đủ điều kiện của chiến dịch; không kết hợp được với dùng thử miễn phí 30 ngày.",
+    category: "apps",
+    url: "https://www.audible.co.jp/ep/AudibleCampaign_2026"
   },
   {
-    id: "feat-2",
-    store: "Rakuten",
-    isNew: true,
-    isSample: true,
-    title: "Nồi cơm điện cao tần IH 5.5 Go kèm hoàn điểm đợt Super DEAL",
-    description:
-      "Kết hợp giảm giá trực tiếp với tỷ lệ hoàn điểm Rakuten cao cho dòng gia dụng bếp phổ biến, phù hợp hộ gia đình 2–4 người.",
-    deadline: "2026-12-20T09:59:00+09:00",
-    highlightNumber: "42%",
-    highlightUnit: "OFF",
-    highlightTag: "Gia dụng",
-    highlightCaption: "Gồm giảm trực tiếp + ước tính điểm hoàn (mẫu)",
-    editorialNote: "Cần bấm nhận phiếu giảm giá cửa hàng trên trang Rakuten.",
-    category: "appliances",
-    url: "#"
-  },
-  {
-    id: "feat-3",
-    store: "Yahoo!",
-    isNew: true,
-    isSample: true,
-    title: "Ổ cứng SSD di động NVMe 2TB USB-C chống sốc cho công việc & du lịch",
-    description:
-      "Tốc độ đọc ghi cao, kích thước bỏ túi gọn nhẹ; mức ưu đãi tốt nhất khi kết hợp ngày tích điểm PayPay trong tuần.",
-    deadline: "2026-12-18T23:59:00+09:00",
-    highlightNumber: "31%",
-    highlightUnit: "OFF",
-    highlightTag: "PC & phụ kiện",
-    highlightCaption: "Giá mẫu: ¥19,980 + cộng thêm điểm PayPay",
-    editorialNote: "Kiểm tra điều kiện thanh toán PayPay để nhận đủ tỷ lệ điểm.",
-    category: "pc",
-    url: "#"
-  },
-  {
-    id: "feat-4",
+    id: "feat-music-20261217",
     store: "Amazon",
     isNew: true,
-    isSample: true,
-    title: "Combo bình giữ nhiệt Titanium 500ml & ly cắm trại siêu nhẹ",
+    isSample: false,
+    title: "Amazon Music Unlimited miễn phí 3 tháng đầu cho thành viên mới",
     description:
-      "Bộ đồ dã ngoại bền nhẹ, giữ nhiệt ổn định mùa đông; số lượng suất áp dụng mức giá ưu đãi có giới hạn theo từng đợt.",
-    deadline: "2026-12-22T23:59:00+09:00",
-    highlightNumber: "45%",
-    highlightUnit: "OFF",
-    highlightTag: "Ngoài trời & xe",
-    highlightCaption: "Giá mẫu sau giảm: ¥4,620 (giá cũ ¥8,400)",
-    editorialNote: "Áp dụng cho phiên bản màu bạc nhám & xanh rêu.",
-    category: "outdoor",
-    url: "#"
+      "Nghe nhạc không giới hạn với Amazon Music Unlimited: ba tháng đầu 0 yên cho đăng ký thành viên mới đến 11/01. Hết thời gian miễn phí, gói tự động gia hạn ¥1,180/tháng cho tới khi hủy.",
+    deadline: "2027-01-11T23:59:00+09:00",
+    highlightNumber: "3",
+    highlightUnit: "tháng 0¥",
+    highlightTag: "App & dịch vụ số",
+    highlightCaption: "Sau đó ¥1,180/tháng, hủy bất cứ lúc nào",
+    editorialNote: "Chỉ áp dụng cho đăng ký thành viên mới; đặt nhắc hủy trước khi hết 3 tháng nếu không muốn gia hạn.",
+    category: "apps",
+    url: "https://music.amazon.co.jp/"
   }
 ];
 
 const DEALS_DATA = [
   {
-    id: "deal-1",
-    store: "Amazon",
-    category: "electronics",
-    title: "Tai nghe chống ồn không dây chụp tai ANC Pin 40 giờ",
-    note: "Giá thấp hơn trung bình 3 tháng, phù hợp đi tàu điện và làm việc yên tĩnh.",
-    oldPrice: 44800,
-    newPrice: 27800,
-    discountPercent: 38,
-    deadline: "2026-12-19T23:59:00+09:00",
-    url: "#",
-    isSample: true,
-    illustration: "headphones"
-  },
-  {
-    id: "deal-2",
-    store: "Yahoo!",
-    category: "pc",
-    title: "Ổ cứng SSD di động NVMe 2TB USB-C 3.2 vỏ nhôm chống sốc",
-    note: "Kèm cáp USB-C sang C và A; đáng chú ý khi cộng thêm ưu đãi điểm PayPay.",
-    oldPrice: 28900,
-    newPrice: 19980,
-    discountPercent: 31,
-    deadline: "2026-12-18T23:59:00+09:00",
-    url: "#",
-    isSample: true,
-    illustration: "ssd"
-  },
-  {
-    id: "deal-3",
-    store: "Rakuten",
-    category: "appliances",
-    title: "Nồi cơm điện cao tần IH 5.5 Go lòng nồi dày phủ chống dính",
-    note: "Có chế độ nấu gạo lứt và giữ ấm 24 giờ; áp dụng thêm coupon giảm tại shop.",
-    oldPrice: 32500,
-    newPrice: 18850,
-    discountPercent: 42,
-    deadline: "2026-12-20T09:59:00+09:00",
-    url: "#",
-    isSample: true,
-    illustration: "ricecooker"
-  },
-  {
-    id: "deal-4",
-    store: "Amazon",
-    category: "living",
-    title: "Đèn bàn LED chống chói kẹp cạnh bàn điều chỉnh 5 mức nhiệt màu",
-    note: "Tiết kiệm diện tích bàn làm việc, chỉ số hoàn màu cao bảo vệ mắt buổi tối.",
-    oldPrice: 6980,
-    newPrice: 4380,
-    discountPercent: 37,
-    deadline: "2026-12-21T23:59:00+09:00",
-    url: "#",
-    isSample: true,
-    illustration: "lamp"
-  },
-  {
-    id: "deal-5",
-    store: "Rakuten",
-    category: "beauty",
-    title: "Bộ dưỡng ẩm Ceramide nội địa Nhật 3 món cho mùa đông hanh khô",
-    note: "Gồm nước cân bằng, tinh chất và kem khóa ẩm; không hương liệu nhân tạo.",
-    oldPrice: 7800,
-    newPrice: 5148,
-    discountPercent: 34,
-    deadline: "2026-12-18T17:59:00+09:00",
-    url: "#",
-    isSample: true,
-    illustration: "skincare"
-  },
-  {
-    id: "deal-6",
-    store: "Yahoo!",
+    id: "deal-oisix-otameshi-20261217",
+    store: "Oisix",
     category: "food",
-    title: "Hộp 60 gói cà phê phin giấy rang vừa phối trộn 3 hương vị Nhật",
-    note: "Tính ra khoảng ¥46/gói, hạn sử dụng dài, tiện dự trữ uống hằng ngày.",
-    oldPrice: 4200,
-    newPrice: 2770,
-    discountPercent: 34,
-    deadline: "2026-12-23T23:59:00+09:00",
-    url: "#",
-    isSample: true,
-    illustration: "coffee"
+    title: "Bộ dùng thử Oisix 16 món (giá trị ¥8,900) giảm 77% còn ¥1,980",
+    note: "Chỉ khách lần đầu, mỗi hộ 1 lần, miễn phí giao hàng, không phải đơn định kỳ. Không hủy được sau khi đặt.",
+    oldPrice: 8900,
+    newPrice: 1980,
+    discountPercent: 77,
+    deadline: "2026-12-24T10:00:00+09:00",
+    url: "https://www.oisix.com/otameshi/lp/domo13?hosid=630",
+    isSample: false,
+    illustration: "coffee",
+    jan: "",
+    image: "images/oisix-otameshi.jpg",
+    buybackPrice: null,
+    verifiedAt: "2026-12-17T19:18:00+09:00",
+    source: "mottoku"
   },
   {
-    id: "deal-7",
+    id: "deal-audible-20261217",
     store: "Amazon",
-    category: "outdoor",
-    title: "Bình giữ nhiệt Titanium siêu nhẹ 500ml nắp khóa chống rò rỉ",
-    note: "Trọng lượng chỉ 190g, giữ nóng đến 12 giờ cho chuyến leo núi hoặc đi làm.",
-    oldPrice: 8400,
-    newPrice: 4620,
-    discountPercent: 45,
-    deadline: "2026-12-22T23:59:00+09:00",
-    url: "#",
-    isSample: true,
-    illustration: "bottle"
+    category: "apps",
+    title: "Audible Premium 3 tháng ¥99/tháng + thẻ quà tặng Amazon ¥500",
+    note: "Đăng ký qua trang chiến dịch đến 23:59 ngày 23/12. Từ tháng 4 tự động gia hạn ¥1,500/tháng; thẻ quà tặng gửi email chậm nhất 31/01/2027.",
+    oldPrice: 1500,
+    newPrice: 99,
+    discountPercent: 93,
+    deadline: "2026-12-23T23:59:00+09:00",
+    url: "https://www.audible.co.jp/ep/AudibleCampaign_2026",
+    isSample: false,
+    illustration: "headphones",
+    jan: "",
+    image: "",
+    buybackPrice: null,
+    verifiedAt: "2026-12-17T19:18:00+09:00",
+    source: "mottoku"
   },
   {
-    id: "deal-8",
-    store: "Rakuten",
-    category: "fashion",
-    title: "Áo khoác gió chống thấm nước gấp gọn 2 lớp có mũ trùm",
-    note: "Đủ cỡ S đến XL, dễ gấp gọn vào túi đi kèm khi thời tiết thay đổi đột ngột.",
-    oldPrice: 12900,
-    newPrice: 7990,
-    discountPercent: 38,
-    deadline: "2026-12-24T23:59:00+09:00",
-    url: "#",
-    isSample: true,
-    illustration: "jacket"
+    id: "deal-music-unlimited-20261217",
+    store: "Amazon",
+    category: "apps",
+    title: "Amazon Music Unlimited: 3 tháng đầu 0 yên cho thành viên mới",
+    note: "Hết 3 tháng miễn phí tự động gia hạn ¥1,180/tháng tới khi hủy. Hạn đăng ký 11/01.",
+    oldPrice: 1180,
+    newPrice: 0,
+    discountPercent: 100,
+    deadline: "2027-01-11T23:59:00+09:00",
+    url: "https://music.amazon.co.jp/",
+    isSample: false,
+    illustration: "headphones",
+    jan: "",
+    image: "",
+    buybackPrice: null,
+    verifiedAt: "2026-12-17T19:18:00+09:00",
+    source: "mottoku"
   },
   {
-    id: "deal-9",
+    id: "deal-kotatsu-cord-20261217",
     store: "Yahoo!",
-    category: "electronics",
-    title: "Sạc nhanh GaN 100W 4 cổng USB-C nhỏ gọn kèm chân gập",
-    note: "Cấp nguồn cùng lúc cho laptop và điện thoại; kiểm tra chọn đúng phiên bản 100W.",
-    oldPrice: 8990,
-    newPrice: 5480,
-    discountPercent: 39,
-    deadline: "2026-12-17T23:59:00+09:00",
-    url: "#",
-    isSample: true,
-    illustration: "charger"
+    category: "appliances",
+    title: "Dây nguồn kotatsu METRO 3m BC-2PL(A) thay thế, miễn phí vận chuyển",
+    note: "Dây kotatsu 3m chuyên dụng METRO, công tắc giữa, 2 chân. Đánh giá 4.57/5 từ 81 lượt, hoàn 4% điểm PayPay tại cửa hàng くらしのeショップ.",
+    oldPrice: 2280,
+    newPrice: 2280,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/e-kurashi/qxe56.html",
+    isSample: false,
+    illustration: "charger",
+    jan: "4948309102345",
+    image: "images/4948309102345.jpg",
+    buybackPrice: null,
+    verifiedAt: "2026-12-17T19:18:00+09:00",
+    source: "mottoku"
   }
 ];
+
+/* ==========================================================================
+   TRƯỜNG MỞ RỘNG CHO DEAL THẬT
+   Mỗi deal thật bổ sung các trường sau vào object trong DEALS_DATA:
+   - jan: mã JAN 13 số (chuỗi), hiển thị trên thẻ khi có
+   - image: đường dẫn/URL ảnh sản phẩm (ảnh từ sàn hoặc ảnh tạo bằng AI);
+     trống thì thẻ dùng hình minh họa SVG như trước
+   - buybackPrice: giá thu mua cao nhất đã kiểm chứng (¥, số);
+     có giá trị thì thẻ tự tính Lời/Lỗ = buybackPrice - newPrice
+   - url: link mua hàng thật (link affiliate khi đã đăng ký);
+     khác "#" thì nút "Xem deal" mở thẳng link, không còn là placeholder
+   - verifiedAt: thời điểm kiểm chứng giá (ISO 8601 +09:00)
+   - source: nguồn deal (ví dụ "買取X", "kaitorix.app")
+   Mẫu một deal thật:
+   {
+     id: "deal-20261218-001", store: "Amazon", category: "electronics",
+     title: "...", note: "...", oldPrice: 0, newPrice: 0, discountPercent: 0,
+     deadline: "2026-12-20T23:59:00+09:00", url: "https://...",
+     isSample: false, illustration: "headphones",
+     jan: "4900000000000", image: "images/4900000000000.jpg",
+     buybackPrice: 0, verifiedAt: "2026-12-18T10:00:00+09:00", source: "買取X"
+   }
+   ========================================================================== */
+DEALS_DATA.forEach((deal) => {
+  deal.jan = deal.jan || "";
+  deal.image = deal.image || "";
+  deal.buybackPrice = typeof deal.buybackPrice === "number" ? deal.buybackPrice : null;
+  deal.verifiedAt = deal.verifiedAt || "";
+  deal.source = deal.source || "";
+});
+
 
 const CAMPAIGNS_DATA = [
   {
@@ -403,7 +368,8 @@ function getStartCountdown(isoStr) {
 function getStorePillClass(store) {
   if (store === "Amazon") return "pill-store-amazon";
   if (store === "Rakuten") return "pill-store-rakuten";
-  return "pill-store-yahoo";
+  if (store === "Yahoo!") return "pill-store-yahoo";
+  return "pill-store-other";
 }
 
 function getCategoryName(categoryId) {
@@ -428,7 +394,8 @@ function getCategoryIconSvg(iconKey) {
     sparkle: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>`,
     coffee: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1.5a3.5 3.5 0 0 1 0 7H17"/><path d="M3 8h14v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M7 2v3M11 2v3"/></svg>`,
     tent: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20L12 4l9 16H3z"/><path d="M12 12l3.5 8M12 12l-3.5 8"/></svg>`,
-    shirt: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l5 3-2 4-3-1.5V21H8V8.5L5 10 3 6l5-3a4 4 0 0 0 8 0z"/></svg>`
+    shirt: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l5 3-2 4-3-1.5V21H8V8.5L5 10 3 6l5-3a4 4 0 0 0 8 0z"/></svg>`,
+    apps: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><rect x="9" y="9" width="2.6" height="2.6" rx="0.7"/><rect x="13" y="9" width="2.6" height="2.6" rx="0.7"/><rect x="9" y="13" width="2.6" height="2.6" rx="0.7"/><rect x="13" y="13" width="2.6" height="2.6" rx="0.7"/></svg>`
   };
   return icons[iconKey] || icons.camera;
 }
@@ -653,7 +620,7 @@ function renderDeals() {
   if (!grid || !empty || !counter) return;
 
   const filtered = getFilteredDeals();
-  counter.textContent = `Hiển thị ${filtered.length} / ${DEALS_DATA.length} deal mẫu`;
+  counter.textContent = `Hiển thị ${filtered.length} / ${DEALS_DATA.length} deal`;
 
   if (filtered.length === 0) {
     grid.innerHTML = "";
@@ -689,7 +656,7 @@ function renderDeals() {
           </div>
 
           <div class="deal-thumb">
-            ${getProductIllustrationSvg(deal.illustration)}
+            ${deal.image ? `<img class="deal-img" src="${deal.image}" alt="${deal.title}" loading="lazy">` : getProductIllustrationSvg(deal.illustration)}
             <span class="deal-thumb-cat">${catName}</span>
           </div>
 
@@ -697,17 +664,20 @@ function renderDeals() {
           <p class="deal-note">${deal.note}</p>
 
           <div class="deal-pricing">
-            <span class="price-old">${formatYen(deal.oldPrice)}</span>
-            <span class="price-new">${formatYen(deal.newPrice)}</span>
-            <span class="price-off">-${deal.discountPercent}%</span>
+            ${deal.oldPrice > deal.newPrice ? `<span class="price-old">${formatYen(deal.oldPrice)}</span>` : ""}
+            <span class="price-new">${deal.newPrice === 0 ? "0 yên" : formatYen(deal.newPrice)}</span>
+            ${deal.discountPercent > 0 ? `<span class="price-off">-${deal.discountPercent}%</span>` : ""}
           </div>
+
+          ${deal.jan ? `<div class="deal-meta"><span class="deal-jan">JAN ${deal.jan}</span>${deal.verifiedAt ? `<span class="deal-verified">Kiểm chứng ${formatShortDate(deal.verifiedAt)}</span>` : ""}</div>` : ""}
+          ${deal.buybackPrice !== null ? `<div class="deal-buyback"><span>Thu mua ${formatYen(deal.buybackPrice)}</span><span class="${deal.buybackPrice - deal.newPrice >= 0 ? "profit-pos" : "profit-neg"}">${deal.buybackPrice - deal.newPrice >= 0 ? "Lời" : "Lỗ"} ${formatYen(Math.abs(deal.buybackPrice - deal.newPrice))}</span></div>` : ""}
 
           <div class="deal-footer">
             <span class="deal-deadline">
               ${CLOCK_SVG}
-              <span>${countdown} · ${shortDate}</span>
+              <span>${deal.deadline ? `${countdown} · ${shortDate}` : "Đang bán"}</span>
             </span>
-            <a href="${deal.url}" class="deal-link" data-placeholder="deal">Xem deal →</a>
+            ${deal.url && deal.url !== "#" ? `<a href="${deal.url}" class="deal-link" target="_blank" rel="noopener sponsored">Xem deal →</a>` : `<a href="#" class="deal-link" data-placeholder="deal">Xem deal →</a>`}
           </div>
         </article>
       `;
@@ -796,7 +766,7 @@ function renderCategoriesGrid() {
         <span class="category-icon" aria-hidden="true">${getCategoryIconSvg(cat.icon)}</span>
         <span class="category-meta">
           <span class="category-name">${cat.name}</span>
-          <span class="category-count">${count} deal mẫu</span>
+          <span class="category-count">${count} deal</span>
         </span>
       </button>
     `;
@@ -1030,7 +1000,7 @@ function bindEvents() {
       } else if (kind === "guide") {
         showToast("Bài hướng dẫn chi tiết sẽ được xuất bản trong bản cập nhật tới.");
       } else {
-        showToast("Thẻ deal mẫu để xem bố cục — liên kết thật sẽ gắn khi đăng deal.");
+        showToast("Deal này chưa gắn liên kết mua hàng.");
       }
     }
   });
