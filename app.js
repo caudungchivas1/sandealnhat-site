@@ -146,6 +146,44 @@ const DEALS_DATA = [
     buybackPrice: null,
     verifiedAt: "2026-12-17T19:18:00+09:00",
     source: "mottoku"
+  },
+  {
+    id: "deal-barth-30-20261217",
+    store: "Rakuten",
+    category: "beauty",
+    title: "Viên tắm BARTH trung tính bicarbonate 30 viên (10 lần dùng)",
+    note: "Cửa hàng chính thức BARTH trên Rakuten, miễn phí vận chuyển toàn shop, đánh giá 4.47/5 từ 1,350 lượt. Mua từ 2 sản phẩm chỉ định được giảm thêm 3% bằng coupon.",
+    oldPrice: 2750,
+    newPrice: 2750,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://item.rakuten.co.jp/sleepdays/20000002/",
+    isSample: false,
+    illustration: "skincare",
+    jan: "",
+    image: "images/barth-30.jpg",
+    buybackPrice: null,
+    verifiedAt: "2026-12-17T19:19:00+09:00",
+    source: "mottoku"
+  },
+  {
+    id: "deal-hair-towel-20261217",
+    store: "Rakuten",
+    category: "living",
+    title: "Khăn quấn tóc khô nhanh Trade-ABC 25×65cm, 4 màu",
+    note: "Khăn lông cừu san hô thấm nước nhanh, đánh giá 4.62/5 từ 2,716 lượt. Miễn phí vận chuyển theo hướng dẫn của shop, trừ Okinawa và đảo xa.",
+    oldPrice: 1080,
+    newPrice: 1080,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://item.rakuten.co.jp/trade-abc/022-k016-n02/",
+    isSample: false,
+    illustration: "bottle",
+    jan: "",
+    image: "images/hair-towel.jpg",
+    buybackPrice: null,
+    verifiedAt: "2026-12-17T19:19:00+09:00",
+    source: "mottoku"
   }
 ];
 
