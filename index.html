@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Săn Deal Nhật — Deal Nhật đã xác nhận mỗi ngày</title>
+  <meta name="description" content="Cổng tổng hợp deal Nhật đã xác nhận từ Amazon, Rakuten và Yahoo! Shopping — giảm giá, chương trình ưu đãi, phiếu giảm giá và hướng dẫn săn deal mỗi ngày.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+  <!-- Header dính -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Săn Deal Nhật - Trang chủ">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+            <path d="M4.5 13.4V5.5a1 1 0 0 1 1-1h7.9a2 2 0 0 1 1.41.59l9.1 9.1a2 2 0 0 1 0 2.82l-6.9 6.9a2 2 0 0 1-2.82 0l-9.1-9.1a2 2 0 0 1-.59-1.41Z" fill="#147a5e"/>
+            <circle cx="9.75" cy="9.75" r="2" fill="#ffffff"/>
+            <path d="M13.2 17.6l4.4-4.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Săn Deal Nhật</span>
+          <span class="brand-tagline">Deal Nhật đã xác nhận mỗi ngày</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="#deals" class="nav-link">Deal hôm nay</a>
+        <a href="#campaigns" class="nav-link">Chương trình</a>
+        <a href="#guides" class="nav-link">Hướng dẫn</a>
+        <a href="#categories" class="nav-link">Danh mục</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="discord-cta-wrap">
+          <a href="#" class="btn btn-primary btn-sm" data-placeholder="discord">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M16.2 4.6a13.4 13.4 0 0 0-3.3-1c-.15.26-.32.6-.44.88a12.4 12.4 0 0 0-4.92 0c-.12-.28-.3-.62-.44-.88a13.4 13.4 0 0 0-3.3 1C1.72 7.73 1.15 10.78 1.43 13.8a13.5 13.5 0 0 0 4.05 2.05c.33-.44.62-.92.87-1.42-.48-.18-.94-.4-1.37-.66.11-.08.23-.17.34-.26 2.65 1.24 5.53 1.24 8.15 0 .11.09.23.18.34.26-.43.26-.89.48-1.37.66.25.5.54.98.87 1.42a13.5 13.5 0 0 0 4.06-2.05c.34-3.5-.57-6.52-2.17-9.2ZM7.25 11.95c-.78 0-1.42-.72-1.42-1.6 0-.88.62-1.6 1.42-1.6.8 0 1.44.72 1.42 1.6 0 .88-.62 1.6-1.42 1.6Zm5.5 0c-.78 0-1.42-.72-1.42-1.6 0-.88.62-1.6 1.42-1.6.8 0 1.44.72 1.42 1.6 0 .88-.62 1.6-1.42 1.6Z" fill="currentColor"/>
+            </svg>
+            <span>Vào Discord</span>
+          </a>
+          <span class="cta-subnote">Link mời sẽ được cập nhật</span>
+        </div>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Mở menu điều hướng">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#deals" class="mobile-nav-link">Deal hôm nay</a>
+        <a href="#campaigns" class="mobile-nav-link">Chương trình</a>
+        <a href="#guides" class="mobile-nav-link">Hướng dẫn</a>
+        <a href="#categories" class="mobile-nav-link">Danh mục</a>
+        <div class="mobile-drawer-cta">
+          <a href="#" class="btn btn-primary" data-placeholder="discord">Vào Discord</a>
+          <span class="cta-subnote">Link mời sẽ được cập nhật</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero nền bạc hà nhạt -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="hero-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            Tạp chí săn deal tại Nhật · Cập nhật có chọn lọc
+          </p>
+          <h1>Deal Nhật đã xác nhận, gom về một chỗ.</h1>
+          <p class="hero-subtitle">
+            <span>giảm giá</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span>chương trình ưu đãi</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span>phiếu giảm giá</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span>hướng dẫn săn deal</span>
+          </p>
+        </div>
+
+        <div class="shortcut-grid" aria-label="Lối tắt nhanh">
+          <a href="#deals" class="shortcut-card">
+            <span class="shortcut-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <circle cx="7" cy="7" r="1.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="shortcut-body">
+              <span class="shortcut-title">Deal hôm nay</span>
+              <span class="shortcut-desc">Giá giảm &amp; mã ưu đãi mới</span>
+            </span>
+            <span class="shortcut-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="#campaigns" class="shortcut-card">
+            <span class="shortcut-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+              </svg>
+            </span>
+            <span class="shortcut-body">
+              <span class="shortcut-title">Chương trình ưu đãi</span>
+              <span class="shortcut-desc">Hoàn điểm &amp; sự kiện đang mở</span>
+            </span>
+            <span class="shortcut-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="#upcoming" class="shortcut-card">
+            <span class="shortcut-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </span>
+            <span class="shortcut-body">
+              <span class="shortcut-title">Lịch sale sắp tới</span>
+              <span class="shortcut-desc">Canh trước các đợt giảm lớn</span>
+            </span>
+            <span class="shortcut-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="#guides" class="shortcut-card">
+            <span class="shortcut-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </span>
+            <span class="shortcut-body">
+              <span class="shortcut-title">Hướng dẫn săn deal</span>
+              <span class="shortcut-desc">Mẹo tích điểm &amp; chọn thời điểm</span>
+            </span>
+            <span class="shortcut-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carousel Nổi bật -->
+    <section class="section featured-section" id="featured" aria-label="Deal nổi bật">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Biên tập chọn lọc</p>
+            <h2 class="section-title">Nổi bật</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Điều khiển băng chuyền nổi bật">
+            <button type="button" class="ctrl-btn" id="carousel-prev" aria-label="Slide trước">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12.5 15l-5-5 5-5"/>
+              </svg>
+            </button>
+            <button type="button" class="ctrl-btn" id="carousel-next" aria-label="Slide tiếp theo">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7.5 5l5 5-5 5"/>
+              </svg>
+            </button>
+            <button type="button" class="ctrl-btn ctrl-btn-text" id="carousel-pause" aria-pressed="false">
+              <span class="pause-icon" aria-hidden="true">❚❚</span>
+              <span class="pause-label">Tạm dừng</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-stage" id="carousel-stage" aria-live="polite">
+          <!-- Slide được render bằng JS từ FEATURED_SLIDES_DATA -->
+        </div>
+
+        <div class="carousel-footer">
+          <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Chọn slide nổi bật">
+            <!-- Chấm điều hướng render bằng JS -->
+          </div>
+          <span class="carousel-status" id="carousel-status">1 / 4</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tìm kiếm hai cột -->
+    <section class="section-tight" id="search-section" aria-label="Tìm kiếm và danh mục nhanh">
+      <div class="container">
+        <div class="search-panel">
+          <div class="search-col">
+            <label for="deal-search" class="panel-label">Tìm kiếm deal trong ngày</label>
+            <form class="search-form" id="search-form" role="search">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="9" cy="9" r="6"/>
+                  <path d="M13.5 13.5L17.5 17.5"/>
+                </svg>
+                <input
+                  type="search"
+                  id="deal-search"
+                  name="q"
+                  placeholder="Nhập tên sản phẩm, sàn hoặc danh mục (vd: tai nghe, nồi cơm, Rakuten)..."
+                  autocomplete="off"
+                >
+                <button type="button" class="clear-search-btn" id="clear-search-btn" aria-label="Xóa từ khóa" hidden>×</button>
+              </div>
+              <button type="submit" class="btn btn-primary search-submit">Tìm</button>
+            </form>
+            <p class="search-hint">Lọc trực tiếp danh sách deal bên dưới theo từ khóa không phân biệt dấu.</p>
+          </div>
+
+          <div class="quick-cats-col">
+            <p class="panel-label">Danh mục nhanh</p>
+            <div class="quick-cat-links" id="quick-cat-links">
+              <!-- Render bằng JS từ CATEGORIES_DATA -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dải số liệu trung thực -->
+    <section class="section-tight" aria-label="Cam kết minh bạch">
+      <div class="container">
+        <div class="trust-strip">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4" width="15" height="12" rx="2"/>
+                <path d="M2.5 8.5h15"/>
+              </svg>
+            </span>
+            <span>3 sàn theo dõi: <strong>Amazon · Rakuten · Yahoo!</strong></span>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16.5 5.5L8.25 13.75 4 9.5"/>
+              </svg>
+            </span>
+            <span>Kiểm tra giá &amp; tồn kho trước khi đăng</span>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10" cy="10" r="7.5"/>
+                <path d="M10 6v4l2.8 1.6"/>
+              </svg>
+            </span>
+            <span>Cập nhật mỗi ngày</span>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 17.5s-6.5-4-6.5-9A3.75 3.75 0 0 1 10 6a3.75 3.75 0 0 1 6.5 2.5c0 5-6.5 9-6.5 9Z"/>
+              </svg>
+            </span>
+            <span>Miễn phí hoàn toàn</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deal hôm nay -->
+    <section class="section" id="deals">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Tổng hợp giảm giá</p>
+            <h2 class="section-title">Deal hôm nay</h2>
+          </div>
+          <p class="deals-counter" id="deals-counter">Hiển thị 9 / 9 deal mẫu</p>
+        </div>
+
+        <div class="sample-notice" role="note">
+          <span class="sample-notice-badge">Mẫu</span>
+          <span>Dữ liệu mẫu để xem bố cục — sẽ thay bằng deal thật đã xác nhận</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group" role="group" aria-label="Lọc theo sàn">
+            <span class="filter-label">Sàn:</span>
+            <div class="pill-row" id="store-filters">
+              <button type="button" class="filter-pill is-active" data-store="all">Tất cả</button>
+              <button type="button" class="filter-pill" data-store="Amazon">Amazon</button>
+              <button type="button" class="filter-pill" data-store="Rakuten">Rakuten</button>
+              <button type="button" class="filter-pill" data-store="Yahoo!">Yahoo!</button>
+            </div>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Lọc theo danh mục">
+            <span class="filter-label">Danh mục:</span>
+            <div class="pill-row" id="category-filters">
+              <!-- Render bằng JS từ CATEGORIES_DATA -->
+            </div>
+          </div>
+        </div>
+
+        <div class="deals-grid" id="deals-grid">
+          <!-- 9 thẻ deal mẫu render bằng JS -->
+        </div>
+
+        <div class="empty-state" id="deals-empty" hidden>
+          <p class="empty-title">Không tìm thấy deal nào khớp với bộ lọc hiện tại.</p>
+          <p class="empty-desc">Thử đổi từ khóa hoặc đặt lại bộ lọc sàn và danh mục.</p>
+          <button type="button" class="btn btn-outline" id="reset-filters-btn">Xóa toàn bộ bộ lọc</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chương trình đang diễn ra & Sắp bắt đầu -->
+    <section class="section section-tinted" id="campaigns">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Sắp xếp theo hạn chót gần nhất</p>
+            <h2 class="section-title">Chương trình đang diễn ra</h2>
+          </div>
+          <span class="sample-pill-inline">Lịch mẫu</span>
+        </div>
+
+        <div class="sample-notice" role="note">
+          <span class="sample-notice-badge">Lịch mẫu</span>
+          <span>Đây là lịch mẫu để xem bố cục — thời gian và điều kiện chương trình thật sẽ được cập nhật liên tục theo thông báo từ từng sàn.</span>
+        </div>
+
+        <div class="campaign-list" id="campaign-list">
+          <!-- Render bằng JS từ CAMPAIGNS_DATA -->
+        </div>
+
+        <div class="upcoming-block" id="upcoming">
+          <div class="upcoming-head">
+            <h3>Sắp bắt đầu</h3>
+            <span class="upcoming-note">Dòng thời gian dự kiến (mẫu)</span>
+          </div>
+          <ol class="timeline" id="upcoming-timeline">
+            <!-- Render bằng JS từ UPCOMING_CAMPAIGNS_DATA -->
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh mục -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Duyệt theo ngành hàng</p>
+            <h2 class="section-title">Danh mục</h2>
+          </div>
+          <p class="section-sub">Chọn một danh mục để lọc nhanh lưới deal ở trên.</p>
+        </div>
+
+        <div class="category-grid" id="category-grid">
+          <!-- 8 thẻ danh mục render bằng JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Hướng dẫn săn deal -->
+    <section class="section section-tinted" id="guides">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Sổ tay mua sắm tại Nhật</p>
+            <h2 class="section-title">Hướng dẫn săn deal</h2>
+          </div>
+          <p class="section-sub">Kiến thức nền tảng giúp bạn mua đúng thời điểm và tối ưu điểm thưởng.</p>
+        </div>
+
+        <div class="guides-grid">
+          <article class="guide-card">
+            <div class="guide-meta">
+              <span class="pill pill-mint">Lịch sale</span>
+              <span class="read-time">6 phút đọc</span>
+            </div>
+            <h3>Lịch sale lớn 2026</h3>
+            <p>Tổng hợp chu kỳ các đợt giảm giá lớn trong năm tại Nhật: Hatsuuri đầu năm, Super Sale theo quý, Prime Day, Black Friday và sale cuối năm.</p>
+            <a href="#" class="text-link" data-placeholder="guide">Đọc hướng dẫn →</a>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-meta">
+              <span class="pill pill-mint">Tích điểm</span>
+              <span class="read-time">8 phút đọc</span>
+            </div>
+            <h3>Cách tích điểm Rakuten &amp; PayPay</h3>
+            <p>Phân biệt điểm thường và điểm có hạn dùng, cách kết hợp ngày nhân điểm với điều kiện đăng ký (Entry) để tránh mua xong mới phát hiện thiếu bước.</p>
+            <a href="#" class="text-link" data-placeholder="guide">Đọc hướng dẫn →</a>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-meta">
+              <span class="pill pill-mint">Mua sắm thông minh</span>
+              <span class="read-time">5 phút đọc</span>
+            </div>
+            <h3>Thời điểm mua đồ điện gia dụng</h3>
+            <p>Khi nào các hãng Nhật ra mẫu mới và xả kho mẫu cũ cho nồi cơm, máy lọc không khí, tủ lạnh và điều hòa — giúp tiết kiệm đáng kể mà vẫn đủ bảo hành.</p>
+            <a href="#" class="text-link" data-placeholder="guide">Đọc hướng dẫn →</a>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-meta">
+              <span class="pill pill-mint">Thuế &amp; ưu đãi</span>
+              <span class="read-time">7 phút đọc</span>
+            </div>
+            <h3>Furusato Nozei cho người mới</h3>
+            <p>Hướng dẫn từng bước ước tính hạn mức, chọn quà tặng địa phương thiết thực, nộp hồ sơ One-Stop và những mốc cần nhớ trước 31/12 hằng năm.</p>
+            <a href="#" class="text-link" data-placeholder="guide">Đọc hướng dẫn →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cách Săn Deal Nhật kiểm chứng deal -->
+    <section class="section" id="verification">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Quy trình biên tập</p>
+            <h2 class="section-title">Cách Săn Deal Nhật kiểm chứng deal</h2>
+          </div>
+          <p class="section-sub">Mỗi deal trước khi xuất bản đều đi qua 3 bước kiểm tra thủ công.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Kiểm tra giá tại trang bán</h3>
+            <p>Đối chiếu giá bán hiện tại trực tiếp trên trang sàn với mặt bằng giá thường ngày, phân tách rõ phần giảm giá ngay và phần điểm thưởng hoàn lại.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Kiểm tra tồn kho và điều kiện</h3>
+            <p>Xác nhận sản phẩm còn hàng, kiểm tra đơn vị bán và giao hàng, ghi rõ mã giảm giá cần bấm áp dụng hoặc điều kiện đăng ký chương trình nếu có.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Ghi rõ hạn chót và nguồn</h3>
+            <p>Mọi deal và chương trình đều hiển thị rõ thời gian kết thúc dự kiến, lưu ý quan trọng của biên tập viên và dẫn về trang bán gốc để bạn tự đối chiếu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner kêu gọi vào Discord -->
+    <section class="section-tight" id="discord">
+      <div class="container">
+        <div class="discord-banner">
+          <div class="discord-banner-copy">
+            <p class="banner-eyebrow">Cộng đồng miễn phí</p>
+            <h2>Nhận thông báo deal sớm ngay trên Discord</h2>
+            <p>Deal ngon tại Nhật thường hết suất hoặc quay về giá cũ chỉ sau vài giờ. Tham gia cộng đồng Săn Deal Nhật để theo dõi theo đúng danh mục bạn cần — gọn gàng, không spam.</p>
+          </div>
+          <div class="discord-banner-action">
+            <a href="#" class="btn btn-light btn-lg" data-placeholder="discord">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M16.2 4.6a13.4 13.4 0 0 0-3.3-1c-.15.26-.32.6-.44.88a12.4 12.4 0 0 0-4.92 0c-.12-.28-.3-.62-.44-.88a13.4 13.4 0 0 0-3.3 1C1.72 7.73 1.15 10.78 1.43 13.8a13.5 13.5 0 0 0 4.05 2.05c.33-.44.62-.92.87-1.42-.48-.18-.94-.4-1.37-.66.11-.08.23-.17.34-.26 2.65 1.24 5.53 1.24 8.15 0 .11.09.23.18.34.26-.43.26-.89.48-1.37.66.25.5.54.98.87 1.42a13.5 13.5 0 0 0 4.06-2.05c.34-3.5-.57-6.52-2.17-9.2ZM7.25 11.95c-.78 0-1.42-.72-1.42-1.6 0-.88.62-1.6 1.42-1.6.8 0 1.44.72 1.42 1.6 0 .88-.62 1.6-1.42 1.6Zm5.5 0c-.78 0-1.42-.72-1.42-1.6 0-.88.62-1.6 1.42-1.6.8 0 1.44.72 1.42 1.6 0 .88-.62 1.6-1.42 1.6Z" fill="currentColor"/>
+              </svg>
+              <span>Vào Discord Săn Deal Nhật</span>
+            </a>
+            <span class="banner-subnote">Link mời sẽ được cập nhật</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chân trang -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+                <path d="M4.5 13.4V5.5a1 1 0 0 1 1-1h7.9a2 2 0 0 1 1.41.59l9.1 9.1a2 2 0 0 1 0 2.82l-6.9 6.9a2 2 0 0 1-2.82 0l-9.1-9.1a2 2 0 0 1-.59-1.41Z" fill="#147a5e"/>
+                <circle cx="9.75" cy="9.75" r="2" fill="#ffffff"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Săn Deal Nhật</span>
+              <span class="brand-tagline">Deal Nhật đã xác nhận mỗi ngày</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="footer-links" aria-label="Liên kết chân trang">
+          <a href="#deals">Deal hôm nay</a>
+          <a href="#campaigns">Chương trình</a>
+          <a href="#categories">Danh mục</a>
+          <a href="#guides">Hướng dẫn</a>
+          <a href="#verification">Cách kiểm chứng</a>
+          <a href="#" data-placeholder="discord">Vào Discord</a>
+        </nav>
+      </div>
+
+      <div class="footer-disclosures">
+        <p><strong>Công khai PR / Liên kết tiếp thị:</strong> Một số liên kết sản phẩm hoặc chương trình trên Săn Deal Nhật có thể là liên kết tiếp thị liên kết (PR/Affiliate). Săn Deal Nhật có thể nhận hoa hồng giới thiệu từ sàn thương mại điện tử khi bạn mua qua liên kết đó — mức giá bạn trả hoàn toàn không thay đổi.</p>
+        <p><strong>Miễn trừ trách nhiệm:</strong> Giá bán, mức giảm, điều kiện hoàn điểm và tình trạng tồn kho có thể thay đổi bất cứ lúc nào từ phía nhà bán hàng hoặc sàn giao dịch. Vui lòng kiểm tra lại thông tin cuối cùng tại trang bán trước khi thanh toán.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Săn Deal Nhật. Nội dung biên tập độc lập, không bán hàng trực tiếp.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Thông báo nổi nhẹ khi bấm liên kết tạm thời -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

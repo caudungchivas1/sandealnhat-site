@@ -1,0 +1,1052 @@
+/* ==========================================================================
+   DỮ LIỆU MẪU — Đặt ở đầu file để dễ thay bằng deal và lịch thật sau này
+   Lưu ý: Mọi chuỗi ngày dùng định dạng ISO 8601 (+09:00 giờ Nhật Bản JST)
+   để hệ thống tự tính chữ đếm ngược hạn chót.
+   ========================================================================== */
+
+const CATEGORIES_DATA = [
+  { id: "electronics", name: "Điện tử & máy ảnh", icon: "camera" },
+  { id: "pc", name: "PC & phụ kiện", icon: "laptop" },
+  { id: "appliances", name: "Gia dụng", icon: "appliance" },
+  { id: "living", name: "Đời sống & nhà ở", icon: "home" },
+  { id: "beauty", name: "Làm đẹp", icon: "sparkle" },
+  { id: "food", name: "Thực phẩm", icon: "coffee" },
+  { id: "outdoor", name: "Ngoài trời & xe", icon: "tent" },
+  { id: "fashion", name: "Thời trang", icon: "shirt" }
+];
+
+const FEATURED_SLIDES_DATA = [
+  {
+    id: "feat-1",
+    store: "Amazon",
+    isNew: true,
+    isSample: true,
+    title: "Tai nghe chống ồn không dây chụp tai ANC — giảm sâu dịp cuối năm",
+    description:
+      "Mức giá thấp hơn đáng kể so với mặt bằng 90 ngày gần nhất, giao trực tiếp từ kho Amazon và hỗ trợ hoàn trả tiêu chuẩn.",
+    deadline: "2026-12-19T23:59:00+09:00",
+    highlightNumber: "38%",
+    highlightUnit: "OFF",
+    highlightTag: "Điện tử & máy ảnh",
+    highlightCaption: "Giá mẫu sau giảm: ¥27,800 (giá cũ ¥44,800)",
+    editorialNote: "Kiểm tra coupon trên trang sản phẩm trước khi thanh toán.",
+    category: "electronics",
+    url: "#"
+  },
+  {
+    id: "feat-2",
+    store: "Rakuten",
+    isNew: true,
+    isSample: true,
+    title: "Nồi cơm điện cao tần IH 5.5 Go kèm hoàn điểm đợt Super DEAL",
+    description:
+      "Kết hợp giảm giá trực tiếp với tỷ lệ hoàn điểm Rakuten cao cho dòng gia dụng bếp phổ biến, phù hợp hộ gia đình 2–4 người.",
+    deadline: "2026-12-20T09:59:00+09:00",
+    highlightNumber: "42%",
+    highlightUnit: "OFF",
+    highlightTag: "Gia dụng",
+    highlightCaption: "Gồm giảm trực tiếp + ước tính điểm hoàn (mẫu)",
+    editorialNote: "Cần bấm nhận phiếu giảm giá cửa hàng trên trang Rakuten.",
+    category: "appliances",
+    url: "#"
+  },
+  {
+    id: "feat-3",
+    store: "Yahoo!",
+    isNew: true,
+    isSample: true,
+    title: "Ổ cứng SSD di động NVMe 2TB USB-C chống sốc cho công việc & du lịch",
+    description:
+      "Tốc độ đọc ghi cao, kích thước bỏ túi gọn nhẹ; mức ưu đãi tốt nhất khi kết hợp ngày tích điểm PayPay trong tuần.",
+    deadline: "2026-12-18T23:59:00+09:00",
+    highlightNumber: "31%",
+    highlightUnit: "OFF",
+    highlightTag: "PC & phụ kiện",
+    highlightCaption: "Giá mẫu: ¥19,980 + cộng thêm điểm PayPay",
+    editorialNote: "Kiểm tra điều kiện thanh toán PayPay để nhận đủ tỷ lệ điểm.",
+    category: "pc",
+    url: "#"
+  },
+  {
+    id: "feat-4",
+    store: "Amazon",
+    isNew: true,
+    isSample: true,
+    title: "Combo bình giữ nhiệt Titanium 500ml & ly cắm trại siêu nhẹ",
+    description:
+      "Bộ đồ dã ngoại bền nhẹ, giữ nhiệt ổn định mùa đông; số lượng suất áp dụng mức giá ưu đãi có giới hạn theo từng đợt.",
+    deadline: "2026-12-22T23:59:00+09:00",
+    highlightNumber: "45%",
+    highlightUnit: "OFF",
+    highlightTag: "Ngoài trời & xe",
+    highlightCaption: "Giá mẫu sau giảm: ¥4,620 (giá cũ ¥8,400)",
+    editorialNote: "Áp dụng cho phiên bản màu bạc nhám & xanh rêu.",
+    category: "outdoor",
+    url: "#"
+  }
+];
+
+const DEALS_DATA = [
+  {
+    id: "deal-1",
+    store: "Amazon",
+    category: "electronics",
+    title: "Tai nghe chống ồn không dây chụp tai ANC Pin 40 giờ",
+    note: "Giá thấp hơn trung bình 3 tháng, phù hợp đi tàu điện và làm việc yên tĩnh.",
+    oldPrice: 44800,
+    newPrice: 27800,
+    discountPercent: 38,
+    deadline: "2026-12-19T23:59:00+09:00",
+    url: "#",
+    isSample: true,
+    illustration: "headphones"
+  },
+  {
+    id: "deal-2",
+    store: "Yahoo!",
+    category: "pc",
+    title: "Ổ cứng SSD di động NVMe 2TB USB-C 3.2 vỏ nhôm chống sốc",
+    note: "Kèm cáp USB-C sang C và A; đáng chú ý khi cộng thêm ưu đãi điểm PayPay.",
+    oldPrice: 28900,
+    newPrice: 19980,
+    discountPercent: 31,
+    deadline: "2026-12-18T23:59:00+09:00",
+    url: "#",
+    isSample: true,
+    illustration: "ssd"
+  },
+  {
+    id: "deal-3",
+    store: "Rakuten",
+    category: "appliances",
+    title: "Nồi cơm điện cao tần IH 5.5 Go lòng nồi dày phủ chống dính",
+    note: "Có chế độ nấu gạo lứt và giữ ấm 24 giờ; áp dụng thêm coupon giảm tại shop.",
+    oldPrice: 32500,
+    newPrice: 18850,
+    discountPercent: 42,
+    deadline: "2026-12-20T09:59:00+09:00",
+    url: "#",
+    isSample: true,
+    illustration: "ricecooker"
+  },
+  {
+    id: "deal-4",
+    store: "Amazon",
+    category: "living",
+    title: "Đèn bàn LED chống chói kẹp cạnh bàn điều chỉnh 5 mức nhiệt màu",
+    note: "Tiết kiệm diện tích bàn làm việc, chỉ số hoàn màu cao bảo vệ mắt buổi tối.",
+    oldPrice: 6980,
+    newPrice: 4380,
+    discountPercent: 37,
+    deadline: "2026-12-21T23:59:00+09:00",
+    url: "#",
+    isSample: true,
+    illustration: "lamp"
+  },
+  {
+    id: "deal-5",
+    store: "Rakuten",
+    category: "beauty",
+    title: "Bộ dưỡng ẩm Ceramide nội địa Nhật 3 món cho mùa đông hanh khô",
+    note: "Gồm nước cân bằng, tinh chất và kem khóa ẩm; không hương liệu nhân tạo.",
+    oldPrice: 7800,
+    newPrice: 5148,
+    discountPercent: 34,
+    deadline: "2026-12-18T17:59:00+09:00",
+    url: "#",
+    isSample: true,
+    illustration: "skincare"
+  },
+  {
+    id: "deal-6",
+    store: "Yahoo!",
+    category: "food",
+    title: "Hộp 60 gói cà phê phin giấy rang vừa phối trộn 3 hương vị Nhật",
+    note: "Tính ra khoảng ¥46/gói, hạn sử dụng dài, tiện dự trữ uống hằng ngày.",
+    oldPrice: 4200,
+    newPrice: 2770,
+    discountPercent: 34,
+    deadline: "2026-12-23T23:59:00+09:00",
+    url: "#",
+    isSample: true,
+    illustration: "coffee"
+  },
+  {
+    id: "deal-7",
+    store: "Amazon",
+    category: "outdoor",
+    title: "Bình giữ nhiệt Titanium siêu nhẹ 500ml nắp khóa chống rò rỉ",
+    note: "Trọng lượng chỉ 190g, giữ nóng đến 12 giờ cho chuyến leo núi hoặc đi làm.",
+    oldPrice: 8400,
+    newPrice: 4620,
+    discountPercent: 45,
+    deadline: "2026-12-22T23:59:00+09:00",
+    url: "#",
+    isSample: true,
+    illustration: "bottle"
+  },
+  {
+    id: "deal-8",
+    store: "Rakuten",
+    category: "fashion",
+    title: "Áo khoác gió chống thấm nước gấp gọn 2 lớp có mũ trùm",
+    note: "Đủ cỡ S đến XL, dễ gấp gọn vào túi đi kèm khi thời tiết thay đổi đột ngột.",
+    oldPrice: 12900,
+    newPrice: 7990,
+    discountPercent: 38,
+    deadline: "2026-12-24T23:59:00+09:00",
+    url: "#",
+    isSample: true,
+    illustration: "jacket"
+  },
+  {
+    id: "deal-9",
+    store: "Yahoo!",
+    category: "electronics",
+    title: "Sạc nhanh GaN 100W 4 cổng USB-C nhỏ gọn kèm chân gập",
+    note: "Cấp nguồn cùng lúc cho laptop và điện thoại; kiểm tra chọn đúng phiên bản 100W.",
+    oldPrice: 8990,
+    newPrice: 5480,
+    discountPercent: 39,
+    deadline: "2026-12-17T23:59:00+09:00",
+    url: "#",
+    isSample: true,
+    illustration: "charger"
+  }
+];
+
+const CAMPAIGNS_DATA = [
+  {
+    id: "camp-1",
+    store: "Yahoo!",
+    requiresEntry: true,
+    title: "Ngày số 5 & 15 — Nhân điểm PayPay cho đơn đủ điều kiện",
+    jpSubtitle: "Yahoo!ショッピング 5のつく日キャンペーン",
+    benefit: "+4%",
+    endDate: "2026-12-17T23:59:00+09:00",
+    isSample: true
+  },
+  {
+    id: "camp-2",
+    store: "Rakuten",
+    requiresEntry: true,
+    title: "Lễ hội tích điểm theo số shop mua sắm cuối năm",
+    jpSubtitle: "楽天 大感謝祭 ショップ買いまわり",
+    benefit: "Tới +9%",
+    endDate: "2026-12-19T01:59:00+09:00",
+    isSample: true
+  },
+  {
+    id: "camp-3",
+    store: "Amazon",
+    requiresEntry: false,
+    title: "Ưu đãi giảm sâu danh mục phụ kiện điện tử & gia dụng mùa đông",
+    jpSubtitle: "Amazon 季節先取り・ホリデーセール対象商品",
+    benefit: "Tới 45%OFF",
+    endDate: "2026-12-21T23:59:00+09:00",
+    isSample: true
+  },
+  {
+    id: "camp-4",
+    store: "Rakuten",
+    requiresEntry: false,
+    title: "Super DEAL hoàn điểm cao cho sản phẩm chính hãng chọn lọc",
+    jpSubtitle: "楽天スーパーDEAL 対象アイテムポイントバック",
+    benefit: "Tới 50% điểm",
+    endDate: "2026-12-25T09:59:00+09:00",
+    isSample: true
+  },
+  {
+    id: "camp-5",
+    store: "Amazon",
+    requiresEntry: true,
+    title: "Hoàn điểm cho đơn hàng tổng từ ¥10,000 trong đợt ưu đãi",
+    jpSubtitle: "Amazon ポイントアップキャンペーン",
+    benefit: "+5%",
+    endDate: "2026-12-26T23:59:00+09:00",
+    isSample: true
+  }
+];
+
+const UPCOMING_CAMPAIGNS_DATA = [
+  {
+    id: "up-1",
+    store: "Rakuten",
+    requiresEntry: true,
+    title: "Ngày số 0 & 5 cộng thêm điểm khi dùng thẻ Rakuten",
+    jpSubtitle: "毎月5と0のつく日は楽天カード利用でポイントアップ",
+    benefit: "+4%",
+    startDate: "2026-12-20T00:00:00+09:00",
+    endDate: "2026-12-20T23:59:00+09:00"
+  },
+  {
+    id: "up-2",
+    store: "Yahoo!",
+    requiresEntry: true,
+    title: "Chủ Nhật ưu đãi cộng điểm cho nhóm hàng tiêu dùng & gia dụng",
+    jpSubtitle: "Yahoo!ショッピング プレミアムな日曜日",
+    benefit: "+5%",
+    startDate: "2026-12-27T00:00:00+09:00",
+    endDate: "2026-12-27T23:59:00+09:00"
+  },
+  {
+    id: "up-3",
+    store: "Amazon",
+    requiresEntry: true,
+    title: "Đợt sale mở màn năm mới Hatsuuri & túi may mắn Fukubukuro",
+    jpSubtitle: "Amazon 初売りスマイルSALE（予定）",
+    benefit: "Tới 50%OFF",
+    startDate: "2027-01-03T09:00:00+09:00",
+    endDate: "2027-01-07T23:59:00+09:00"
+  }
+];
+
+/* ==========================================================================
+   TRẠNG THÁI ỨNG DỤNG & TIỆN ÍCH
+   ========================================================================== */
+
+const state = {
+  store: "all",
+  category: "all",
+  query: "",
+  favorites: new Set(),
+  slideIndex: 0,
+  carouselPaused: false,
+  carouselTimer: null
+};
+
+const FAVORITES_STORAGE_KEY = "sandealnhat_sample_favorites_v1";
+
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        arr.forEach((id) => state.favorites.add(id));
+      }
+    }
+  } catch (_) {
+    // Bỏ qua nếu trình duyệt chặn localStorage
+  }
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify([...state.favorites]));
+  } catch (_) {
+    // Bỏ qua nếu không lưu được
+  }
+}
+
+function normalizeVietnamese(str) {
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .trim();
+}
+
+function formatYen(amount) {
+  return "¥" + Number(amount).toLocaleString("en-US");
+}
+
+function formatShortDate(isoStr) {
+  const d = new Date(isoStr);
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  return `${dd}/${mm}`;
+}
+
+function formatDateTime(isoStr) {
+  const d = new Date(isoStr);
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const hh = String(d.getHours()).padStart(2, "0");
+  const min = String(d.getMinutes()).padStart(2, "0");
+  return `${dd}/${mm} ${hh}:${min}`;
+}
+
+function getDeadlineCountdown(isoStr) {
+  const now = Date.now();
+  const target = new Date(isoStr).getTime();
+  const diffMs = target - now;
+
+  if (Number.isNaN(target)) return "Đang cập nhật";
+  if (diffMs <= 0) return `Đã hết hạn (${formatShortDate(isoStr)})`;
+
+  const totalHours = Math.ceil(diffMs / (1000 * 60 * 60));
+  if (totalHours < 24) {
+    return `Còn ${totalHours} giờ`;
+  }
+  const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  return `Còn ${days} ngày`;
+}
+
+function getStartCountdown(isoStr) {
+  const now = Date.now();
+  const target = new Date(isoStr).getTime();
+  const diffMs = target - now;
+
+  if (Number.isNaN(target)) return "Sắp mở";
+  if (diffMs <= 0) return "Đang mở";
+
+  const totalHours = Math.ceil(diffMs / (1000 * 60 * 60));
+  if (totalHours < 24) {
+    return `Bắt đầu sau ${totalHours} giờ`;
+  }
+  const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  return `Bắt đầu sau ${days} ngày`;
+}
+
+function getStorePillClass(store) {
+  if (store === "Amazon") return "pill-store-amazon";
+  if (store === "Rakuten") return "pill-store-rakuten";
+  return "pill-store-yahoo";
+}
+
+function getCategoryName(categoryId) {
+  const found = CATEGORIES_DATA.find((c) => c.id === categoryId);
+  return found ? found.name : categoryId;
+}
+
+/* ==========================================================================
+   ICON & MINH HỌA SVG NỘI TUYẾN
+   ========================================================================== */
+
+const CLOCK_SVG = `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.8V8l2.2 1.3"/></svg>`;
+
+const HEART_SVG = `<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.8s-6-3.7-6-8.2A3.4 3.4 0 0 1 10 6.2a3.4 3.4 0 0 1 6 2.4c0 4.5-6 8.2-6 8.2Z"/></svg>`;
+
+function getCategoryIconSvg(iconKey) {
+  const icons = {
+    camera: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+    laptop: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`,
+    appliance: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16"/><circle cx="8" cy="6" r="0.9" fill="currentColor"/><circle cx="12" cy="15" r="3"/></svg>`,
+    home: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>`,
+    sparkle: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>`,
+    coffee: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1.5a3.5 3.5 0 0 1 0 7H17"/><path d="M3 8h14v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M7 2v3M11 2v3"/></svg>`,
+    tent: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20L12 4l9 16H3z"/><path d="M12 12l3.5 8M12 12l-3.5 8"/></svg>`,
+    shirt: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l5 3-2 4-3-1.5V21H8V8.5L5 10 3 6l5-3a4 4 0 0 0 8 0z"/></svg>`
+  };
+  return icons[iconKey] || icons.camera;
+}
+
+function getProductIllustrationSvg(key) {
+  const illustrations = {
+    headphones: `<svg viewBox="0 0 180 110" width="160" height="98" fill="none" aria-hidden="true">
+      <circle cx="90" cy="56" r="42" fill="#d9efe6" opacity="0.7"/>
+      <path d="M54 62v-6a36 36 0 0 1 72 0v6" stroke="#147a5e" stroke-width="7" stroke-linecap="round"/>
+      <rect x="44" y="56" width="18" height="32" rx="9" fill="#13231d"/>
+      <rect x="118" y="56" width="18" height="32" rx="9" fill="#13231d"/>
+      <rect x="59" y="61" width="6" height="22" rx="3" fill="#147a5e"/>
+      <rect x="115" y="61" width="6" height="22" rx="3" fill="#147a5e"/>
+    </svg>`,
+    ssd: `<svg viewBox="0 0 180 110" width="160" height="98" fill="none" aria-hidden="true">
+      <rect x="42" y="26" width="96" height="58" rx="12" fill="#1c352d"/>
+      <rect x="50" y="34" width="80" height="42" rx="7" fill="#274b40"/>
+      <circle cx="62" cy="45" r="3.5" fill="#d9481f"/>
+      <rect x="58" y="60" width="44" height="5" rx="2.5" fill="#9bd4c0"/>
+      <rect x="138" y="48" width="12" height="14" rx="3" fill="#147a5e"/>
+      <path d="M150 55h14" stroke="#147a5e" stroke-width="4" stroke-linecap="round"/>
+    </svg>`,
+    ricecooker: `<svg viewBox="0 0 180 110" width="160" height="98" fill="none" aria-hidden="true">
+      <ellipse cx="90" cy="86" rx="46" ry="7" fill="#cfe5dc"/>
+      <path d="M50 42h80v28c0 11-10 18-24 18H74c-14 0-24-7-24-18V42z" fill="#ffffff" stroke="#147a5e" stroke-width="3"/>
+      <path d="M46 42c0-11 12-18 44-18s44 7 44 18H46z" fill="#147a5e"/>
+      <rect x="70" y="54" width="40" height="14" rx="4" fill="#eef7f3" stroke="#9ec9b8" stroke-width="1.5"/>
+      <circle cx="90" cy="61" r="3" fill="#d9481f"/>
+      <path d="M78 19c0-4 3-5 3-9M92 17c0-4 3-5 3-9" stroke="#7fb9a4" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`,
+    lamp: `<svg viewBox="0 0 180 110" width="160" height="98" fill="none" aria-hidden="true">
+      <path d="M56 88h68" stroke="#147a5e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M64 88V52l22-24h42" stroke="#13231d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="108" y="22" width="34" height="11" rx="5.5" fill="#147a5e"/>
+      <path d="M112 35l-12 34h48l-10-34H112z" fill="#f9e2b3" opacity="0.65"/>
+    </svg>`,
+    skincare: `<svg viewBox="0 0 180 110" width="160" height="98" fill="none" aria-hidden="true">
+      <rect x="46" y="34" width="28" height="54" rx="8" fill="#ffffff" stroke="#147a5e" stroke-width="2.5"/>
+      <rect x="54" y="23" width="12" height="11" rx="3" fill="#147a5e"/>
+      <rect x="82" y="28" width="24" height="60" rx="8" fill="#e2f3ec" stroke="#147a5e" stroke-width="2.5"/>
+      <rect x="89" y="18" width="10" height="10" rx="3" fill="#13231d"/>
+      <rect x="114" y="54" width="32" height="34" rx="9" fill="#fcf2e3" stroke="#d9481f" stroke-width="2.2"/>
+      <rect x="118" y="46" width="24" height="8" rx="3" fill="#d9481f"/>
+    </svg>`,
+    coffee: `<svg viewBox="0 0 180 110" width="160" height="98" fill="none" aria-hidden="true">
+      <rect x="52" y="24" width="52" height="64" rx="8" fill="#fcf2e3" stroke="#b98a52" stroke-width="2.5"/>
+      <rect x="61" y="37" width="34" height="22" rx="4" fill="#147a5e"/>
+      <circle cx="78" cy="48" r="5" fill="#fcf2e3"/>
+      <path d="M112 52h24v20a12 12 0 0 1-24 0V52z" fill="#ffffff" stroke="#13231d" stroke-width="2.5"/>
+      <path d="M136 56h5a5 5 0 0 1 0 10h-5" stroke="#13231d" stroke-width="2.5"/>
+      <path d="M120 44c0-3 2-4 2-7M128 44c0-3 2-4 2-7" stroke="#d9481f" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`,
+    bottle: `<svg viewBox="0 0 180 110" width="160" height="98" fill="none" aria-hidden="true">
+      <circle cx="90" cy="56" r="38" fill="#dcefe7" opacity="0.7"/>
+      <rect x="74" y="28" width="32" height="64" rx="10" fill="#147a5e"/>
+      <rect x="78" y="16" width="24" height="12" rx="4" fill="#13231d"/>
+      <rect x="82" y="42" width="16" height="30" rx="4" fill="#ffffff" opacity="0.22"/>
+      <path d="M102 22h7a4 4 0 0 1 4 4v6" stroke="#13231d" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`,
+    jacket: `<svg viewBox="0 0 180 110" width="160" height="98" fill="none" aria-hidden="true">
+      <path d="M72 24l18 8 18-8 24 14-8 22-14-6v36H70V54l-14 6-8-22 24-14z" fill="#147a5e"/>
+      <path d="M90 32v58" stroke="#e6f4ef" stroke-width="2.5" stroke-dasharray="4 4"/>
+      <circle cx="78" cy="24" r="5" fill="#13231d"/>
+      <circle cx="102" cy="24" r="5" fill="#13231d"/>
+      <path d="M76 64h10M94 64h10" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`,
+    charger: `<svg viewBox="0 0 180 110" width="160" height="98" fill="none" aria-hidden="true">
+      <rect x="58" y="24" width="64" height="62" rx="14" fill="#ffffff" stroke="#147a5e" stroke-width="3"/>
+      <rect x="72" y="38" width="14" height="6" rx="3" fill="#13231d"/>
+      <rect x="94" y="38" width="14" height="6" rx="3" fill="#13231d"/>
+      <rect x="72" y="52" width="14" height="6" rx="3" fill="#147a5e"/>
+      <rect x="94" y="52" width="14" height="6" rx="3" fill="#d9481f"/>
+      <path d="M84 72h12" stroke="#9ec9b8" stroke-width="3" stroke-linecap="round"/>
+      <rect x="46" y="42" width="12" height="6" rx="2" fill="#89a89d"/>
+      <rect x="46" y="60" width="12" height="6" rx="2" fill="#89a89d"/>
+    </svg>`
+  };
+  return illustrations[key] || illustrations.headphones;
+}
+
+/* ==========================================================================
+   RENDER CÁC KHU VỰC
+   ========================================================================== */
+
+function renderCarousel() {
+  const stage = document.getElementById("carousel-stage");
+  const dotsWrap = document.getElementById("carousel-dots");
+  const statusEl = document.getElementById("carousel-status");
+  if (!stage || !dotsWrap || !statusEl) return;
+
+  const slide = FEATURED_SLIDES_DATA[state.slideIndex];
+  const countdown = getDeadlineCountdown(slide.deadline);
+  const shortDate = formatShortDate(slide.deadline);
+
+  stage.innerHTML = `
+    <article class="featured-slide">
+      <div class="featured-left">
+        <div>
+          <div class="featured-badges">
+            <span class="pill ${getStorePillClass(slide.store)}">${slide.store}</span>
+            ${slide.isNew ? `<span class="pill pill-new">Mới</span>` : ""}
+            ${slide.isSample ? `<span class="pill pill-sample">Mẫu</span>` : ""}
+          </div>
+          <h3 class="featured-title" style="margin-top: 12px;">${slide.title}</h3>
+          <p class="featured-desc" style="margin-top: 10px;">${slide.description}</p>
+        </div>
+
+        <div>
+          <div class="featured-meta">
+            <span class="pill pill-deadline">
+              ${CLOCK_SVG}
+              <span>${countdown} · Hạn ${shortDate}</span>
+            </span>
+          </div>
+
+          <div class="featured-actions">
+            <a href="${slide.url}" class="btn btn-primary" data-featured-category="${slide.category}" data-placeholder="featured-deal">Xem deal</a>
+            <span class="featured-editorial-note">${slide.editorialNote}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-right" aria-label="Mức ưu đãi nổi bật ${slide.highlightNumber} ${slide.highlightUnit}">
+        <div class="cream-top">
+          <span>${slide.highlightTag}</span>
+          <span>#${String(state.slideIndex + 1).padStart(2, "0")}</span>
+        </div>
+        <div class="cream-figure">
+          <span class="cream-number">${slide.highlightNumber}</span>
+          <span class="cream-unit">${slide.highlightUnit}</span>
+        </div>
+        <p class="cream-caption">${slide.highlightCaption}</p>
+      </div>
+    </article>
+  `;
+
+  dotsWrap.innerHTML = FEATURED_SLIDES_DATA.map(
+    (item, idx) => `
+      <button
+        type="button"
+        class="carousel-dot ${idx === state.slideIndex ? "is-active" : ""}"
+        role="tab"
+        aria-selected="${idx === state.slideIndex ? "true" : "false"}"
+        aria-label="Chuyển tới slide ${idx + 1}: ${item.title}"
+        data-slide-index="${idx}"
+      ></button>
+    `
+  ).join("");
+
+  statusEl.textContent = `${state.slideIndex + 1} / ${FEATURED_SLIDES_DATA.length}`;
+}
+
+function goToSlide(index) {
+  const total = FEATURED_SLIDES_DATA.length;
+  state.slideIndex = ((index % total) + total) % total;
+  renderCarousel();
+}
+
+function startCarouselAutoplay() {
+  stopCarouselAutoplay();
+  if (state.carouselPaused) return;
+  state.carouselTimer = window.setInterval(() => {
+    goToSlide(state.slideIndex + 1);
+  }, 6000);
+}
+
+function stopCarouselAutoplay() {
+  if (state.carouselTimer) {
+    window.clearInterval(state.carouselTimer);
+    state.carouselTimer = null;
+  }
+}
+
+function renderQuickCategoriesAndFilters() {
+  const quickWrap = document.getElementById("quick-cat-links");
+  const filterWrap = document.getElementById("category-filters");
+
+  if (quickWrap) {
+    quickWrap.innerHTML = CATEGORIES_DATA.map(
+      (cat) => `
+        <a href="#deals" class="quick-cat-link" data-jump-category="${cat.id}">
+          ${cat.name}
+        </a>
+      `
+    ).join("");
+  }
+
+  if (filterWrap) {
+    const pills = [
+      `<button type="button" class="filter-pill ${state.category === "all" ? "is-active" : ""}" data-category="all">Tất cả danh mục</button>`,
+      ...CATEGORIES_DATA.map(
+        (cat) => `
+          <button type="button" class="filter-pill ${state.category === cat.id ? "is-active" : ""}" data-category="${cat.id}">
+            ${cat.name}
+          </button>
+        `
+      )
+    ];
+    filterWrap.innerHTML = pills.join("");
+  }
+}
+
+function getFilteredDeals() {
+  const normQuery = normalizeVietnamese(state.query);
+  return DEALS_DATA.filter((deal) => {
+    if (state.store !== "all" && deal.store !== state.store) return false;
+    if (state.category !== "all" && deal.category !== state.category) return false;
+    if (normQuery) {
+      const haystack = normalizeVietnamese(
+        `${deal.title} ${deal.note} ${deal.store} ${getCategoryName(deal.category)}`
+      );
+      if (!haystack.includes(normQuery)) return false;
+    }
+    return true;
+  });
+}
+
+function renderDeals() {
+  const grid = document.getElementById("deals-grid");
+  const empty = document.getElementById("deals-empty");
+  const counter = document.getElementById("deals-counter");
+  if (!grid || !empty || !counter) return;
+
+  const filtered = getFilteredDeals();
+  counter.textContent = `Hiển thị ${filtered.length} / ${DEALS_DATA.length} deal mẫu`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = "";
+    empty.hidden = false;
+    return;
+  }
+
+  empty.hidden = true;
+  grid.innerHTML = filtered
+    .map((deal) => {
+      const isFav = state.favorites.has(deal.id);
+      const countdown = getDeadlineCountdown(deal.deadline);
+      const shortDate = formatShortDate(deal.deadline);
+      const catName = getCategoryName(deal.category);
+
+      return `
+        <article class="deal-card">
+          <div class="deal-card-top">
+            <div class="deal-badges">
+              <span class="pill ${getStorePillClass(deal.store)}">${deal.store}</span>
+              ${deal.isSample ? `<span class="pill pill-sample">Mẫu</span>` : ""}
+            </div>
+            <button
+              type="button"
+              class="fav-btn"
+              data-fav-id="${deal.id}"
+              aria-pressed="${isFav ? "true" : "false"}"
+              aria-label="${isFav ? "Bỏ yêu thích" : "Thêm vào yêu thích"}"
+              title="${isFav ? "Đã lưu" : "Lưu deal"}"
+            >
+              ${HEART_SVG}
+            </button>
+          </div>
+
+          <div class="deal-thumb">
+            ${getProductIllustrationSvg(deal.illustration)}
+            <span class="deal-thumb-cat">${catName}</span>
+          </div>
+
+          <h3 class="deal-title">${deal.title}</h3>
+          <p class="deal-note">${deal.note}</p>
+
+          <div class="deal-pricing">
+            <span class="price-old">${formatYen(deal.oldPrice)}</span>
+            <span class="price-new">${formatYen(deal.newPrice)}</span>
+            <span class="price-off">-${deal.discountPercent}%</span>
+          </div>
+
+          <div class="deal-footer">
+            <span class="deal-deadline">
+              ${CLOCK_SVG}
+              <span>${countdown} · ${shortDate}</span>
+            </span>
+            <a href="${deal.url}" class="deal-link" data-placeholder="deal">Xem deal →</a>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function renderCampaigns() {
+  const listEl = document.getElementById("campaign-list");
+  const timelineEl = document.getElementById("upcoming-timeline");
+
+  if (listEl) {
+    const sorted = [...CAMPAIGNS_DATA].sort(
+      (a, b) => new Date(a.endDate).getTime() - new Date(b.endDate).getTime()
+    );
+
+    listEl.innerHTML = sorted
+      .map((camp) => {
+        const countdown = getDeadlineCountdown(camp.endDate);
+        const endFormatted = formatDateTime(camp.endDate);
+        const entryPill = camp.requiresEntry
+          ? `<span class="pill pill-entry-yes">Cần đăng ký</span>`
+          : `<span class="pill pill-entry-no">Không cần đăng ký</span>`;
+
+        return `
+          <article class="campaign-row">
+            <div class="campaign-pills">
+              <span class="pill ${getStorePillClass(camp.store)}">${camp.store}</span>
+              ${entryPill}
+            </div>
+            <div class="campaign-info">
+              <h3>${camp.title}</h3>
+              <p class="campaign-jp">${camp.jpSubtitle}</p>
+            </div>
+            <div class="campaign-benefit">${camp.benefit}</div>
+            <div class="campaign-deadline">
+              <span class="campaign-countdown">${countdown}</span>
+              <span class="campaign-date">Hết hạn ${endFormatted}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  if (timelineEl) {
+    const sortedUpcoming = [...UPCOMING_CAMPAIGNS_DATA].sort(
+      (a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime()
+    );
+
+    timelineEl.innerHTML = sortedUpcoming
+      .map((item) => {
+        const startLabel = getStartCountdown(item.startDate);
+        const rangeText = `${formatShortDate(item.startDate)} – ${formatShortDate(item.endDate)}`;
+
+        return `
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-when">
+              <span class="timeline-start">${startLabel}</span>
+              <span class="timeline-dates">${rangeText}</span>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-title-row">
+                <span class="pill ${getStorePillClass(item.store)}">${item.store}</span>
+                <span class="timeline-title">${item.title}</span>
+              </div>
+              <span class="timeline-jp">${item.jpSubtitle}</span>
+            </div>
+            <div class="timeline-benefit">${item.benefit}</div>
+          </li>
+        `;
+      })
+      .join("");
+  }
+}
+
+function renderCategoriesGrid() {
+  const grid = document.getElementById("category-grid");
+  if (!grid) return;
+
+  grid.innerHTML = CATEGORIES_DATA.map((cat) => {
+    const count = DEALS_DATA.filter((d) => d.category === cat.id).length;
+    return `
+      <button type="button" class="category-card" data-jump-category="${cat.id}">
+        <span class="category-icon" aria-hidden="true">${getCategoryIconSvg(cat.icon)}</span>
+        <span class="category-meta">
+          <span class="category-name">${cat.name}</span>
+          <span class="category-count">${count} deal mẫu</span>
+        </span>
+      </button>
+    `;
+  }).join("");
+}
+
+function syncFilterPillStates() {
+  document.querySelectorAll("#store-filters .filter-pill").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.store === state.store);
+  });
+  document.querySelectorAll("#category-filters .filter-pill").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.category === state.category);
+  });
+}
+
+/* ==========================================================================
+   TOAST THÔNG BÁO
+   ========================================================================== */
+
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.hidden = false;
+  if (toastTimer) window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    toast.hidden = true;
+  }, 3200);
+}
+
+/* ==========================================================================
+   SỰ KIỆN TƯƠNG TÁC
+   ========================================================================== */
+
+function bindEvents() {
+  // Mobile menu
+  const menuToggle = document.getElementById("menu-toggle");
+  const mobileDrawer = document.getElementById("mobile-drawer");
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = !mobileDrawer.hidden;
+      mobileDrawer.hidden = isOpen;
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    mobileDrawer.addEventListener("click", (e) => {
+      if (e.target.closest("a")) {
+        mobileDrawer.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // Carousel controls
+  const prevBtn = document.getElementById("carousel-prev");
+  const nextBtn = document.getElementById("carousel-next");
+  const pauseBtn = document.getElementById("carousel-pause");
+  const dotsWrap = document.getElementById("carousel-dots");
+  const stage = document.getElementById("carousel-stage");
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      goToSlide(state.slideIndex - 1);
+      startCarouselAutoplay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      goToSlide(state.slideIndex + 1);
+      startCarouselAutoplay();
+    });
+  }
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener("click", () => {
+      state.carouselPaused = !state.carouselPaused;
+      pauseBtn.setAttribute("aria-pressed", String(state.carouselPaused));
+      const icon = pauseBtn.querySelector(".pause-icon");
+      const label = pauseBtn.querySelector(".pause-label");
+      if (icon) icon.textContent = state.carouselPaused ? "▶" : "❚❚";
+      if (label) label.textContent = state.carouselPaused ? "Tiếp tục" : "Tạm dừng";
+
+      if (state.carouselPaused) {
+        stopCarouselAutoplay();
+      } else {
+        startCarouselAutoplay();
+      }
+    });
+  }
+
+  if (dotsWrap) {
+    dotsWrap.addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-slide-index]");
+      if (!dot) return;
+      goToSlide(Number(dot.dataset.slideIndex));
+      startCarouselAutoplay();
+    });
+  }
+
+  if (stage) {
+    stage.addEventListener("mouseenter", stopCarouselAutoplay);
+    stage.addEventListener("mouseleave", startCarouselAutoplay);
+  }
+
+  // Search form & live filter
+  const searchForm = document.getElementById("search-form");
+  const searchInput = document.getElementById("deal-search");
+  const clearBtn = document.getElementById("clear-search-btn");
+
+  const updateSearch = (value) => {
+    state.query = value;
+    if (clearBtn) clearBtn.hidden = !value.trim();
+    renderDeals();
+  };
+
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      updateSearch(e.target.value);
+    });
+  }
+
+  if (clearBtn && searchInput) {
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      updateSearch("");
+      searchInput.focus();
+    });
+  }
+
+  if (searchForm && searchInput) {
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      updateSearch(searchInput.value);
+      const dealsSection = document.getElementById("deals");
+      if (dealsSection) {
+        dealsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+
+  // Store filter pills
+  const storeFilters = document.getElementById("store-filters");
+  if (storeFilters) {
+    storeFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-store]");
+      if (!btn) return;
+      state.store = btn.dataset.store;
+      syncFilterPillStates();
+      renderDeals();
+    });
+  }
+
+  // Category filter pills
+  const categoryFilters = document.getElementById("category-filters");
+  if (categoryFilters) {
+    categoryFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      syncFilterPillStates();
+      renderDeals();
+    });
+  }
+
+  // Reset filters button
+  const resetBtn = document.getElementById("reset-filters-btn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      state.store = "all";
+      state.category = "all";
+      state.query = "";
+      if (searchInput) searchInput.value = "";
+      if (clearBtn) clearBtn.hidden = true;
+      syncFilterPillStates();
+      renderDeals();
+    });
+  }
+
+  // Favorite toggle & jump-to-category & placeholder links (event delegation)
+  document.addEventListener("click", (e) => {
+    const favBtn = e.target.closest("[data-fav-id]");
+    if (favBtn) {
+      const id = favBtn.dataset.favId;
+      if (state.favorites.has(id)) {
+        state.favorites.delete(id);
+        favBtn.setAttribute("aria-pressed", "false");
+        favBtn.setAttribute("aria-label", "Thêm vào yêu thích");
+        showToast("Đã bỏ khỏi danh sách yêu thích.");
+      } else {
+        state.favorites.add(id);
+        favBtn.setAttribute("aria-pressed", "true");
+        favBtn.setAttribute("aria-label", "Bỏ yêu thích");
+        showToast("Đã lưu vào danh sách yêu thích.");
+      }
+      saveFavorites();
+      return;
+    }
+
+    const catJump = e.target.closest("[data-jump-category]");
+    if (catJump) {
+      e.preventDefault();
+      state.category = catJump.dataset.jumpCategory;
+      syncFilterPillStates();
+      renderDeals();
+      const dealsSection = document.getElementById("deals");
+      if (dealsSection) {
+        dealsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+
+    const placeholder = e.target.closest("[data-placeholder]");
+    if (placeholder) {
+      e.preventDefault();
+      const kind = placeholder.dataset.placeholder;
+      if (kind === "discord") {
+        showToast("Link mời Discord Săn Deal Nhật sẽ được cập nhật tại đây.");
+      } else if (kind === "featured-deal") {
+        const cat = placeholder.dataset.featuredCategory;
+        if (cat) {
+          state.category = cat;
+          syncFilterPillStates();
+          renderDeals();
+          const dealsSection = document.getElementById("deals");
+          if (dealsSection) dealsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        showToast("Đang xem dữ liệu mẫu — đã lọc tới danh mục tương ứng bên dưới.");
+      } else if (kind === "guide") {
+        showToast("Bài hướng dẫn chi tiết sẽ được xuất bản trong bản cập nhật tới.");
+      } else {
+        showToast("Thẻ deal mẫu để xem bố cục — liên kết thật sẽ gắn khi đăng deal.");
+      }
+    }
+  });
+}
+
+/* ==========================================================================
+   KHỞI TẠO
+   ========================================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadFavorites();
+  renderCarousel();
+  renderQuickCategoriesAndFilters();
+  renderDeals();
+  renderCampaigns();
+  renderCategoriesGrid();
+  bindEvents();
+  startCarouselAutoplay();
+});
