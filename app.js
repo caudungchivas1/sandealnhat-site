@@ -220,87 +220,56 @@ DEALS_DATA.forEach((deal) => {
 
 const CAMPAIGNS_DATA = [
   {
-    id: "camp-1",
+    id: "camp-paypay-20261218",
     store: "Yahoo!",
     requiresEntry: true,
-    title: "Ngày số 5 & 15 — Nhân điểm PayPay cho đơn đủ điều kiện",
-    jpSubtitle: "Yahoo!ショッピング 5のつく日キャンペーン",
-    benefit: "+4%",
-    endDate: "2026-12-17T23:59:00+09:00",
-    isSample: true
+    title: "Siêu lễ hội PayPay trên Yahoo! Shopping",
+    jpSubtitle: "超PayPay祭",
+    benefit: "12/18–12/20",
+    endDate: "2026-12-20T23:59:00+09:00",
+    isSample: false
   },
   {
-    id: "camp-2",
-    store: "Rakuten",
-    requiresEntry: true,
-    title: "Lễ hội tích điểm theo số shop mua sắm cuối năm",
-    jpSubtitle: "楽天 大感謝祭 ショップ買いまわり",
-    benefit: "Tới +9%",
-    endDate: "2026-12-19T01:59:00+09:00",
-    isSample: true
-  },
-  {
-    id: "camp-3",
+    id: "camp-audible-20261217",
     store: "Amazon",
     requiresEntry: false,
-    title: "Ưu đãi giảm sâu danh mục phụ kiện điện tử & gia dụng mùa đông",
-    jpSubtitle: "Amazon 季節先取り・ホリデーセール対象商品",
-    benefit: "Tới 45%OFF",
-    endDate: "2026-12-21T23:59:00+09:00",
-    isSample: true
+    title: "Audible Premium 3 tháng ¥99/tháng + thẻ quà tặng Amazon ¥500",
+    jpSubtitle: "Audible プレミアムプラン キャンペーン",
+    benefit: "¥500 quà tặng",
+    endDate: "2026-12-23T23:59:00+09:00",
+    isSample: false
   },
   {
-    id: "camp-4",
-    store: "Rakuten",
+    id: "camp-oisix-20261217",
+    store: "Oisix",
     requiresEntry: false,
-    title: "Super DEAL hoàn điểm cao cho sản phẩm chính hãng chọn lọc",
-    jpSubtitle: "楽天スーパーDEAL 対象アイテムポイントバック",
-    benefit: "Tới 50% điểm",
-    endDate: "2026-12-25T09:59:00+09:00",
-    isSample: true
+    title: "Bộ dùng thử Oisix 16 món giảm 77% còn ¥1,980",
+    jpSubtitle: "Oisix おためしセット",
+    benefit: "77% OFF",
+    endDate: "2026-12-24T10:00:00+09:00",
+    isSample: false
   },
   {
-    id: "camp-5",
+    id: "camp-music-20261217",
     store: "Amazon",
-    requiresEntry: true,
-    title: "Hoàn điểm cho đơn hàng tổng từ ¥10,000 trong đợt ưu đãi",
-    jpSubtitle: "Amazon ポイントアップキャンペーン",
-    benefit: "+5%",
-    endDate: "2026-12-26T23:59:00+09:00",
-    isSample: true
+    requiresEntry: false,
+    title: "Amazon Music Unlimited miễn phí 3 tháng đầu cho thành viên mới",
+    jpSubtitle: "Amazon Music Unlimited 3か月無料",
+    benefit: "3 tháng 0¥",
+    endDate: "2027-01-11T23:59:00+09:00",
+    isSample: false
   }
 ];
 
 const UPCOMING_CAMPAIGNS_DATA = [
   {
-    id: "up-1",
-    store: "Rakuten",
-    requiresEntry: true,
-    title: "Ngày số 0 & 5 cộng thêm điểm khi dùng thẻ Rakuten",
-    jpSubtitle: "毎月5と0のつく日は楽天カード利用でポイントアップ",
-    benefit: "+4%",
-    startDate: "2026-12-20T00:00:00+09:00",
-    endDate: "2026-12-20T23:59:00+09:00"
-  },
-  {
-    id: "up-2",
+    id: "up-yahoo-5-20261225",
     store: "Yahoo!",
-    requiresEntry: true,
-    title: "Chủ Nhật ưu đãi cộng điểm cho nhóm hàng tiêu dùng & gia dụng",
-    jpSubtitle: "Yahoo!ショッピング プレミアムな日曜日",
-    benefit: "+5%",
-    startDate: "2026-12-27T00:00:00+09:00",
-    endDate: "2026-12-27T23:59:00+09:00"
-  },
-  {
-    id: "up-3",
-    store: "Amazon",
-    requiresEntry: true,
-    title: "Đợt sale mở màn năm mới Hatsuuri & túi may mắn Fukubukuro",
-    jpSubtitle: "Amazon 初売りスマイルSALE（予定）",
-    benefit: "Tới 50%OFF",
-    startDate: "2027-01-03T09:00:00+09:00",
-    endDate: "2027-01-07T23:59:00+09:00"
+    title: "Ngày 25 — nhân điểm PayPay trên Yahoo! Shopping (ngày có số 5)",
+    jpSubtitle: "Yahoo!ショッピング 5のつく日",
+    benefit: "Nhân điểm",
+    startDate: "2026-12-25T00:00:00+09:00",
+    endDate: "2026-12-25T23:59:00+09:00"
   }
 ];
 
@@ -1034,7 +1003,7 @@ function bindEvents() {
           const dealsSection = document.getElementById("deals");
           if (dealsSection) dealsSection.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-        showToast("Đang xem dữ liệu mẫu — đã lọc tới danh mục tương ứng bên dưới.");
+        showToast("Đã lọc tới danh mục tương ứng bên dưới.");
       } else if (kind === "guide") {
         showToast("Bài hướng dẫn chi tiết sẽ được xuất bản trong bản cập nhật tới.");
       } else {
