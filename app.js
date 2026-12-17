@@ -8,6 +8,7 @@ const CATEGORIES_DATA = [
   { id: "electronics", name: "Điện tử & máy ảnh", icon: "camera" },
   { id: "pc", name: "PC & phụ kiện", icon: "laptop" },
   { id: "apps", name: "App & dịch vụ số", icon: "apps" },
+  { id: "games", name: "Game & máy chơi game", icon: "games" },
   { id: "appliances", name: "Gia dụng", icon: "appliance" },
   { id: "living", name: "Đời sống & nhà ở", icon: "home" },
   { id: "beauty", name: "Làm đẹp", icon: "sparkle" },
@@ -67,6 +68,19 @@ const FEATURED_SLIDES_DATA = [
     editorialNote: "Chỉ áp dụng cho đăng ký thành viên mới; đặt nhắc hủy trước khi hết 3 tháng nếu không muốn gia hạn.",
     category: "apps",
     url: "https://music.amazon.co.jp/"
+  },
+  {
+    id: "slide-xbox-series-x",
+    store: "Sofmap",
+    category: "games",
+    title: "Xbox Series X 1TB: mua ¥117,980 — Morimori thu ¥134,300",
+    note: "Chênh lệch khoảng ¥16,320 trước phí vận chuyển. Giá bán theo dữ liệu mottoku ghi nhận 06/11/2026, giá thu mua Morimori ngày 17/12/2026.",
+    priceLabel: "¥117,980",
+    badge: "Chênh ¥16,320",
+    deadline: "",
+    url: "https://a.sofmap.com/product_detail.aspx?sku=101921147",
+    isSample: false,
+    illustration: "charger"
   }
 ];
 
@@ -204,6 +218,86 @@ const DEALS_DATA = [
     points: 6462,
     verifiedAt: "2026-12-17T19:41:00+09:00",
     source: "買取X"
+  },
+  {
+    id: "deal-xbox-series-x-20261217",
+    store: "Sofmap",
+    category: "games",
+    title: "Xbox Series X 1TB bản đĩa EP2-63835 — Morimori thu mua ¥134,300",
+    note: "Giá bán ¥117,980 tại Sofmap theo dữ liệu mottoku ghi nhận ngày 06/11/2026. Morimori thu mua máy mới ¥134,300 (giá ngày 17/12/2026), chênh lệch khoảng ¥16,320 trước phí vận chuyển. Giá bán có thể đã thay đổi từ ngày ghi nhận.",
+    oldPrice: 117980,
+    newPrice: 117980,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://a.sofmap.com/product_detail.aspx?sku=101921147",
+    isSample: false,
+    illustration: "charger",
+    jan: "4549576275383",
+    image: "images/4549576275383.jpg",
+    buybackPrice: 134300,
+    points: 0,
+    verifiedAt: "2026-12-17T20:13:00+09:00",
+    source: "mottoku + Morimori"
+  },
+  {
+    id: "deal-ps5-slim-disc-20261217",
+    store: "Qoo10",
+    category: "games",
+    title: "PS5 Slim bản đĩa CFI-2000A01 — Morimori thu mua ¥136,000",
+    note: "Giá bán ¥124,948 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 27/11/2026. Morimori thu mua máy mới ¥136,000 (giá ngày 17/12/2026), chênh lệch khoảng ¥11,052 trước phí vận chuyển. Giá bán có thể đã thay đổi từ ngày ghi nhận.",
+    oldPrice: 124948,
+    newPrice: 124948,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://www.qoo10.jp/g/1074438568",
+    isSample: false,
+    illustration: "charger",
+    jan: "4948872415934",
+    image: "images/4948872415934.jpg",
+    buybackPrice: 136000,
+    points: 0,
+    verifiedAt: "2026-12-17T20:13:00+09:00",
+    source: "mottoku + Morimori"
+  },
+  {
+    id: "deal-ps5-digital-b02s-20261217",
+    store: "Qoo10",
+    category: "games",
+    title: "PS5 Digital Edition bản Nhật CFI-2200B02S — Morimori thu mua ¥55,300",
+    note: "Giá bán ¥51,129 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 28/11/2026 (Costco ghi nhận ¥54,280 ngày 03/12). Morimori thu mua ¥55,300 cho máy mới thuộc lô sản xuất đến tháng 9/2026 — kiểm tra số serial ở đáy hộp trước khi bán lại. Chênh lệch khoảng ¥4,171 trước phí vận chuyển.",
+    oldPrice: 51129,
+    newPrice: 51129,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://www.qoo10.jp/g/1074356870",
+    isSample: false,
+    illustration: "charger",
+    jan: "4948872418249",
+    image: "images/4948872418249.jpg",
+    buybackPrice: 55300,
+    points: 0,
+    verifiedAt: "2026-12-17T20:13:00+09:00",
+    source: "mottoku + Morimori"
+  },
+  {
+    id: "deal-dualsense-gta6-20261217",
+    store: "Edion",
+    category: "games",
+    title: "Tay cầm DualSense GTA VI trắng giới hạn — Morimori thu mua ¥15,300",
+    note: "Giá bán ¥12,470 tại Edion theo dữ liệu mottoku ghi nhận ngày 10/12/2026 (Costco ¥10,980 nhưng cần thẻ thành viên). Morimori thu mua ¥15,300, chênh lệch khoảng ¥2,830. Lưu ý: Morimori chỉ nhận thu mua mã này tại cửa hàng sau khi đặt lịch và được duyệt, không nhận gửi trực tiếp.",
+    oldPrice: 12470,
+    newPrice: 12470,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://www.edion.com/detail.html?p_cd=00086877305",
+    isSample: false,
+    illustration: "charger",
+    jan: "4948872417501",
+    image: "images/4948872417501.jpg",
+    buybackPrice: 15300,
+    points: 0,
+    verifiedAt: "2026-12-17T20:13:00+09:00",
+    source: "mottoku + Morimori"
   }
 ];
 
@@ -423,7 +517,8 @@ function getCategoryIconSvg(iconKey) {
     coffee: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1.5a3.5 3.5 0 0 1 0 7H17"/><path d="M3 8h14v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M7 2v3M11 2v3"/></svg>`,
     tent: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20L12 4l9 16H3z"/><path d="M12 12l3.5 8M12 12l-3.5 8"/></svg>`,
     shirt: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l5 3-2 4-3-1.5V21H8V8.5L5 10 3 6l5-3a4 4 0 0 0 8 0z"/></svg>`,
-    apps: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><rect x="9" y="9" width="2.6" height="2.6" rx="0.7"/><rect x="13" y="9" width="2.6" height="2.6" rx="0.7"/><rect x="9" y="13" width="2.6" height="2.6" rx="0.7"/><rect x="13" y="13" width="2.6" height="2.6" rx="0.7"/></svg>`
+    apps: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><rect x="9" y="9" width="2.6" height="2.6" rx="0.7"/><rect x="13" y="9" width="2.6" height="2.6" rx="0.7"/><rect x="9" y="13" width="2.6" height="2.6" rx="0.7"/><rect x="13" y="13" width="2.6" height="2.6" rx="0.7"/></svg>`,
+    games: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6A3 3 0 0 0 5.9 17.5c.8 0 1.6-.3 2.1-.9L9.4 15h5.2l1.4 1.6c.5.6 1.3.9 2.1.9a3 3 0 0 0 2.9-2.3l.9-4.6A4.7 4.7 0 0 0 17.3 5Z"/></svg>`
   };
   return icons[iconKey] || icons.camera;
 }
