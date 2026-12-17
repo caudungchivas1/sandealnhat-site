@@ -184,6 +184,26 @@ const DEALS_DATA = [
     buybackPrice: null,
     verifiedAt: "2026-12-17T19:19:00+09:00",
     source: "mottoku"
+  },
+  {
+    id: "deal-sel14tc-20261217",
+    store: "Yahoo!",
+    category: "electronics",
+    title: "Ống chuyển tiêu cự Sony SEL14TC 1.4x — Morimori thu mua ¥60,300",
+    note: "Giá ¥68,178 tại イーベスト Yahoo!店, miễn phí vận chuyển, hàng đặt trước giao trong 1 tháng, mỗi người 1 chiếc. Điểm hoàn hiển thị 6,462pt (10.3%): ở mức này bán lại cho Morimori lỗ khoảng ¥1,416. Đăng ký đủ chiến dịch điểm của Yahoo! (tới 14.3%, khoảng 8,941pt) thì chuyển thành lời khoảng ¥1,063. Điểm thực tế tùy tài khoản và giới hạn từng chiến dịch.",
+    oldPrice: 68178,
+    newPrice: 68178,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/ebest/4548736038462.html",
+    isSample: false,
+    illustration: "charger",
+    jan: "4548736038462",
+    image: "images/4548736038462.jpg",
+    buybackPrice: 60300,
+    points: 6462,
+    verifiedAt: "2026-12-17T19:41:00+09:00",
+    source: "買取X"
   }
 ];
 
@@ -194,7 +214,7 @@ const DEALS_DATA = [
    - image: đường dẫn/URL ảnh sản phẩm (ảnh từ sàn hoặc ảnh tạo bằng AI);
      trống thì thẻ dùng hình minh họa SVG như trước
    - buybackPrice: giá thu mua cao nhất đã kiểm chứng (¥, số);
-     có giá trị thì thẻ tự tính Lời/Lỗ = buybackPrice - newPrice
+     có giá trị thì thẻ tự tính Lời/Lỗ = buybackPrice - (newPrice - points)
    - url: link mua hàng thật (link affiliate khi đã đăng ký);
      khác "#" thì nút "Xem deal" mở thẳng link, không còn là placeholder
    - verifiedAt: thời điểm kiểm chứng giá (ISO 8601 +09:00)
@@ -213,6 +233,7 @@ DEALS_DATA.forEach((deal) => {
   deal.jan = deal.jan || "";
   deal.image = deal.image || "";
   deal.buybackPrice = typeof deal.buybackPrice === "number" ? deal.buybackPrice : null;
+  deal.points = typeof deal.points === "number" ? deal.points : 0;
   deal.verifiedAt = deal.verifiedAt || "";
   deal.source = deal.source || "";
 });
@@ -677,7 +698,7 @@ function renderDeals() {
           </div>
 
           ${deal.jan ? `<div class="deal-meta"><span class="deal-jan">JAN ${deal.jan}</span>${deal.verifiedAt ? `<span class="deal-verified">Kiểm chứng ${formatShortDate(deal.verifiedAt)}</span>` : ""}</div>` : ""}
-          ${deal.buybackPrice !== null ? `<div class="deal-buyback"><span>Thu mua ${formatYen(deal.buybackPrice)}</span><span class="${deal.buybackPrice - deal.newPrice >= 0 ? "profit-pos" : "profit-neg"}">${deal.buybackPrice - deal.newPrice >= 0 ? "Lời" : "Lỗ"} ${formatYen(Math.abs(deal.buybackPrice - deal.newPrice))}</span></div>` : ""}
+          ${deal.buybackPrice !== null ? `<div class="deal-buyback"><span>Thu mua ${formatYen(deal.buybackPrice)}${deal.points > 0 ? ` · Điểm hoàn ${formatYen(deal.points)}` : ""}</span><span class="${deal.buybackPrice - (deal.newPrice - deal.points) >= 0 ? "profit-pos" : "profit-neg"}">${deal.buybackPrice - (deal.newPrice - deal.points) >= 0 ? "Lời" : "Lỗ"} ${formatYen(Math.abs(deal.buybackPrice - (deal.newPrice - deal.points)))}</span></div>` : ""}
 
           <div class="deal-footer">
             <span class="deal-deadline">
