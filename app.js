@@ -8,10 +8,13 @@
 const AFFILIATE = { rakuten: "", yahoo: "", moshimo: "" };
 
 const CATEGORIES_DATA = [
-  { id: "electronics", name: "Điện tử & máy ảnh", icon: "camera" },
-  { id: "pc", name: "PC & phụ kiện", icon: "laptop" },
-  { id: "apps", name: "App & dịch vụ số", icon: "apps" },
+  { id: "camera", name: "Máy ảnh & ống kính", icon: "camera" },
+  { id: "phone", name: "Điện thoại", icon: "phone" },
+  { id: "audio", name: "Âm thanh", icon: "audio" },
   { id: "games", name: "Game & máy chơi game", icon: "games" },
+  { id: "pc", name: "PC & phụ kiện", icon: "laptop" },
+  { id: "electronics", name: "Điện tử", icon: "electronics" },
+  { id: "apps", name: "App & dịch vụ số", icon: "apps" },
   { id: "appliances", name: "Gia dụng", icon: "appliance" },
   { id: "living", name: "Đời sống & nhà ở", icon: "home" },
   { id: "beauty", name: "Làm đẹp", icon: "sparkle" },
@@ -230,7 +233,7 @@ const DEALS_DATA = [
   {
     id: "deal-sel14tc-20261217",
     store: "Yahoo!",
-    category: "electronics",
+    category: "camera",
     title: "Ống chuyển tiêu cự Sony SEL14TC 1.4x — Kaitori X: 買取wiki thu ¥60,800",
     note: "Giá bán ¥68,178 tại イーベスト Yahoo!店, miễn phí vận chuyển, hàng đặt trước giao trong 1 tháng, mỗi người 1 chiếc. Điểm hoàn theo nguồn 6,462pt (10.3%): tính trên mức này chênh lệch với giá thu mua cao nhất trên Kaitori X là −¥916; nếu đạt mức điểm chiến dịch Yahoo! ghi trên nguồn (14.3%, khoảng 8,941pt) thì phép tính chênh lệch là +¥1,563. Một số shop trừ tiền nếu giấy bảo hành có dấu cửa hàng (theo ghi chú của shop trên Kaitori X). Số điểm thực nhận phụ thuộc tài khoản và giới hạn chiến dịch.",
     oldPrice: 68178,
@@ -422,7 +425,7 @@ const DEALS_DATA = [
   {
     id: "deal-instax-square-100-20261218",
     store: "Yahoo!",
-    category: "electronics",
+    category: "camera",
     title: "Film instax SQUARE 100枚 (5 gói 20枚) — Kaitori X thu ¥11.700",
     note: "Bộ 5 gói film 20枚 tại トキワカメラ, giá mottoku ghi nhận 18/12/2026. Kaitori X thu ¥2.340 mỗi gói (PANDA買取), 5 gói là ¥11.700. Chênh lệch trên hai số nguồn −¥550 trước phí vận chuyển.",
     oldPrice: 12250,
@@ -494,7 +497,7 @@ const DEALS_DATA = [
   {
     id: "deal-lumix-tz99k-20261218",
     store: "Yahoo!",
-    category: "electronics",
+    category: "camera",
     title: "Panasonic LUMIX DC-TZ99-K đen — Kaitori X thu ¥63.500",
     note: "Giá mottoku ghi nhận tại ノア商社Yahoo!店 ngày 18/12/2026. Kaitori X: 森森買取 thu ¥63.500 (giấy bảo hành có dấu cửa hàng thì không thu). Chênh lệch trên hai số nguồn −¥8.780 trước phí vận chuyển.",
     oldPrice: 72280,
@@ -518,7 +521,7 @@ const DEALS_DATA = [
   {
     id: "deal-ixy650m-20261218",
     store: "Qoo10",
-    category: "electronics",
+    category: "camera",
     title: "Canon IXY 650 m bạc — Kaitori X thu ¥43.500",
     note: "Giá mottoku ghi nhận trên Qoo10 ngày 18/12/2026. Kaitori X: 森森買取 thu ¥43.500 (giấy bảo hành ghi tên thì không thu). Chênh lệch trên hai số nguồn −¥2.440 trước phí vận chuyển và điểm thành viên.",
     oldPrice: 45940,
@@ -590,7 +593,7 @@ const DEALS_DATA = [
   {
     id: "deal-lumix-tz99w-20261218",
     store: "Yahoo!",
-    category: "electronics",
+    category: "camera",
     title: "Panasonic LUMIX DC-TZ99-W trắng — Kaitori X thu ¥62.700",
     note: "Giá mottoku ghi nhận tại らいぶshop ngày 25/06/2026. Kaitori X: 買取SHOYO thu ¥62.700 (chỉ nhận máy không dấu). Chênh lệch trên hai số nguồn −¥8.555 trước phí vận chuyển.",
     oldPrice: 71255,
@@ -614,7 +617,7 @@ const DEALS_DATA = [
   {
     id: "deal-utsurundesu-10-20261218",
     store: "Yahoo!",
-    category: "electronics",
+    category: "camera",
     title: "Máy ảnh dùng một lần 写ルンです 27枚撮 bộ 10 — Kaitori X thu ¥25.700",
     note: "Giá bộ 10 mottoku ghi nhận tại アールアイジャパンダイレクト ngày 17/12/2026. Kaitori X thu ¥2.570 mỗi chiếc (SY買取センター), 10 chiếc là ¥25.700. Chênh lệch trên hai số nguồn −¥2.800 trước phí vận chuyển.",
     oldPrice: 28500,
@@ -638,7 +641,7 @@ const DEALS_DATA = [
   {
     id: "deal-tamron35150z-20261218",
     store: "Yahoo!",
-    category: "electronics",
+    category: "camera",
     title: "Tamron 35-150mm F/2-2.8 Di III VXD (Nikon Z) — Kaitori X thu ¥153.000",
     note: "Giá mottoku ghi nhận tại Joshin web ngày 18/12/2026 (コジマ cùng mức giá). Kaitori X: PANDA買取 thu ¥153.000 (có dấu trừ ¥6.000). Chênh lệch trên hai số nguồn −¥37.552 trước phí vận chuyển.",
     oldPrice: 190552,
@@ -662,7 +665,7 @@ const DEALS_DATA = [
   {
     id: "deal-motog37j-20261218",
     store: "Yahoo!",
-    category: "electronics",
+    category: "phone",
     title: "Motorola moto g37j SIM-free — Kaitori X thu ¥22.600",
     note: "Giá mottoku ghi nhận tại ECカレント ngày 19/11/2026 kèm 1.400 điểm Ponta. Kaitori X: ゲストモバイル thu ¥22.600 (cần chứng từ mua hàng, mở hộp tính hàng cũ). Chênh lệch sau điểm trên hai số nguồn −¥4.000 trước phí vận chuyển.",
     oldPrice: 28000,
@@ -728,6 +731,10 @@ const DEALS_DATA = [
    - url: link sản phẩm gốc (dùng với rel="noopener" khi chưa có affiliateUrl)
    - affiliateUrl: link tiếp thị liên kết (mặc định ""); khi khác rỗng,
      nút mua dùng affiliateUrl với rel="sponsored noopener" và thẻ hiện nhãn "PR"
+   - stores: mảng tối đa 3 sàn bán [{ name, price, url, affiliateUrl }];
+     khi khác rỗng, thẻ hiển thị panel kiểu Kaitori X với nút mua riêng từng sàn
+     (nhãn PR chỉ hiện cạnh nút có affiliateUrl; Amazon dùng link thường không PR)
+   - effectivePrice: giá thực chất sau điểm/coupon (¥, số; tùy chọn)
    ========================================================================== */
 DEALS_DATA.forEach((deal) => {
   deal.jan = deal.jan || "";
@@ -741,6 +748,18 @@ DEALS_DATA.forEach((deal) => {
   deal.updatedAt = deal.updatedAt || "";
   deal.source = deal.source || "";
   deal.affiliateUrl = typeof deal.affiliateUrl === "string" ? deal.affiliateUrl.trim() : "";
+  deal.stores = Array.isArray(deal.stores)
+    ? deal.stores
+        .filter((s) => s && (s.affiliateUrl || s.url))
+        .slice(0, 3)
+        .map((s) => ({
+          name: s.name || "",
+          price: typeof s.price === "number" ? s.price : null,
+          url: typeof s.url === "string" ? s.url.trim() : "",
+          affiliateUrl: typeof s.affiliateUrl === "string" ? s.affiliateUrl.trim() : ""
+        }))
+    : [];
+  deal.effectivePrice = typeof deal.effectivePrice === "number" ? deal.effectivePrice : null;
 });
 
 
@@ -898,11 +917,28 @@ function getStartCountdown(isoStr) {
   return `Bắt đầu sau ${days} ngày`;
 }
 
+function getStorePlatformKey(storeName) {
+  const s = String(storeName || "").toLowerCase();
+  if (s.includes("amazon")) return "Amazon";
+  if (s.includes("rakuten") || s.includes("楽天")) return "Rakuten";
+  if (s.includes("yahoo")) return "Yahoo!";
+  return storeName || "";
+}
+
 function getStorePillClass(store) {
-  if (store === "Amazon") return "pill-store-amazon";
-  if (store === "Rakuten") return "pill-store-rakuten";
-  if (store === "Yahoo!") return "pill-store-yahoo";
+  const key = getStorePlatformKey(store);
+  if (key === "Amazon") return "pill-store-amazon";
+  if (key === "Rakuten") return "pill-store-rakuten";
+  if (key === "Yahoo!") return "pill-store-yahoo";
   return "pill-store-other";
+}
+
+function getStoreRowClass(storeName) {
+  const key = getStorePlatformKey(storeName);
+  if (key === "Amazon") return "store-row-amazon";
+  if (key === "Rakuten") return "store-row-rakuten";
+  if (key === "Yahoo!") return "store-row-yahoo";
+  return "store-row-other";
 }
 
 function getCategoryName(categoryId) {
@@ -921,6 +957,9 @@ const HEART_SVG = `<svg viewBox="0 0 20 20" width="17" height="17" fill="none" s
 function getCategoryIconSvg(iconKey) {
   const icons = {
     camera: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+    phone: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18" r="0.9" fill="currentColor"/></svg>`,
+    audio: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
+    electronics: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`,
     laptop: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`,
     appliance: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16"/><circle cx="8" cy="6" r="0.9" fill="currentColor"/><circle cx="12" cy="15" r="3"/></svg>`,
     home: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>`,
@@ -1143,11 +1182,19 @@ function renderQuickCategoriesAndFilters() {
 function getFilteredDeals() {
   const normQuery = normalizeVietnamese(state.query);
   return DEALS_DATA.filter((deal) => {
-    if (state.store !== "all" && deal.store !== state.store) return false;
+    if (state.store !== "all") {
+      const storeMatch =
+        deal.store === state.store ||
+        getStorePlatformKey(deal.store) === state.store ||
+        (Array.isArray(deal.stores) &&
+          deal.stores.some((s) => getStorePlatformKey(s.name) === state.store));
+      if (!storeMatch) return false;
+    }
     if (state.category !== "all" && deal.category !== state.category) return false;
     if (normQuery) {
+      const storeNames = Array.isArray(deal.stores) ? deal.stores.map((s) => s.name).join(" ") : "";
       const haystack = normalizeVietnamese(
-        `${deal.title} ${deal.note} ${deal.store} ${deal.jan} ${deal.source} ${getCategoryName(deal.category)}`
+        `${deal.title} ${deal.note} ${deal.store} ${storeNames} ${deal.jan} ${deal.source} ${deal.buybackShop} ${getCategoryName(deal.category)}`
       );
       if (!haystack.includes(normQuery)) return false;
     }
@@ -1177,22 +1224,39 @@ function renderDeals() {
       const countdown = getDeadlineCountdown(deal.deadline);
       const shortDate = formatShortDate(deal.deadline);
       const catName = getCategoryName(deal.category);
+      const stores = Array.isArray(deal.stores)
+        ? deal.stores.filter((s) => s && (s.affiliateUrl || s.url)).slice(0, 3)
+        : [];
+      const hasMultiStores = stores.length > 0;
 
       const updatedLabel = deal.updatedAt ? `Cập nhật ${formatShortDate(deal.updatedAt)}` : "";
       const priceDateShort = deal.priceDate ? deal.priceDate.slice(0, 5) : "";
       const dateLabel = priceDateShort && (!deal.updatedAt || priceDateShort !== formatShortDate(deal.updatedAt))
         ? `Ghi nhận ${priceDateShort} · ${updatedLabel}`
         : (priceDateShort ? `Ghi nhận ${priceDateShort}` : updatedLabel);
-      const spread = deal.buybackPrice !== null ? deal.buybackPrice - (deal.newPrice - deal.points) : null;
       const affiliateHref = typeof deal.affiliateUrl === "string" ? deal.affiliateUrl.trim() : "";
       const hasAffiliate = Boolean(affiliateHref);
-      const buyLinkHtml = hasAffiliate
-        ? `<a href="${affiliateHref}" class="deal-link" target="_blank" rel="sponsored noopener">Xem deal →</a>`
-        : deal.url && deal.url !== "#"
-          ? `<a href="${deal.url}" class="deal-link" target="_blank" rel="noopener">Xem deal →</a>`
-          : `<a href="#" class="deal-link" data-placeholder="deal">Xem deal →</a>`;
-      const imgHref = hasAffiliate ? affiliateHref : (deal.url && deal.url !== "#" ? deal.url : "");
-      const imgRel = hasAffiliate ? "sponsored noopener" : "noopener";
+
+      // Link khi bấm vào ảnh sản phẩm (ưu tiên sàn Yahoo khi dùng stores)
+      let imgHref = "";
+      let imgIsAff = false;
+      if (hasMultiStores) {
+        const yahooStore = stores.find((s) => getStorePlatformKey(s.name) === "Yahoo!");
+        const primaryStore = yahooStore || stores[0];
+        const pAff = typeof primaryStore.affiliateUrl === "string" ? primaryStore.affiliateUrl.trim() : "";
+        if (pAff) {
+          imgHref = pAff;
+          imgIsAff = true;
+        } else if (primaryStore.url && primaryStore.url !== "#") {
+          imgHref = primaryStore.url;
+        }
+      } else if (hasAffiliate) {
+        imgHref = affiliateHref;
+        imgIsAff = true;
+      } else if (deal.url && deal.url !== "#") {
+        imgHref = deal.url;
+      }
+      const imgRel = imgIsAff ? "sponsored noopener" : "noopener";
       const thumbInner = deal.imageHtml
         ? deal.imageHtml
         : deal.image
@@ -1200,6 +1264,92 @@ function renderDeals() {
               ? `<a href="${imgHref}" class="deal-thumb-link" target="_blank" rel="${imgRel}"><img class="deal-img" src="${deal.image}" alt="${deal.title}" loading="lazy"></a>`
               : `<img class="deal-img" src="${deal.image}" alt="${deal.title}" loading="lazy">`)
           : getProductIllustrationSvg(deal.illustration);
+
+      if (hasMultiStores) {
+        const pricedStores = stores.filter((s) => typeof s.price === "number");
+        const lowestStorePrice = pricedStores.length > 0
+          ? Math.min(...pricedStores.map((s) => s.price))
+          : deal.newPrice;
+        const effectiveCost = typeof deal.effectivePrice === "number"
+          ? deal.effectivePrice
+          : lowestStorePrice - deal.points;
+        const panelSpread = deal.buybackPrice !== null ? deal.buybackPrice - effectiveCost : null;
+        const panelDateText = deal.priceDate || (deal.updatedAt ? formatShortDate(deal.updatedAt) : "");
+        const storeRowsHtml = stores
+          .map((s) => {
+            const sAff = typeof s.affiliateUrl === "string" ? s.affiliateUrl.trim() : "";
+            const sHasAff = Boolean(sAff);
+            const sHref = sHasAff ? sAff : (s.url || "#");
+            const sRel = sHasAff ? "sponsored noopener" : "noopener";
+            return `
+              <div class="deal-store-row ${getStoreRowClass(s.name)}">
+                <span class="deal-store-name">${s.name}</span>
+                <span class="deal-store-price">${typeof s.price === "number" ? formatYen(s.price) : "—"}</span>
+                <span class="deal-store-action">
+                  ${sHasAff ? `<span class="pill pill-pr" aria-label="Liên kết tiếp thị PR">PR</span>` : ""}
+                  <a href="${sHref}" class="deal-store-btn" target="_blank" rel="${sRel}">Mua →</a>
+                </span>
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <article class="deal-card deal-card-panel">
+            <div class="deal-card-top">
+              <div class="deal-badges">
+                ${deal.store ? `<span class="pill ${getStorePillClass(deal.store)}">${deal.store}</span>` : ""}
+                <span class="pill pill-cat">${catName}</span>
+                ${deal.isSample ? `<span class="pill pill-sample">Mẫu</span>` : ""}
+              </div>
+              <button
+                type="button"
+                class="fav-btn"
+                data-fav-id="${deal.id}"
+                aria-pressed="${isFav ? "true" : "false"}"
+                aria-label="${isFav ? "Bỏ yêu thích" : "Thêm vào yêu thích"}"
+                title="${isFav ? "Đã lưu" : "Lưu deal"}"
+              >
+                ${HEART_SVG}
+              </button>
+            </div>
+
+            <div class="deal-thumb${deal.imageHtml || deal.image ? " deal-thumb-photo" : ""}">
+              ${thumbInner}
+            </div>
+
+            <h3 class="deal-title">${deal.title}</h3>
+            ${deal.note ? `<p class="deal-note">${deal.note}</p>` : ""}
+
+            <div class="deal-panel">
+              <div class="deal-panel-head">
+                ${deal.jan ? `<span class="deal-jan">JAN ${deal.jan}</span>` : ""}
+                ${deal.buybackPrice !== null ? `<span class="deal-buyback-info">Thu mua cao nhất: <strong>${formatYen(deal.buybackPrice)}</strong>${deal.buybackShop ? ` tại ${deal.buybackShop}` : ""} (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>${deal.buybackDate ? `, ${deal.buybackDate}` : ""})</span>` : ""}
+              </div>
+
+              <div class="deal-stores-list">
+                ${storeRowsHtml}
+              </div>
+
+              ${typeof deal.effectivePrice === "number" ? `<div class="deal-panel-effective">Giá thực chất: <strong>${formatYen(deal.effectivePrice)}</strong></div>` : ""}
+
+              ${panelSpread !== null ? `<div class="deal-panel-spread"><span>Chênh lệch: <strong class="${panelSpread >= 0 ? "profit-pos" : "profit-neg"}">${panelSpread >= 0 ? "+" : "−"}${formatYen(Math.abs(panelSpread))}</strong></span> <span class="deal-panel-disclaimer">(phép tính trên giá tại thời điểm lấy thông tin, chưa gồm phí vận chuyển)</span></div>` : ""}
+
+              <div class="deal-panel-meta">
+                ${deal.source ? `<span class="deal-source">Nguồn: ${deal.source}</span>` : ""}
+                ${panelDateText ? `<span class="deal-date">Cập nhật ${panelDateText}</span>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      const spread = deal.buybackPrice !== null ? deal.buybackPrice - (deal.newPrice - deal.points) : null;
+      const buyLinkHtml = hasAffiliate
+        ? `<a href="${affiliateHref}" class="deal-link" target="_blank" rel="sponsored noopener">Xem deal →</a>`
+        : deal.url && deal.url !== "#"
+          ? `<a href="${deal.url}" class="deal-link" target="_blank" rel="noopener">Xem deal →</a>`
+          : `<a href="#" class="deal-link" data-placeholder="deal">Xem deal →</a>`;
       const buybackHtml = spread !== null
         ? `<div class="deal-buyback"><span class="deal-buyback-info">Thu mua cao nhất: ${formatYen(deal.buybackPrice)}${deal.buybackShop ? ` tại ${deal.buybackShop}` : ""} (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>${deal.buybackDate ? `, ${deal.buybackDate}` : ""})${deal.points > 0 ? ` · Điểm nguồn ${deal.points.toLocaleString("en-US")}pt` : ""}</span><span class="${spread >= 0 ? "profit-pos" : "profit-neg"}">Chênh ${spread >= 0 ? "+" : "−"}${formatYen(Math.abs(spread))}</span></div>`
         : "";

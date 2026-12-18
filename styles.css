@@ -2009,6 +2009,113 @@ div[id="upcoming"] {
   padding: 2px 6px;
 }
 
+/* Panel giá đa sàn (tối đa 3 sàn Yahoo / Rakuten / Amazon) */
+.deal-panel {
+  margin-top: auto;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f7fbf9;
+  border: 1px solid #dcebe3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.deal-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #d5e6dd;
+}
+.deal-panel-head .deal-jan {
+  align-self: flex-start;
+}
+.deal-stores-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.deal-store-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #e2eee8;
+  border-left: 3px solid #147a5e;
+}
+.deal-store-row.store-row-yahoo { border-left-color: #d9381e; }
+.deal-store-row.store-row-rakuten { border-left-color: #bf0000; }
+.deal-store-row.store-row-amazon { border-left-color: #d97706; }
+.deal-store-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f2e28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deal-store-price {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #13231d;
+  white-space: nowrap;
+}
+.deal-store-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.deal-store-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #147a5e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+.deal-store-btn:hover {
+  background: #0f624b;
+}
+.deal-panel-effective {
+  font-size: 13px;
+  color: #1f362d;
+  background: #eaf5ef;
+  border-radius: 8px;
+  padding: 6px 9px;
+}
+.deal-panel-spread {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #2c4037;
+}
+.deal-panel-disclaimer {
+  font-size: 11.5px;
+  color: #5b6b62;
+  font-weight: 400;
+}
+.deal-panel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  padding-top: 6px;
+  border-top: 1px solid #e2eee8;
+  font-size: 11.5px;
+  color: #5b6b62;
+}
+
 
 /* ==========================================================================
    Chuyên mục Hướng dẫn săn deal (bộ lọc + modal đọc bài viết chi tiết)
