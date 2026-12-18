@@ -72,15 +72,20 @@ const FEATURED_SLIDES_DATA = [
   {
     id: "slide-xbox-series-x",
     store: "Sofmap",
-    category: "games",
-    title: "Xbox Series X 1TB: mua ¥117,980 — Morimori thu ¥134,300",
-    note: "Chênh lệch khoảng ¥16,320 trước phí vận chuyển. Giá bán theo dữ liệu mottoku ghi nhận 06/11/2026, giá thu mua Morimori ngày 17/12/2026.",
-    priceLabel: "¥117,980",
-    badge: "Chênh ¥16,320",
-    deadline: "",
-    url: "https://a.sofmap.com/product_detail.aspx?sku=101921147",
+    isNew: true,
     isSample: false,
-    illustration: "charger"
+    category: "games",
+    title: "Xbox Series X 1TB: giá bán ¥117,980 — Morimori thu ¥134,300",
+    description:
+      "Tính trên số sao chép, giá thu mua máy mới trên Morimori (17/12/2026) cao hơn giá bán tại Sofmap ghi nhận trên mottoku (06/11/2026) khoảng ¥16,320 trước phí vận chuyển.",
+    deadline: "",
+    dateLabel: "Nguồn: mottoku (06/11) + Morimori (17/12)",
+    highlightNumber: "+¥16,320",
+    highlightUnit: "chênh lệch",
+    highlightTag: "Game & máy chơi game",
+    highlightCaption: "Phép tính trên số đã sao chép (chưa gồm phí ship)",
+    editorialNote: "Chênh lệch tính từ số liệu nguồn, không phải cam kết lợi nhuận; tự xem lại giá tại trang bán trước khi đặt.",
+    url: "https://a.sofmap.com/product_detail.aspx?sku=101921147"
   }
 ];
 
@@ -101,7 +106,8 @@ const DEALS_DATA = [
     jan: "",
     image: "images/oisix-otameshi.jpg",
     buybackPrice: null,
-    verifiedAt: "2026-12-17T19:18:00+09:00",
+    priceDate: "17/12/2026",
+    updatedAt: "2026-12-17T19:18:00+09:00",
     source: "mottoku"
   },
   {
@@ -120,7 +126,8 @@ const DEALS_DATA = [
     jan: "",
     image: "",
     buybackPrice: null,
-    verifiedAt: "2026-12-17T19:18:00+09:00",
+    priceDate: "17/12/2026",
+    updatedAt: "2026-12-17T19:18:00+09:00",
     source: "mottoku"
   },
   {
@@ -139,7 +146,8 @@ const DEALS_DATA = [
     jan: "",
     image: "",
     buybackPrice: null,
-    verifiedAt: "2026-12-17T19:18:00+09:00",
+    priceDate: "17/12/2026",
+    updatedAt: "2026-12-17T19:18:00+09:00",
     source: "mottoku"
   },
   {
@@ -147,7 +155,7 @@ const DEALS_DATA = [
     store: "Yahoo!",
     category: "appliances",
     title: "Dây nguồn kotatsu METRO 3m BC-2PL(A) thay thế, miễn phí vận chuyển",
-    note: "Dây kotatsu 3m chuyên dụng METRO, công tắc giữa, 2 chân. Đánh giá 4.57/5 từ 81 lượt, hoàn 4% điểm PayPay tại cửa hàng くらしのeショップ.",
+    note: "Dây kotatsu 3m chuyên dụng METRO, công tắc giữa, 2 chân. Đánh giá 4.57/5 từ 81 lượt, điểm hoàn theo nguồn 4% PayPay tại cửa hàng くらしのeショップ.",
     oldPrice: 2280,
     newPrice: 2280,
     discountPercent: 0,
@@ -158,7 +166,8 @@ const DEALS_DATA = [
     jan: "4948309102345",
     image: "images/4948309102345.jpg",
     buybackPrice: null,
-    verifiedAt: "2026-12-17T19:18:00+09:00",
+    priceDate: "17/12/2026",
+    updatedAt: "2026-12-17T19:18:00+09:00",
     source: "mottoku"
   },
   {
@@ -177,7 +186,8 @@ const DEALS_DATA = [
     jan: "",
     image: "images/barth-30.jpg",
     buybackPrice: null,
-    verifiedAt: "2026-12-17T19:19:00+09:00",
+    priceDate: "17/12/2026",
+    updatedAt: "2026-12-17T19:19:00+09:00",
     source: "mottoku"
   },
   {
@@ -196,7 +206,8 @@ const DEALS_DATA = [
     jan: "",
     image: "images/hair-towel.jpg",
     buybackPrice: null,
-    verifiedAt: "2026-12-17T19:19:00+09:00",
+    priceDate: "17/12/2026",
+    updatedAt: "2026-12-17T19:19:00+09:00",
     source: "mottoku"
   },
   {
@@ -204,7 +215,7 @@ const DEALS_DATA = [
     store: "Yahoo!",
     category: "electronics",
     title: "Ống chuyển tiêu cự Sony SEL14TC 1.4x — Morimori thu mua ¥60,300",
-    note: "Giá ¥68,178 tại イーベスト Yahoo!店, miễn phí vận chuyển, hàng đặt trước giao trong 1 tháng, mỗi người 1 chiếc. Điểm hoàn hiển thị 6,462pt (10.3%): ở mức này bán lại cho Morimori lỗ khoảng ¥1,416. Đăng ký đủ chiến dịch điểm của Yahoo! (tới 14.3%, khoảng 8,941pt) thì chuyển thành lời khoảng ¥1,063. Điểm thực tế tùy tài khoản và giới hạn từng chiến dịch.",
+    note: "Giá bán ¥68,178 tại イーベスト Yahoo!店, miễn phí vận chuyển, hàng đặt trước giao trong 1 tháng, mỗi người 1 chiếc. Điểm hoàn theo nguồn 6,462pt (10.3%): tính trên mức này chênh lệch với giá thu mua Morimori là -¥1,416; nếu đạt mức điểm chiến dịch Yahoo! ghi trên nguồn (14.3%, khoảng 8,941pt) thì phép tính chênh lệch là +¥1,063. Số điểm thực nhận phụ thuộc tài khoản và giới hạn chiến dịch.",
     oldPrice: 68178,
     newPrice: 68178,
     discountPercent: 0,
@@ -216,15 +227,16 @@ const DEALS_DATA = [
     image: "images/4548736038462.jpg",
     buybackPrice: 60300,
     points: 6462,
-    verifiedAt: "2026-12-17T19:41:00+09:00",
-    source: "買取X"
+    priceDate: "17/12/2026",
+    updatedAt: "2026-12-17T19:41:00+09:00",
+    source: "買取X + Morimori"
   },
   {
     id: "deal-xbox-series-x-20261217",
     store: "Sofmap",
     category: "games",
     title: "Xbox Series X 1TB bản đĩa EP2-63835 — Morimori thu mua ¥134,300",
-    note: "Giá bán ¥117,980 tại Sofmap theo dữ liệu mottoku ghi nhận ngày 06/11/2026. Morimori thu mua máy mới ¥134,300 (giá ngày 17/12/2026), chênh lệch khoảng ¥16,320 trước phí vận chuyển. Giá bán có thể đã thay đổi từ ngày ghi nhận.",
+    note: "Giá bán ¥117,980 tại Sofmap theo dữ liệu mottoku ghi nhận ngày 06/11/2026. Morimori thu mua máy mới ¥134,300 (giá ngày 17/12/2026); tính trên hai số này chênh lệch +¥16,320 trước phí vận chuyển.",
     oldPrice: 117980,
     newPrice: 117980,
     discountPercent: 0,
@@ -236,7 +248,8 @@ const DEALS_DATA = [
     image: "images/4549576275383.jpg",
     buybackPrice: 134300,
     points: 0,
-    verifiedAt: "2026-12-17T20:13:00+09:00",
+    priceDate: "06/11/2026",
+    updatedAt: "2026-12-17T20:13:00+09:00",
     source: "mottoku + Morimori"
   },
   {
@@ -244,7 +257,7 @@ const DEALS_DATA = [
     store: "Qoo10",
     category: "games",
     title: "PS5 Slim bản đĩa CFI-2000A01 — Morimori thu mua ¥136,000",
-    note: "Giá bán ¥124,948 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 27/11/2026. Morimori thu mua máy mới ¥136,000 (giá ngày 17/12/2026), chênh lệch khoảng ¥11,052 trước phí vận chuyển. Giá bán có thể đã thay đổi từ ngày ghi nhận.",
+    note: "Giá bán ¥124,948 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 27/11/2026. Morimori thu mua máy mới ¥136,000 (giá ngày 17/12/2026); tính trên hai số này chênh lệch +¥11,052 trước phí vận chuyển.",
     oldPrice: 124948,
     newPrice: 124948,
     discountPercent: 0,
@@ -256,7 +269,8 @@ const DEALS_DATA = [
     image: "images/4948872415934.jpg",
     buybackPrice: 136000,
     points: 0,
-    verifiedAt: "2026-12-17T20:13:00+09:00",
+    priceDate: "27/11/2026",
+    updatedAt: "2026-12-17T20:13:00+09:00",
     source: "mottoku + Morimori"
   },
   {
@@ -264,7 +278,7 @@ const DEALS_DATA = [
     store: "Qoo10",
     category: "games",
     title: "PS5 Digital Edition bản Nhật CFI-2200B02S — Morimori thu mua ¥55,300",
-    note: "Giá bán ¥51,129 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 28/11/2026 (Costco ghi nhận ¥54,280 ngày 03/12). Morimori thu mua ¥55,300 cho máy mới thuộc lô sản xuất đến tháng 9/2026 — kiểm tra số serial ở đáy hộp trước khi bán lại. Chênh lệch khoảng ¥4,171 trước phí vận chuyển.",
+    note: "Giá bán ¥51,129 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 28/11/2026 (Costco ghi nhận ¥54,280 ngày 03/12). Morimori thu mua ¥55,300 cho máy mới thuộc lô sản xuất đến tháng 9/2026 — cần xem số serial ở đáy hộp trước khi gửi bán. Tính trên hai số nguồn, chênh lệch +¥4,171 trước phí vận chuyển.",
     oldPrice: 51129,
     newPrice: 51129,
     discountPercent: 0,
@@ -276,7 +290,8 @@ const DEALS_DATA = [
     image: "images/4948872418249.jpg",
     buybackPrice: 55300,
     points: 0,
-    verifiedAt: "2026-12-17T20:13:00+09:00",
+    priceDate: "28/11/2026",
+    updatedAt: "2026-12-17T20:13:00+09:00",
     source: "mottoku + Morimori"
   },
   {
@@ -284,7 +299,7 @@ const DEALS_DATA = [
     store: "Edion",
     category: "games",
     title: "Tay cầm DualSense GTA VI trắng giới hạn — Morimori thu mua ¥15,300",
-    note: "Giá bán ¥12,470 tại Edion theo dữ liệu mottoku ghi nhận ngày 10/12/2026 (Costco ¥10,980 nhưng cần thẻ thành viên). Morimori thu mua ¥15,300, chênh lệch khoảng ¥2,830. Lưu ý: Morimori chỉ nhận thu mua mã này tại cửa hàng sau khi đặt lịch và được duyệt, không nhận gửi trực tiếp.",
+    note: "Giá bán ¥12,470 tại Edion theo dữ liệu mottoku ghi nhận ngày 10/12/2026 (Costco ghi nhận ¥10,980, yêu cầu thẻ thành viên). Morimori thu mua ¥15,300; tính trên hai số nguồn chênh lệch +¥2,830. Lưu ý: Morimori chỉ nhận mã này tại cửa hàng sau khi đặt lịch và được duyệt, không nhận gửi trực tiếp.",
     oldPrice: 12470,
     newPrice: 12470,
     discountPercent: 0,
@@ -296,39 +311,75 @@ const DEALS_DATA = [
     image: "images/4948872417501.jpg",
     buybackPrice: 15300,
     points: 0,
-    verifiedAt: "2026-12-17T20:13:00+09:00",
+    priceDate: "10/12/2026",
+    updatedAt: "2026-12-17T20:13:00+09:00",
+    source: "mottoku + Morimori"
+  },
+  {
+    id: "deal-ps5-slim-digital-20261218",
+    store: "Qoo10",
+    category: "games",
+    title: "PS5 Slim Digital Edition 1TB CFI-2000B01 — Morimori thu mua ¥127,500",
+    note: "Giá bán ¥125,229 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 08/12/2026 (điểm hoàn trên nguồn: 0pt; Yahoo! PCボンバー từng ghi nhận ¥98,880 ngày 14/09/2026). Morimori thu mua máy mới ¥127,500 ngày 18/12/2026; tính trên hai số nguồn chênh lệch +¥2,271 trước phí vận chuyển. Lưu ý giữ hộp nguyên vẹn, không rách tem hay gạch mã vạch theo quy định Morimori.",
+    oldPrice: 125229,
+    newPrice: 125229,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://www.qoo10.jp/g/1082983202",
+    isSample: false,
+    illustration: "charger",
+    jan: "4948872415910",
+    image: "images/4948872415910.jpg",
+    buybackPrice: 127500,
+    points: 0,
+    priceDate: "08/12/2026",
+    updatedAt: "2026-12-18T22:00:00+09:00",
+    source: "mottoku + Morimori"
+  },
+  {
+    id: "deal-switch-oled-neon-20261218",
+    store: "Yahoo!",
+    category: "games",
+    title: "Nintendo Switch OLED Neon Blue/Red HEG-S-KABAA — Morimori thu mua ¥45,400",
+    note: "Giá bán ¥45,100 tại おやま質店ヤフーショップ trên Yahoo! theo dữ liệu mottoku ghi nhận ngày 18/12/2026 (điểm hoàn trên nguồn: 0pt; tin đăng ghi hàng chưa qua sử dụng). Morimori thu mua máy mới ¥45,400 ngày 18/12/2026, không trừ tiền dấu cửa hàng nhưng chỉ nhận máy sản xuất năm 2025–2026 (từ 2024 trở về trước không thu mua). Phép tính chênh lệch trên hai số nguồn là +¥300 trước phí vận chuyển và điểm thành viên.",
+    oldPrice: 45100,
+    newPrice: 45100,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/oyama/0-26-1706.html",
+    isSample: false,
+    illustration: "charger",
+    jan: "4902370548501",
+    image: "images/4902370548501.jpg",
+    buybackPrice: 45400,
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T22:00:00+09:00",
     source: "mottoku + Morimori"
   }
 ];
 
 /* ==========================================================================
    TRƯỜNG MỞ RỘNG CHO DEAL THẬT
-   Mỗi deal thật bổ sung các trường sau vào object trong DEALS_DATA:
+   Mỗi deal bổ sung các trường sau vào object trong DEALS_DATA:
    - jan: mã JAN 13 số (chuỗi), hiển thị trên thẻ khi có
    - image: đường dẫn/URL ảnh sản phẩm (ảnh từ sàn hoặc ảnh tạo bằng AI);
      trống thì thẻ dùng hình minh họa SVG như trước
-   - buybackPrice: giá thu mua cao nhất đã kiểm chứng (¥, số);
-     có giá trị thì thẻ tự tính Lời/Lỗ = buybackPrice - (newPrice - points)
-   - url: link mua hàng thật (link affiliate khi đã đăng ký);
-     khác "#" thì nút "Xem deal" mở thẳng link, không còn là placeholder
-   - verifiedAt: thời điểm kiểm chứng giá (ISO 8601 +09:00)
-   - source: nguồn deal (ví dụ "買取X", "kaitorix.app")
-   Mẫu một deal thật:
-   {
-     id: "deal-20261218-001", store: "Amazon", category: "electronics",
-     title: "...", note: "...", oldPrice: 0, newPrice: 0, discountPercent: 0,
-     deadline: "2026-12-20T23:59:00+09:00", url: "https://...",
-     isSample: false, illustration: "headphones",
-     jan: "4900000000000", image: "images/4900000000000.jpg",
-     buybackPrice: 0, verifiedAt: "2026-12-18T10:00:00+09:00", source: "買取X"
-   }
+   - buybackPrice: giá thu mua Morimori (¥, số);
+     có giá trị thì thẻ tự tính chênh lệch = buybackPrice - (newPrice - points)
+   - points: điểm hoàn theo nguồn mottoku (số, đơn vị pt/¥)
+   - priceDate: ngày ghi nhận giá bán theo nguồn (chuỗi dd/mm/yyyy)
+   - updatedAt: ngày cập nhật / sao chép giá (ISO 8601 +09:00)
+   - source: nguồn giá (ví dụ "mottoku + Morimori", "mottoku")
+   - url: link mua hàng gốc; khác "#" thì nút "Xem deal" mở thẳng link
    ========================================================================== */
 DEALS_DATA.forEach((deal) => {
   deal.jan = deal.jan || "";
   deal.image = deal.image || "";
   deal.buybackPrice = typeof deal.buybackPrice === "number" ? deal.buybackPrice : null;
   deal.points = typeof deal.points === "number" ? deal.points : 0;
-  deal.verifiedAt = deal.verifiedAt || "";
+  deal.priceDate = deal.priceDate || "";
+  deal.updatedAt = deal.updatedAt || "";
   deal.source = deal.source || "";
 });
 
@@ -610,8 +661,9 @@ function renderCarousel() {
   if (!stage || !dotsWrap || !statusEl) return;
 
   const slide = FEATURED_SLIDES_DATA[state.slideIndex];
-  const countdown = getDeadlineCountdown(slide.deadline);
-  const shortDate = formatShortDate(slide.deadline);
+  const metaBadgeText = slide.deadline
+    ? `${getDeadlineCountdown(slide.deadline)} · Hạn ${formatShortDate(slide.deadline)}`
+    : (slide.dateLabel || "Cập nhật gần nhất");
 
   stage.innerHTML = `
     <article class="featured-slide">
@@ -630,7 +682,7 @@ function renderCarousel() {
           <div class="featured-meta">
             <span class="pill pill-deadline">
               ${CLOCK_SVG}
-              <span>${countdown} · Hạn ${shortDate}</span>
+              <span>${metaBadgeText}</span>
             </span>
           </div>
 
@@ -728,7 +780,7 @@ function getFilteredDeals() {
     if (state.category !== "all" && deal.category !== state.category) return false;
     if (normQuery) {
       const haystack = normalizeVietnamese(
-        `${deal.title} ${deal.note} ${deal.store} ${getCategoryName(deal.category)}`
+        `${deal.title} ${deal.note} ${deal.store} ${deal.jan} ${deal.source} ${getCategoryName(deal.category)}`
       );
       if (!haystack.includes(normQuery)) return false;
     }
@@ -758,6 +810,13 @@ function renderDeals() {
       const countdown = getDeadlineCountdown(deal.deadline);
       const shortDate = formatShortDate(deal.deadline);
       const catName = getCategoryName(deal.category);
+
+      const updatedLabel = deal.updatedAt ? `Cập nhật ${formatShortDate(deal.updatedAt)}` : "";
+      const priceDateShort = deal.priceDate ? deal.priceDate.slice(0, 5) : "";
+      const dateLabel = priceDateShort && (!deal.updatedAt || priceDateShort !== formatShortDate(deal.updatedAt))
+        ? `Ghi nhận ${priceDateShort} · ${updatedLabel}`
+        : (priceDateShort ? `Ghi nhận ${priceDateShort}` : updatedLabel);
+      const spread = deal.buybackPrice !== null ? deal.buybackPrice - (deal.newPrice - deal.points) : null;
 
       return `
         <article class="deal-card">
@@ -792,8 +851,8 @@ function renderDeals() {
             ${deal.discountPercent > 0 ? `<span class="price-off">-${deal.discountPercent}%</span>` : ""}
           </div>
 
-          ${deal.jan ? `<div class="deal-meta"><span class="deal-jan">JAN ${deal.jan}</span>${deal.verifiedAt ? `<span class="deal-verified">Kiểm chứng ${formatShortDate(deal.verifiedAt)}</span>` : ""}</div>` : ""}
-          ${deal.buybackPrice !== null ? `<div class="deal-buyback"><span>Thu mua ${formatYen(deal.buybackPrice)}${deal.points > 0 ? ` · Điểm hoàn ${formatYen(deal.points)}` : ""}</span><span class="${deal.buybackPrice - (deal.newPrice - deal.points) >= 0 ? "profit-pos" : "profit-neg"}">${deal.buybackPrice - (deal.newPrice - deal.points) >= 0 ? "Lời" : "Lỗ"} ${formatYen(Math.abs(deal.buybackPrice - (deal.newPrice - deal.points)))}</span></div>` : ""}
+          ${(deal.jan || deal.source || dateLabel) ? `<div class="deal-meta">${deal.jan ? `<span class="deal-jan">JAN ${deal.jan}</span>` : ""}${deal.source ? `<span class="deal-source">Nguồn: ${deal.source}</span>` : ""}${dateLabel ? `<span class="deal-date">${dateLabel}</span>` : ""}</div>` : ""}
+          ${spread !== null ? `<div class="deal-buyback"><span>Thu mua ${formatYen(deal.buybackPrice)}${deal.points > 0 ? ` · Điểm nguồn ${deal.points.toLocaleString("en-US")}pt` : ""}</span><span class="${spread >= 0 ? "profit-pos" : "profit-neg"}">Chênh ${spread >= 0 ? "+" : "-"}${formatYen(Math.abs(spread))}</span></div>` : ""}
 
           <div class="deal-footer">
             <span class="deal-deadline">
