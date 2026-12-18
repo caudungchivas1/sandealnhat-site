@@ -1964,6 +1964,15 @@ div[id="upcoming"] {
   color: #0a7d4f;
   border: 1px solid #cfe6da;
 }
+.pill-pr {
+  background: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+}
 
 
 /* ==========================================================================

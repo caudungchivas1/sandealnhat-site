@@ -4,6 +4,9 @@
    để hệ thống tự tính chữ đếm ngược hạn chót.
    ========================================================================== */
 
+// Ghi chú thông tin tài khoản tiếp thị liên kết (chỉ để tham chiếu, không tự sinh link từ object này)
+const AFFILIATE = { rakuten: "", yahoo: "", moshimo: "" };
+
 const CATEGORIES_DATA = [
   { id: "electronics", name: "Điện tử & máy ảnh", icon: "camera" },
   { id: "pc", name: "PC & phụ kiện", icon: "laptop" },
@@ -101,6 +104,7 @@ const DEALS_DATA = [
     discountPercent: 77,
     deadline: "2026-12-24T10:00:00+09:00",
     url: "https://www.oisix.com/otameshi/lp/domo13?hosid=630",
+    affiliateUrl: "",
     isSample: false,
     illustration: "coffee",
     jan: "",
@@ -121,6 +125,7 @@ const DEALS_DATA = [
     discountPercent: 93,
     deadline: "2026-12-23T23:59:00+09:00",
     url: "https://www.audible.co.jp/ep/AudibleCampaign_2026",
+    affiliateUrl: "",
     isSample: false,
     illustration: "headphones",
     jan: "",
@@ -141,6 +146,7 @@ const DEALS_DATA = [
     discountPercent: 100,
     deadline: "2027-01-11T23:59:00+09:00",
     url: "https://music.amazon.co.jp/",
+    affiliateUrl: "",
     isSample: false,
     illustration: "headphones",
     jan: "",
@@ -161,6 +167,7 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://store.shopping.yahoo.co.jp/e-kurashi/qxe56.html",
+    affiliateUrl: "",
     isSample: false,
     illustration: "charger",
     jan: "4948309102345",
@@ -181,6 +188,7 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://item.rakuten.co.jp/sleepdays/20000002/",
+    affiliateUrl: "",
     isSample: false,
     illustration: "skincare",
     jan: "",
@@ -201,6 +209,7 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://item.rakuten.co.jp/trade-abc/022-k016-n02/",
+    affiliateUrl: "",
     isSample: false,
     illustration: "bottle",
     jan: "",
@@ -221,6 +230,7 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://store.shopping.yahoo.co.jp/ebest/4548736038462.html",
+    affiliateUrl: "",
     isSample: false,
     illustration: "charger",
     jan: "4548736038462",
@@ -242,6 +252,7 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://a.sofmap.com/product_detail.aspx?sku=101921147",
+    affiliateUrl: "",
     isSample: false,
     illustration: "charger",
     jan: "4549576275383",
@@ -263,6 +274,7 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://www.qoo10.jp/g/1074438568",
+    affiliateUrl: "",
     isSample: false,
     illustration: "charger",
     jan: "4948872415934",
@@ -284,6 +296,7 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://www.qoo10.jp/g/1074356870",
+    affiliateUrl: "",
     isSample: false,
     illustration: "charger",
     jan: "4948872418249",
@@ -305,6 +318,7 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://www.edion.com/detail.html?p_cd=00086877305",
+    affiliateUrl: "",
     isSample: false,
     illustration: "charger",
     jan: "4948872417501",
@@ -326,6 +340,7 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://www.qoo10.jp/g/1082983202",
+    affiliateUrl: "",
     isSample: false,
     illustration: "charger",
     jan: "4948872415910",
@@ -347,6 +362,7 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://store.shopping.yahoo.co.jp/oyama/0-26-1706.html",
+    affiliateUrl: "",
     isSample: false,
     illustration: "charger",
     jan: "4902370548501",
@@ -371,7 +387,9 @@ const DEALS_DATA = [
    - priceDate: ngày ghi nhận giá bán theo nguồn (chuỗi dd/mm/yyyy)
    - updatedAt: ngày cập nhật / sao chép giá (ISO 8601 +09:00)
    - source: nguồn giá (ví dụ "mottoku + Morimori", "mottoku")
-   - url: link mua hàng gốc; khác "#" thì nút "Xem deal" mở thẳng link
+   - url: link sản phẩm gốc (dùng với rel="noopener" khi chưa có affiliateUrl)
+   - affiliateUrl: link tiếp thị liên kết (mặc định ""); khi khác rỗng,
+     nút mua dùng affiliateUrl với rel="sponsored noopener" và thẻ hiện nhãn "PR"
    ========================================================================== */
 DEALS_DATA.forEach((deal) => {
   deal.jan = deal.jan || "";
@@ -381,6 +399,7 @@ DEALS_DATA.forEach((deal) => {
   deal.priceDate = deal.priceDate || "";
   deal.updatedAt = deal.updatedAt || "";
   deal.source = deal.source || "";
+  deal.affiliateUrl = typeof deal.affiliateUrl === "string" ? deal.affiliateUrl.trim() : "";
 });
 
 
@@ -661,9 +680,16 @@ function renderCarousel() {
   if (!stage || !dotsWrap || !statusEl) return;
 
   const slide = FEATURED_SLIDES_DATA[state.slideIndex];
-  const metaBadgeText = slide.deadline
+  const hasValidDeadline = Boolean(slide.deadline && !Number.isNaN(new Date(slide.deadline).getTime()));
+  const metaBadgeText = hasValidDeadline
     ? `${getDeadlineCountdown(slide.deadline)} · Hạn ${formatShortDate(slide.deadline)}`
-    : (slide.dateLabel || "Cập nhật gần nhất");
+    : (slide.dateLabel || "");
+  const slideDesc = slide.description || slide.note || "";
+  const slideEditorialNote = slide.editorialNote || "";
+  const slideTag = slide.highlightTag || getCategoryName(slide.category);
+  const slideNumber = slide.highlightNumber || slide.priceLabel || "";
+  const slideUnit = slide.highlightUnit || "";
+  const slideCaption = slide.highlightCaption || slide.badge || "";
 
   stage.innerHTML = `
     <article class="featured-slide">
@@ -675,34 +701,34 @@ function renderCarousel() {
             ${slide.isSample ? `<span class="pill pill-sample">Mẫu</span>` : ""}
           </div>
           <h3 class="featured-title" style="margin-top: 12px;">${slide.title}</h3>
-          <p class="featured-desc" style="margin-top: 10px;">${slide.description}</p>
+          ${slideDesc ? `<p class="featured-desc" style="margin-top: 10px;">${slideDesc}</p>` : ""}
         </div>
 
         <div>
-          <div class="featured-meta">
+          ${metaBadgeText ? `<div class="featured-meta">
             <span class="pill pill-deadline">
               ${CLOCK_SVG}
               <span>${metaBadgeText}</span>
             </span>
-          </div>
+          </div>` : ""}
 
           <div class="featured-actions">
             <a href="${slide.url}" class="btn btn-primary" data-featured-category="${slide.category}" data-placeholder="featured-deal">Xem deal</a>
-            <span class="featured-editorial-note">${slide.editorialNote}</span>
+            ${slideEditorialNote ? `<span class="featured-editorial-note">${slideEditorialNote}</span>` : ""}
           </div>
         </div>
       </div>
 
-      <div class="featured-right" aria-label="Mức ưu đãi nổi bật ${slide.highlightNumber} ${slide.highlightUnit}">
+      <div class="featured-right" aria-label="Mức ưu đãi nổi bật ${slideNumber} ${slideUnit}">
         <div class="cream-top">
-          <span>${slide.highlightTag}</span>
+          <span>${slideTag}</span>
           <span>#${String(state.slideIndex + 1).padStart(2, "0")}</span>
         </div>
         <div class="cream-figure">
-          <span class="cream-number">${slide.highlightNumber}</span>
-          <span class="cream-unit">${slide.highlightUnit}</span>
+          <span class="cream-number">${slideNumber}</span>
+          ${slideUnit ? `<span class="cream-unit">${slideUnit}</span>` : ""}
         </div>
-        <p class="cream-caption">${slide.highlightCaption}</p>
+        ${slideCaption ? `<p class="cream-caption">${slideCaption}</p>` : ""}
       </div>
     </article>
   `;
@@ -817,12 +843,20 @@ function renderDeals() {
         ? `Ghi nhận ${priceDateShort} · ${updatedLabel}`
         : (priceDateShort ? `Ghi nhận ${priceDateShort}` : updatedLabel);
       const spread = deal.buybackPrice !== null ? deal.buybackPrice - (deal.newPrice - deal.points) : null;
+      const affiliateHref = typeof deal.affiliateUrl === "string" ? deal.affiliateUrl.trim() : "";
+      const hasAffiliate = Boolean(affiliateHref);
+      const buyLinkHtml = hasAffiliate
+        ? `<a href="${affiliateHref}" class="deal-link" target="_blank" rel="sponsored noopener">Xem deal →</a>`
+        : deal.url && deal.url !== "#"
+          ? `<a href="${deal.url}" class="deal-link" target="_blank" rel="noopener">Xem deal →</a>`
+          : `<a href="#" class="deal-link" data-placeholder="deal">Xem deal →</a>`;
 
       return `
         <article class="deal-card">
           <div class="deal-card-top">
             <div class="deal-badges">
               <span class="pill ${getStorePillClass(deal.store)}">${deal.store}</span>
+              ${hasAffiliate ? `<span class="pill pill-pr" aria-label="Liên kết tiếp thị PR">PR</span>` : ""}
               ${deal.isSample ? `<span class="pill pill-sample">Mẫu</span>` : ""}
             </div>
             <button
@@ -859,7 +893,7 @@ function renderDeals() {
               ${CLOCK_SVG}
               <span>${deal.deadline ? `${countdown} · ${shortDate}` : "Đang bán"}</span>
             </span>
-            ${deal.url && deal.url !== "#" ? `<a href="${deal.url}" class="deal-link" target="_blank" rel="noopener sponsored">Xem deal →</a>` : `<a href="#" class="deal-link" data-placeholder="deal">Xem deal →</a>`}
+            ${buyLinkHtml}
           </div>
         </article>
       `;
