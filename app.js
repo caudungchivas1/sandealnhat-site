@@ -2965,6 +2965,64 @@ const DEALS_DATA = [
       { name: "Yahoo!ショッピング", price: 87800, url: "", affiliateUrl: "https://yahoo.jp/Z3d74Nv" },
       { name: "楽天市場", price: 76190, url: "", affiliateUrl: "https://a.r10.to/hFYefo" }
     ]
+  },
+  {
+    id: "deal-4550556212359-20261219",
+    store: "2 sàn",
+    category: "phone",
+    title: "SHARP AQUOS sense11 Gold SH-M37 128GB",
+    note: "Yahoo! ¥94,800 − 19,045pt − coupon ¥1,500 = giá hiệu quả ¥74,255 → chênh lệch ¥78,200 − ¥74,255 = +¥3,945; tạm hết hàng tại Joshin, đặt trước 1–2 tháng.",
+    oldPrice: 94789,
+    newPrice: 94789,
+    discountPercent: 0,
+    deadline: "",
+    url: "",
+    affiliateUrl: "",
+    isSample: false,
+    illustration: "charger",
+    jan: "4550556212359",
+    image: "images/4550556212359.jpg",
+    buybackPrice: 78200,
+    buybackShop: "ゲストモバイル",
+    buybackDate: "19/12/2026",
+    points: 0,
+    effectivePrice: 74255,
+    priceDate: "19/12/2026",
+    updatedAt: "2026-12-19T00:26:00+09:00",
+    source: "Yahoo!ショッピング + Kaitori X (19/12/2026)",
+    stores: [
+      { name: "Yahoo!ショッピング", price: 94800, url: "https://store.shopping.yahoo.co.jp/joshin/4550556212359-45-39117.html", affiliateUrl: "https://yahoo.jp/x-_Czh" },
+      { name: "楽天市場", price: 94789, url: "", affiliateUrl: "https://a.r10.to/hFJ2Yb" }
+    ]
+  },
+  {
+    id: "deal-0085126750657-20261219",
+    store: "2 sàn",
+    category: "camera",
+    title: "Ống kính Sigma 100-400mm F5-6.3 DG DN OS Sony E",
+    note: "Yahoo! ¥108,000 − 21,697pt − coupon ¥1,500 = giá hiệu quả ¥84,803 → chênh lệch ¥90,100 − ¥84,803 = +¥5,297; đặt trước, giao 3–4 tháng.",
+    oldPrice: 108000,
+    newPrice: 108000,
+    discountPercent: 0,
+    deadline: "",
+    url: "",
+    affiliateUrl: "",
+    isSample: false,
+    illustration: "charger",
+    jan: "0085126750657",
+    image: "images/0085126750657.jpg",
+    buybackPrice: 90100,
+    buybackShop: "家電市場",
+    buybackDate: "19/12/2026",
+    points: 0,
+    effectivePrice: 84803,
+    priceDate: "19/12/2026",
+    updatedAt: "2026-12-19T00:26:00+09:00",
+    source: "Yahoo!ショッピング + Kaitori X (19/12/2026)",
+    stores: [
+      { name: "Yahoo!ショッピング", price: 108000, url: "https://store.shopping.yahoo.co.jp/joshin/0085126750657-34-52215.html", affiliateUrl: "https://yahoo.jp/89QG2N" },
+      { name: "楽天市場", price: 113400, url: "", affiliateUrl: "https://a.r10.to/h5cH8G" }
+    ]
   }
 ];
 
