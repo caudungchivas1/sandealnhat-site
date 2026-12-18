@@ -78,12 +78,12 @@ const FEATURED_SLIDES_DATA = [
     isNew: true,
     isSample: false,
     category: "games",
-    title: "Xbox Series X 1TB: giá bán ¥117,980 — Morimori thu ¥134,300",
+    title: "Xbox Series X 1TB: giá bán ¥117,980 — Kaitori X thu ¥134,700",
     description:
-      "Tính trên số sao chép, giá thu mua máy mới trên Morimori (17/12/2026) cao hơn giá bán tại Sofmap ghi nhận trên mottoku (06/11/2026) khoảng ¥16,320 trước phí vận chuyển.",
+      "Tính trên số sao chép, giá thu mua cao nhất trên Kaitori X (携帯空間, 18/12/2026) cao hơn giá bán tại Sofmap ghi nhận trên mottoku (06/11/2026) khoảng ¥16,720 trước phí vận chuyển.",
     deadline: "",
-    dateLabel: "Nguồn: mottoku (06/11) + Morimori (17/12)",
-    highlightNumber: "+¥16,320",
+    dateLabel: "Nguồn: mottoku (06/11) + Kaitori X (18/12)",
+    highlightNumber: "+¥16,720",
     highlightUnit: "chênh lệch",
     highlightTag: "Game & máy chơi game",
     highlightCaption: "Phép tính trên số đã sao chép (chưa gồm phí ship)",
@@ -167,12 +167,14 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://store.shopping.yahoo.co.jp/e-kurashi/qxe56.html",
-    affiliateUrl: "",
+    affiliateUrl: "https://yahoo.jp/udzoUjR",
     isSample: false,
     illustration: "charger",
     jan: "4948309102345",
     image: "images/4948309102345.jpg",
     buybackPrice: null,
+    buybackShop: "",
+    buybackDate: "",
     priceDate: "17/12/2026",
     updatedAt: "2026-12-17T19:18:00+09:00",
     source: "mottoku"
@@ -188,12 +190,15 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://item.rakuten.co.jp/sleepdays/20000002/",
-    affiliateUrl: "",
+    affiliateUrl: "https://a.r10.to/hPf512",
     isSample: false,
     illustration: "skincare",
     jan: "",
     image: "images/barth-30.jpg",
+    imageHtml: '<a href="https://hb.afl.rakuten.co.jp/ichiba/5b1abac4.05ea88ac.5b1abac5.f5f609ae/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsleepdays%2F20000002%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0IiwibWVJZCI6MTMzMjQyNiwiaXRlbUlkIjoxMDAwMDAxMn0%3D" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;" ><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/sleepdays/cabinet/07987333/07987346/09272239/09192553/imgrc0112377612.jpg?_ex=300x300" border="0" style="margin:2px" alt="BARTH 中性重炭酸入浴剤 30錠 バース 10回分 | 入浴剤 ギフト プレゼント 女性 男性 美肌 重炭酸 炭酸入浴剤 高級 リラックス 温泉 無香料 塩素除去 乾燥肌 肩こり 贈り物 薬用 お風呂 クリスマス 最強配送" title="BARTH 中性重炭酸入浴剤 30錠 バース 10回分 | 入浴剤 ギフト プレゼント 女性 男性 美肌 重炭酸 炭酸入浴剤 高級 リラックス 温泉 無香料 塩素除去 乾燥肌 肩こり 贈り物 薬用 お風呂 クリスマス 最強配送"></a>',
     buybackPrice: null,
+    buybackShop: "",
+    buybackDate: "",
     priceDate: "17/12/2026",
     updatedAt: "2026-12-17T19:19:00+09:00",
     source: "mottoku"
@@ -209,12 +214,15 @@ const DEALS_DATA = [
     discountPercent: 0,
     deadline: "",
     url: "https://item.rakuten.co.jp/trade-abc/022-k016-n02/",
-    affiliateUrl: "",
+    affiliateUrl: "https://a.r10.to/h5ZhTr",
     isSample: false,
     illustration: "bottle",
     jan: "",
     image: "images/hair-towel.jpg",
+    imageHtml: '<a href="https://hb.afl.rakuten.co.jp/ichiba/5b1abee6.d6013e9a.5b1abee7.63e9d587/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftrade-abc%2F022-k016-n02%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0IiwibWVJZCI6MTM5NzkzMywiaXRlbUlkIjoxMDAxMjI0NX0%3D" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;" ><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/trade-abc/cabinet/j_6/022-k016/022-k016-n02_03.jpg?_ex=300x300" border="0" style="margin:2px" alt="＼2,716件レビュー突破！／ヘアドライタオル 髪 ヘアターバン ドライヤー 吸水 速乾 子供 タオル キャップ ヘアタオル ヘアドライキャップ 厚手 超吸水 時短 髪が早く乾く 肌触り ふわふわ 長い髪 ふんわり お風呂上がり マイクロファイバーBB 022-K016-N02" title="＼2,716件レビュー突破！／ヘアドライタオル 髪 ヘアターバン ドライヤー 吸水 速乾 子供 タオル キャップ ヘアタオル ヘアドライキャップ 厚手 超吸水 時短 髪が早く乾く 肌触り ふわふわ 長い髪 ふんわり お風呂上がり マイクロファイバーBB 022-K016-N02"></a>',
     buybackPrice: null,
+    buybackShop: "",
+    buybackDate: "",
     priceDate: "17/12/2026",
     updatedAt: "2026-12-17T19:19:00+09:00",
     source: "mottoku"
@@ -223,30 +231,32 @@ const DEALS_DATA = [
     id: "deal-sel14tc-20261217",
     store: "Yahoo!",
     category: "electronics",
-    title: "Ống chuyển tiêu cự Sony SEL14TC 1.4x — Morimori thu mua ¥60,300",
-    note: "Giá bán ¥68,178 tại イーベスト Yahoo!店, miễn phí vận chuyển, hàng đặt trước giao trong 1 tháng, mỗi người 1 chiếc. Điểm hoàn theo nguồn 6,462pt (10.3%): tính trên mức này chênh lệch với giá thu mua Morimori là -¥1,416; nếu đạt mức điểm chiến dịch Yahoo! ghi trên nguồn (14.3%, khoảng 8,941pt) thì phép tính chênh lệch là +¥1,063. Số điểm thực nhận phụ thuộc tài khoản và giới hạn chiến dịch.",
+    title: "Ống chuyển tiêu cự Sony SEL14TC 1.4x — Kaitori X: 買取wiki thu ¥60,800",
+    note: "Giá bán ¥68,178 tại イーベスト Yahoo!店, miễn phí vận chuyển, hàng đặt trước giao trong 1 tháng, mỗi người 1 chiếc. Điểm hoàn theo nguồn 6,462pt (10.3%): tính trên mức này chênh lệch với giá thu mua cao nhất trên Kaitori X là −¥916; nếu đạt mức điểm chiến dịch Yahoo! ghi trên nguồn (14.3%, khoảng 8,941pt) thì phép tính chênh lệch là +¥1,563. Một số shop trừ tiền nếu giấy bảo hành có dấu cửa hàng (theo ghi chú của shop trên Kaitori X). Số điểm thực nhận phụ thuộc tài khoản và giới hạn chiến dịch.",
     oldPrice: 68178,
     newPrice: 68178,
     discountPercent: 0,
     deadline: "",
     url: "https://store.shopping.yahoo.co.jp/ebest/4548736038462.html",
-    affiliateUrl: "",
+    affiliateUrl: "https://yahoo.jp/RBkzAe",
     isSample: false,
     illustration: "charger",
     jan: "4548736038462",
     image: "images/4548736038462.jpg",
-    buybackPrice: 60300,
+    buybackPrice: 60800,
+    buybackShop: "買取wiki",
+    buybackDate: "18/12/2026",
     points: 6462,
     priceDate: "17/12/2026",
-    updatedAt: "2026-12-17T19:41:00+09:00",
-    source: "買取X + Morimori"
+    updatedAt: "2026-12-18T22:54:00+09:00",
+    source: "mottoku + Kaitori X"
   },
   {
     id: "deal-xbox-series-x-20261217",
     store: "Sofmap",
     category: "games",
-    title: "Xbox Series X 1TB bản đĩa EP2-63835 — Morimori thu mua ¥134,300",
-    note: "Giá bán ¥117,980 tại Sofmap theo dữ liệu mottoku ghi nhận ngày 06/11/2026. Morimori thu mua máy mới ¥134,300 (giá ngày 17/12/2026); tính trên hai số này chênh lệch +¥16,320 trước phí vận chuyển.",
+    title: "Xbox Series X 1TB bản đĩa EP2-63835 — Kaitori X: 携帯空間 thu ¥134,700",
+    note: "Giá bán ¥117,980 tại Sofmap theo dữ liệu mottoku ghi nhận ngày 06/11/2026. Kaitori X ghi nhận giá thu mua cao nhất ¥134,700 tại 携帯空間 (18/12/2026); tính trên hai số này chênh lệch +¥16,720 trước phí vận chuyển.",
     oldPrice: 117980,
     newPrice: 117980,
     discountPercent: 0,
@@ -257,18 +267,20 @@ const DEALS_DATA = [
     illustration: "charger",
     jan: "4549576275383",
     image: "images/4549576275383.jpg",
-    buybackPrice: 134300,
+    buybackPrice: 134700,
+    buybackShop: "携帯空間",
+    buybackDate: "18/12/2026",
     points: 0,
     priceDate: "06/11/2026",
-    updatedAt: "2026-12-17T20:13:00+09:00",
-    source: "mottoku + Morimori"
+    updatedAt: "2026-12-18T22:54:00+09:00",
+    source: "mottoku + Kaitori X"
   },
   {
     id: "deal-ps5-slim-disc-20261217",
     store: "Qoo10",
     category: "games",
-    title: "PS5 Slim bản đĩa CFI-2000A01 — Morimori thu mua ¥136,000",
-    note: "Giá bán ¥124,948 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 27/11/2026. Morimori thu mua máy mới ¥136,000 (giá ngày 17/12/2026); tính trên hai số này chênh lệch +¥11,052 trước phí vận chuyển.",
+    title: "PS5 Slim bản đĩa CFI-2000A01 — Kaitori X: 携帯空間 thu ¥136,000",
+    note: "Giá bán ¥124,948 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 27/11/2026. Kaitori X ghi nhận giá thu mua cao nhất ¥136,000 tại 携帯空間 (18/12/2026); tính trên hai số này chênh lệch +¥11,052 trước phí vận chuyển.",
     oldPrice: 124948,
     newPrice: 124948,
     discountPercent: 0,
@@ -280,17 +292,19 @@ const DEALS_DATA = [
     jan: "4948872415934",
     image: "images/4948872415934.jpg",
     buybackPrice: 136000,
+    buybackShop: "携帯空間",
+    buybackDate: "18/12/2026",
     points: 0,
     priceDate: "27/11/2026",
-    updatedAt: "2026-12-17T20:13:00+09:00",
-    source: "mottoku + Morimori"
+    updatedAt: "2026-12-18T22:54:00+09:00",
+    source: "mottoku + Kaitori X"
   },
   {
     id: "deal-ps5-digital-b02s-20261217",
     store: "Qoo10",
     category: "games",
-    title: "PS5 Digital Edition bản Nhật CFI-2200B02S — Morimori thu mua ¥55,300",
-    note: "Giá bán ¥51,129 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 28/11/2026 (Costco ghi nhận ¥54,280 ngày 03/12). Morimori thu mua ¥55,300 cho máy mới thuộc lô sản xuất đến tháng 9/2026 — cần xem số serial ở đáy hộp trước khi gửi bán. Tính trên hai số nguồn, chênh lệch +¥4,171 trước phí vận chuyển.",
+    title: "PS5 Digital Edition bản Nhật CFI-2200B02S — Kaitori X: ジェーシカモバイル thu ¥57,000",
+    note: "Giá bán ¥51,129 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 28/11/2026 (Costco ghi nhận ¥54,280 ngày 03/12). Kaitori X ghi nhận giá thu mua cao nhất ¥57,000 tại ジェーシカモバイル (18/12/2026); điều kiện của shop trên Kaitori X: máy sản xuất từ tháng 10/2026 trở đi không bị trừ giá — nên xem số serial ở đáy hộp trước khi gửi bán. Tính trên hai số nguồn, chênh lệch +¥5,871 trước phí vận chuyển.",
     oldPrice: 51129,
     newPrice: 51129,
     discountPercent: 0,
@@ -301,18 +315,20 @@ const DEALS_DATA = [
     illustration: "charger",
     jan: "4948872418249",
     image: "images/4948872418249.jpg",
-    buybackPrice: 55300,
+    buybackPrice: 57000,
+    buybackShop: "ジェーシカモバイル",
+    buybackDate: "18/12/2026",
     points: 0,
     priceDate: "28/11/2026",
-    updatedAt: "2026-12-17T20:13:00+09:00",
-    source: "mottoku + Morimori"
+    updatedAt: "2026-12-18T22:54:00+09:00",
+    source: "mottoku + Kaitori X"
   },
   {
     id: "deal-dualsense-gta6-20261217",
     store: "Edion",
     category: "games",
-    title: "Tay cầm DualSense GTA VI trắng giới hạn — Morimori thu mua ¥15,300",
-    note: "Giá bán ¥12,470 tại Edion theo dữ liệu mottoku ghi nhận ngày 10/12/2026 (Costco ghi nhận ¥10,980, yêu cầu thẻ thành viên). Morimori thu mua ¥15,300; tính trên hai số nguồn chênh lệch +¥2,830. Lưu ý: Morimori chỉ nhận mã này tại cửa hàng sau khi đặt lịch và được duyệt, không nhận gửi trực tiếp.",
+    title: "Tay cầm DualSense GTA VI trắng giới hạn — Kaitori X: 家電市場 thu ¥15,100",
+    note: "Giá bán ¥12,470 tại Edion theo dữ liệu mottoku ghi nhận ngày 10/12/2026 (Costco ghi nhận ¥10,980, yêu cầu thẻ thành viên). Kaitori X ghi nhận giá thu mua cao nhất ¥15,100 tại 家電市場 (18/12/2026); tính trên hai số nguồn chênh lệch +¥2,630 trước phí vận chuyển.",
     oldPrice: 12470,
     newPrice: 12470,
     discountPercent: 0,
@@ -323,18 +339,20 @@ const DEALS_DATA = [
     illustration: "charger",
     jan: "4948872417501",
     image: "images/4948872417501.jpg",
-    buybackPrice: 15300,
+    buybackPrice: 15100,
+    buybackShop: "家電市場",
+    buybackDate: "18/12/2026",
     points: 0,
     priceDate: "10/12/2026",
-    updatedAt: "2026-12-17T20:13:00+09:00",
-    source: "mottoku + Morimori"
+    updatedAt: "2026-12-18T22:54:00+09:00",
+    source: "mottoku + Kaitori X"
   },
   {
     id: "deal-ps5-slim-digital-20261218",
     store: "Qoo10",
     category: "games",
-    title: "PS5 Slim Digital Edition 1TB CFI-2000B01 — Morimori thu mua ¥127,500",
-    note: "Giá bán ¥125,229 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 08/12/2026 (điểm hoàn trên nguồn: 0pt; Yahoo! PCボンバー từng ghi nhận ¥98,880 ngày 14/09/2026). Morimori thu mua máy mới ¥127,500 ngày 18/12/2026; tính trên hai số nguồn chênh lệch +¥2,271 trước phí vận chuyển. Lưu ý giữ hộp nguyên vẹn, không rách tem hay gạch mã vạch theo quy định Morimori.",
+    title: "PS5 Slim Digital Edition 1TB CFI-2000B01 — Kaitori X: 携帯空間 thu ¥127,500",
+    note: "Giá bán ¥125,229 trên Qoo10 theo dữ liệu mottoku ghi nhận ngày 08/12/2026 (điểm hoàn trên nguồn: 0pt; Yahoo! PCボンバー từng ghi nhận ¥98,880 ngày 14/09/2026). Kaitori X ghi nhận giá thu mua cao nhất ¥127,500 tại 携帯空間 (18/12/2026); tính trên hai số nguồn chênh lệch +¥2,271 trước phí vận chuyển. Lưu ý giữ hộp nguyên vẹn, không rách tem hay gạch mã vạch theo điều kiện của shop thu mua.",
     oldPrice: 125229,
     newPrice: 125229,
     discountPercent: 0,
@@ -346,32 +364,348 @@ const DEALS_DATA = [
     jan: "4948872415910",
     image: "images/4948872415910.jpg",
     buybackPrice: 127500,
+    buybackShop: "携帯空間",
+    buybackDate: "18/12/2026",
     points: 0,
     priceDate: "08/12/2026",
-    updatedAt: "2026-12-18T22:00:00+09:00",
-    source: "mottoku + Morimori"
+    updatedAt: "2026-12-18T22:54:00+09:00",
+    source: "mottoku + Kaitori X"
   },
   {
     id: "deal-switch-oled-neon-20261218",
     store: "Yahoo!",
     category: "games",
-    title: "Nintendo Switch OLED Neon Blue/Red HEG-S-KABAA — Morimori thu mua ¥45,400",
-    note: "Giá bán ¥45,100 tại おやま質店ヤフーショップ trên Yahoo! theo dữ liệu mottoku ghi nhận ngày 18/12/2026 (điểm hoàn trên nguồn: 0pt; tin đăng ghi hàng chưa qua sử dụng). Morimori thu mua máy mới ¥45,400 ngày 18/12/2026, không trừ tiền dấu cửa hàng nhưng chỉ nhận máy sản xuất năm 2025–2026 (từ 2024 trở về trước không thu mua). Phép tính chênh lệch trên hai số nguồn là +¥300 trước phí vận chuyển và điểm thành viên.",
+    title: "Nintendo Switch OLED Neon Blue/Red HEG-S-KABAA — Kaitori X: 森森買取 thu ¥45,400",
+    note: "Giá bán ¥45,100 tại おやま質店ヤフーショップ trên Yahoo! theo dữ liệu mottoku ghi nhận ngày 18/12/2026 (điểm hoàn trên nguồn: 0pt; tin đăng ghi hàng chưa qua sử dụng). Kaitori X ghi nhận giá thu mua cao nhất ¥45,400 tại 森森買取 (18/12/2026); điều kiện của shop thu mua cao nhất: không trừ tiền dấu cửa hàng nhưng chỉ nhận máy sản xuất năm 2025–2026 (từ 2024 trở về trước không thu mua). Phép tính chênh lệch trên hai số nguồn là +¥300 trước phí vận chuyển và điểm thành viên.",
     oldPrice: 45100,
     newPrice: 45100,
     discountPercent: 0,
     deadline: "",
     url: "https://store.shopping.yahoo.co.jp/oyama/0-26-1706.html",
-    affiliateUrl: "",
+    affiliateUrl: "https://yahoo.jp/Sun6Qn",
     isSample: false,
     illustration: "charger",
     jan: "4902370548501",
     image: "images/4902370548501.jpg",
     buybackPrice: 45400,
+    buybackShop: "森森買取",
+    buybackDate: "18/12/2026",
     points: 0,
     priceDate: "18/12/2026",
-    updatedAt: "2026-12-18T22:00:00+09:00",
-    source: "mottoku + Morimori"
+    updatedAt: "2026-12-18T22:54:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-ringfit-20261218",
+    store: "Yahoo!",
+    category: "games",
+    title: "Ring Fit Adventure Switch — Kaitori X thu ¥6.500",
+    note: "Giá mottoku ghi nhận tại 一休さん 2号館 (Yahoo!) ngày 18/12/2026. Kaitori X: ゲストモバイル thu ¥6.500 (gửi bưu điện dưới 5 máy trừ ¥500). Chênh lệch trên hai số nguồn −¥1.180 trước phí vận chuyển.",
+    oldPrice: 7680,
+    newPrice: 7680,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/joshin/4902370543278-54-46585.html",
+    affiliateUrl: "https://yahoo.jp/sdSdbf",
+    isSample: false,
+    illustration: "charger",
+    jan: "4902370543278",
+    image: "images/4902370543278.jpg",
+    buybackPrice: 6500,
+    buybackShop: "ゲストモバイル",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-instax-square-100-20261218",
+    store: "Yahoo!",
+    category: "electronics",
+    title: "Film instax SQUARE 100枚 (5 gói 20枚) — Kaitori X thu ¥11.700",
+    note: "Bộ 5 gói film 20枚 tại トキワカメラ, giá mottoku ghi nhận 18/12/2026. Kaitori X thu ¥2.340 mỗi gói (PANDA買取), 5 gói là ¥11.700. Chênh lệch trên hai số nguồn −¥550 trước phí vận chuyển.",
+    oldPrice: 12250,
+    newPrice: 12250,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/tokutokutokiwa/7410370003-5.html",
+    affiliateUrl: "https://yahoo.jp/VCuZzR",
+    isSample: false,
+    illustration: "charger",
+    jan: "4547410370003",
+    image: "images/4547410370003.jpg",
+    buybackPrice: 11700,
+    buybackShop: "PANDA買取",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-switch2-softset-20261218",
+    store: "Yahoo!",
+    category: "games",
+    title: "Nintendo Switch 2 kèm chọn game — Kaitori X thu ¥57.400",
+    note: "Giá mottoku ghi nhận tại モバイル販売 ngày 18/12/2026; tin đăng Joshin lúc tra cứu đang hết hàng. Kaitori X: ジェーシカモバイル thu ¥57.400 (không có phiếu đổi game trừ ¥8.000). Chênh lệch trên hai số nguồn −¥6.526 trước phí vận chuyển.",
+    oldPrice: 63926,
+    newPrice: 63926,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/joshin/4902370555257-54-73608.html",
+    affiliateUrl: "https://yahoo.jp/8SXV57",
+    isSample: false,
+    illustration: "charger",
+    jan: "4902370555257",
+    image: "images/4902370555257.jpg",
+    buybackPrice: 57400,
+    buybackShop: "ジェーシカモバイル",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-ryzen5800x3d-20261218",
+    store: "Yahoo!",
+    category: "pc",
+    title: "AMD Ryzen 7 5800X3D 10th Edition — Kaitori X thu ¥45.000",
+    note: "Giá mottoku ghi nhận tại ECJOY! ngày 18/12/2026. Kaitori X: 買取楽園 thu ¥45.000 (chỉ nhận hàng có tem bảo hành chính hãng Nhật). Chênh lệch trên hai số nguồn −¥8.569 trước phí vận chuyển.",
+    oldPrice: 53569,
+    newPrice: 53569,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/joshin/0730143318471-44-22814.html",
+    affiliateUrl: "https://yahoo.jp/8_PDzB",
+    isSample: false,
+    illustration: "charger",
+    jan: "0730143318471",
+    image: "images/0730143318471.jpg",
+    buybackPrice: 45000,
+    buybackShop: "買取楽園",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-lumix-tz99k-20261218",
+    store: "Yahoo!",
+    category: "electronics",
+    title: "Panasonic LUMIX DC-TZ99-K đen — Kaitori X thu ¥63.500",
+    note: "Giá mottoku ghi nhận tại ノア商社Yahoo!店 ngày 18/12/2026. Kaitori X: 森森買取 thu ¥63.500 (giấy bảo hành có dấu cửa hàng thì không thu). Chênh lệch trên hai số nguồn −¥8.780 trước phí vận chuyển.",
+    oldPrice: 72280,
+    newPrice: 72280,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/murauchi/4549980888247.html",
+    affiliateUrl: "https://yahoo.jp/tDZ5JT",
+    isSample: false,
+    illustration: "charger",
+    jan: "4549980888247",
+    image: "images/4549980888247.jpg",
+    buybackPrice: 63500,
+    buybackShop: "森森買取",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-ixy650m-20261218",
+    store: "Qoo10",
+    category: "electronics",
+    title: "Canon IXY 650 m bạc — Kaitori X thu ¥43.500",
+    note: "Giá mottoku ghi nhận trên Qoo10 ngày 18/12/2026. Kaitori X: 森森買取 thu ¥43.500 (giấy bảo hành ghi tên thì không thu). Chênh lệch trên hai số nguồn −¥2.440 trước phí vận chuyển và điểm thành viên.",
+    oldPrice: 45940,
+    newPrice: 45940,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://www.qoo10.jp/g/1179625265",
+    affiliateUrl: "",
+    isSample: false,
+    illustration: "charger",
+    jan: "4549292250961",
+    image: "images/4549292250961.jpg",
+    buybackPrice: 43500,
+    buybackShop: "森森買取",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-switch2-duskbloods-20261218",
+    store: "Yahoo!",
+    category: "games",
+    title: "Nintendo Switch 2 The Duskbloods Limited Edition — đặt trước",
+    note: "Giá tại SPW Yahoo!店 ngày 18/12/2026, hàng đặt trước dự kiến giao tháng 3/2027. Kaitori X chưa có shop báo giá thu mua cho mã này.",
+    oldPrice: 71500,
+    newPrice: 71500,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/speedwagon/10015352.html",
+    affiliateUrl: "https://yahoo.jp/N_uByJ",
+    isSample: false,
+    illustration: "charger",
+    jan: "4902370554687",
+    image: "images/4902370554687.jpg",
+    buybackPrice: null,
+    buybackShop: "",
+    buybackDate: "",
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "Yahoo!ショッピング"
+  },
+  {
+    id: "deal-switch2-body-20261218",
+    store: "Yahoo!",
+    category: "games",
+    title: "Nintendo Switch 2 bản Nhật — Kaitori X thu ¥55.300",
+    note: "Giá mottoku ghi nhận tại Joshin web ngày 18/12/2026; tin đăng lúc tra cứu đang hết hàng. Kaitori X: ジェーシカモバイル thu ¥55.300. Chênh lệch trên hai số nguồn −¥4.680 trước phí vận chuyển.",
+    oldPrice: 59980,
+    newPrice: 59980,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/joshin/4902370553024-54-73608.html",
+    affiliateUrl: "https://yahoo.jp/QX3XQ6",
+    isSample: false,
+    illustration: "charger",
+    jan: "4902370553024",
+    image: "images/4902370553024.jpg",
+    buybackPrice: 55300,
+    buybackShop: "ジェーシカモバイル",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-lumix-tz99w-20261218",
+    store: "Yahoo!",
+    category: "electronics",
+    title: "Panasonic LUMIX DC-TZ99-W trắng — Kaitori X thu ¥62.700",
+    note: "Giá mottoku ghi nhận tại らいぶshop ngày 25/06/2026. Kaitori X: 買取SHOYO thu ¥62.700 (chỉ nhận máy không dấu). Chênh lệch trên hai số nguồn −¥8.555 trước phí vận chuyển.",
+    oldPrice: 71255,
+    newPrice: 71255,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/ebest/4549980888254.html",
+    affiliateUrl: "https://yahoo.jp/vkGkrt",
+    isSample: false,
+    illustration: "charger",
+    jan: "4549980888254",
+    image: "images/4549980888254.jpg",
+    buybackPrice: 62700,
+    buybackShop: "買取SHOYO",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "25/06/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-utsurundesu-10-20261218",
+    store: "Yahoo!",
+    category: "electronics",
+    title: "Máy ảnh dùng một lần 写ルンです 27枚撮 bộ 10 — Kaitori X thu ¥25.700",
+    note: "Giá bộ 10 mottoku ghi nhận tại アールアイジャパンダイレクト ngày 17/12/2026. Kaitori X thu ¥2.570 mỗi chiếc (SY買取センター), 10 chiếc là ¥25.700. Chênh lệch trên hai số nguồn −¥2.800 trước phí vận chuyển.",
+    oldPrice: 28500,
+    newPrice: 28500,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/photofine/27exfl-10.html",
+    affiliateUrl: "https://yahoo.jp/RRRDJ7",
+    isSample: false,
+    illustration: "charger",
+    jan: "4547410550955",
+    image: "images/4547410550955.jpg",
+    buybackPrice: 25700,
+    buybackShop: "SY買取センター",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "17/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-tamron35150z-20261218",
+    store: "Yahoo!",
+    category: "electronics",
+    title: "Tamron 35-150mm F/2-2.8 Di III VXD (Nikon Z) — Kaitori X thu ¥153.000",
+    note: "Giá mottoku ghi nhận tại Joshin web ngày 18/12/2026 (コジマ cùng mức giá). Kaitori X: PANDA買取 thu ¥153.000 (có dấu trừ ¥6.000). Chênh lệch trên hai số nguồn −¥37.552 trước phí vận chuyển.",
+    oldPrice: 190552,
+    newPrice: 190552,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/y-kojima/4960371006888.html",
+    affiliateUrl: "https://yahoo.jp/ND4aCDd",
+    isSample: false,
+    illustration: "charger",
+    jan: "4960371006888",
+    image: "images/4960371006888.jpg",
+    buybackPrice: 153000,
+    buybackShop: "PANDA買取",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-motog37j-20261218",
+    store: "Yahoo!",
+    category: "electronics",
+    title: "Motorola moto g37j SIM-free — Kaitori X thu ¥22.600",
+    note: "Giá mottoku ghi nhận tại ECカレント ngày 19/11/2026 kèm 1.400 điểm Ponta. Kaitori X: ゲストモバイル thu ¥22.600 (cần chứng từ mua hàng, mở hộp tính hàng cũ). Chênh lệch sau điểm trên hai số nguồn −¥4.000 trước phí vận chuyển.",
+    oldPrice: 28000,
+    newPrice: 28000,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/y-kojima/4582239434284.html",
+    affiliateUrl: "https://yahoo.jp/SQHiuP",
+    isSample: false,
+    illustration: "charger",
+    jan: "4582239434284",
+    image: "images/4582239434284.jpg",
+    buybackPrice: 22600,
+    buybackShop: "ゲストモバイル",
+    buybackDate: "18/12/2026",
+    points: 1400,
+    priceDate: "19/11/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
+  },
+  {
+    id: "deal-tkas47h-20261218",
+    store: "Yahoo!",
+    category: "appliances",
+    title: "Máy lọc nước Panasonic TK-AS47-H — Kaitori X thu ¥49.000",
+    note: "Giá mottoku ghi nhận tại ア-チホ-ルセ-ル ngày 18/12/2026. Kaitori X: 森森買取 thu ¥49.000. Chênh lệch trên hai số nguồn −¥5.779 trước phí vận chuyển.",
+    oldPrice: 54779,
+    newPrice: 54779,
+    discountPercent: 0,
+    deadline: "",
+    url: "https://store.shopping.yahoo.co.jp/joshin/4549980466506-24-398.html",
+    affiliateUrl: "https://yahoo.jp/zZpdtb",
+    isSample: false,
+    illustration: "charger",
+    jan: "4549980466506",
+    image: "images/4549980466506.jpg",
+    buybackPrice: 49000,
+    buybackShop: "森森買取",
+    buybackDate: "18/12/2026",
+    points: 0,
+    priceDate: "18/12/2026",
+    updatedAt: "2026-12-18T23:10:00+09:00",
+    source: "mottoku + Kaitori X"
   }
 ];
 
@@ -379,14 +713,18 @@ const DEALS_DATA = [
    TRƯỜNG MỞ RỘNG CHO DEAL THẬT
    Mỗi deal bổ sung các trường sau vào object trong DEALS_DATA:
    - jan: mã JAN 13 số (chuỗi), hiển thị trên thẻ khi có
-   - image: đường dẫn/URL ảnh sản phẩm (ảnh từ sàn hoặc ảnh tạo bằng AI);
+   - image: đường dẫn ảnh sản phẩm gốc lưu tại images/ (hiển thị nguyên trạng object-fit: contain);
      trống thì thẻ dùng hình minh họa SVG như trước
-   - buybackPrice: giá thu mua Morimori (¥, số);
+   - imageHtml: mã HTML ảnh nhúng nguyên văn (vd. Rakuten Affiliate pict);
+     khi có giá trị sẽ render thay cho thẻ img
+   - buybackPrice: giá thu mua cao nhất từ Kaitori X (¥, số);
      có giá trị thì thẻ tự tính chênh lệch = buybackPrice - (newPrice - points)
+   - buybackShop: tên shop thu mua cao nhất theo Kaitori X
+   - buybackDate: ngày tra giá thu mua trên Kaitori X (dd/mm/yyyy)
    - points: điểm hoàn theo nguồn mottoku (số, đơn vị pt/¥)
    - priceDate: ngày ghi nhận giá bán theo nguồn (chuỗi dd/mm/yyyy)
    - updatedAt: ngày cập nhật / sao chép giá (ISO 8601 +09:00)
-   - source: nguồn giá (ví dụ "mottoku + Morimori", "mottoku")
+   - source: nguồn giá (ví dụ "mottoku + Kaitori X", "mottoku")
    - url: link sản phẩm gốc (dùng với rel="noopener" khi chưa có affiliateUrl)
    - affiliateUrl: link tiếp thị liên kết (mặc định ""); khi khác rỗng,
      nút mua dùng affiliateUrl với rel="sponsored noopener" và thẻ hiện nhãn "PR"
@@ -394,7 +732,10 @@ const DEALS_DATA = [
 DEALS_DATA.forEach((deal) => {
   deal.jan = deal.jan || "";
   deal.image = deal.image || "";
+  deal.imageHtml = deal.imageHtml || "";
   deal.buybackPrice = typeof deal.buybackPrice === "number" ? deal.buybackPrice : null;
+  deal.buybackShop = deal.buybackShop || "";
+  deal.buybackDate = deal.buybackDate || "";
   deal.points = typeof deal.points === "number" ? deal.points : 0;
   deal.priceDate = deal.priceDate || "";
   deal.updatedAt = deal.updatedAt || "";
@@ -850,6 +1191,18 @@ function renderDeals() {
         : deal.url && deal.url !== "#"
           ? `<a href="${deal.url}" class="deal-link" target="_blank" rel="noopener">Xem deal →</a>`
           : `<a href="#" class="deal-link" data-placeholder="deal">Xem deal →</a>`;
+      const imgHref = hasAffiliate ? affiliateHref : (deal.url && deal.url !== "#" ? deal.url : "");
+      const imgRel = hasAffiliate ? "sponsored noopener" : "noopener";
+      const thumbInner = deal.imageHtml
+        ? deal.imageHtml
+        : deal.image
+          ? (imgHref
+              ? `<a href="${imgHref}" class="deal-thumb-link" target="_blank" rel="${imgRel}"><img class="deal-img" src="${deal.image}" alt="${deal.title}" loading="lazy"></a>`
+              : `<img class="deal-img" src="${deal.image}" alt="${deal.title}" loading="lazy">`)
+          : getProductIllustrationSvg(deal.illustration);
+      const buybackHtml = spread !== null
+        ? `<div class="deal-buyback"><span class="deal-buyback-info">Thu mua cao nhất: ${formatYen(deal.buybackPrice)}${deal.buybackShop ? ` tại ${deal.buybackShop}` : ""} (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>${deal.buybackDate ? `, ${deal.buybackDate}` : ""})${deal.points > 0 ? ` · Điểm nguồn ${deal.points.toLocaleString("en-US")}pt` : ""}</span><span class="${spread >= 0 ? "profit-pos" : "profit-neg"}">Chênh ${spread >= 0 ? "+" : "−"}${formatYen(Math.abs(spread))}</span></div>`
+        : "";
 
       return `
         <article class="deal-card">
@@ -857,6 +1210,7 @@ function renderDeals() {
             <div class="deal-badges">
               <span class="pill ${getStorePillClass(deal.store)}">${deal.store}</span>
               ${hasAffiliate ? `<span class="pill pill-pr" aria-label="Liên kết tiếp thị PR">PR</span>` : ""}
+              <span class="pill pill-cat">${catName}</span>
               ${deal.isSample ? `<span class="pill pill-sample">Mẫu</span>` : ""}
             </div>
             <button
@@ -871,9 +1225,8 @@ function renderDeals() {
             </button>
           </div>
 
-          <div class="deal-thumb">
-            ${deal.image ? `<img class="deal-img" src="${deal.image}" alt="${deal.title}" loading="lazy">` : getProductIllustrationSvg(deal.illustration)}
-            <span class="deal-thumb-cat">${catName}</span>
+          <div class="deal-thumb${deal.imageHtml || deal.image ? " deal-thumb-photo" : ""}">
+            ${thumbInner}
           </div>
 
           <h3 class="deal-title">${deal.title}</h3>
@@ -886,7 +1239,7 @@ function renderDeals() {
           </div>
 
           ${(deal.jan || deal.source || dateLabel) ? `<div class="deal-meta">${deal.jan ? `<span class="deal-jan">JAN ${deal.jan}</span>` : ""}${deal.source ? `<span class="deal-source">Nguồn: ${deal.source}</span>` : ""}${dateLabel ? `<span class="deal-date">${dateLabel}</span>` : ""}</div>` : ""}
-          ${spread !== null ? `<div class="deal-buyback"><span>Thu mua ${formatYen(deal.buybackPrice)}${deal.points > 0 ? ` · Điểm nguồn ${deal.points.toLocaleString("en-US")}pt` : ""}</span><span class="${spread >= 0 ? "profit-pos" : "profit-neg"}">Chênh ${spread >= 0 ? "+" : "-"}${formatYen(Math.abs(spread))}</span></div>` : ""}
+          ${buybackHtml}
 
           <div class="deal-footer">
             <span class="deal-deadline">
