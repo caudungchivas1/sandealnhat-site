@@ -16378,6 +16378,7 @@ DEALS_DATA.forEach((deal) => {
         .slice(0, 3)
         .map((s) => ({
           name: s.name || "",
+          shop: typeof s.shop === "string" ? s.shop.trim() : "",
           price: typeof s.price === "number" ? s.price : null,
           url: typeof s.url === "string" ? s.url.trim() : "",
           affiliateUrl: typeof s.affiliateUrl === "string" ? s.affiliateUrl.trim() : ""
@@ -16489,6 +16490,15 @@ function normalizeVietnamese(str) {
     .trim();
 }
 
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function formatYen(amount) {
   return "¥" + Number(amount).toLocaleString("en-US");
 }
@@ -16564,6 +16574,357 @@ function getStoreRowClass(storeName) {
   if (key === "Yahoo!") return "store-row-yahoo";
   return "store-row-other";
 }
+
+function getPriceTableRowClass(storeName) {
+  const key = getStorePlatformKey(storeName);
+  if (key === "Amazon") return "ptw-row-amazon";
+  if (key === "Rakuten") return "ptw-row-rakuten";
+  if (key === "Yahoo!") return "ptw-row-yahoo";
+  return "ptw-row-other";
+}
+
+function getPlatformDisplayName(storeName) {
+  const key = getStorePlatformKey(storeName);
+  if (key === "Yahoo!") return "Yahoo!ショッピング";
+  if (key === "Rakuten") return "楽天市場";
+  if (key === "Amazon") return "Amazon.co.jp";
+  return storeName || "Cửa hàng";
+}
+
+function getDefaultShopLabel(storeName) {
+  const key = getStorePlatformKey(storeName);
+  if (key === "Amazon") return "Amazon.co.jp";
+  if (key === "Yahoo!") return "Shop trên Yahoo!";
+  if (key === "Rakuten") return "Shop trên Rakuten";
+  return storeName || "Cửa hàng chính thức";
+}
+
+function findDealByIdOrJan(dealOrId) {
+  if (dealOrId && typeof dealOrId === "object") return dealOrId;
+  const key = String(dealOrId || "").trim();
+  if (!key) return null;
+  return DEALS_DATA.find((d) => d.id === key || (d.jan && d.jan === key)) || null;
+}
+
+function buildSellerRowsForTable(deal) {
+  const rawStores =
+    Array.isArray(deal.stores) && deal.stores.length > 0
+      ? deal.stores.filter((s) => s && (s.affiliateUrl || s.url)).slice(0, 3)
+      : [
+          {
+            name: getPlatformDisplayName(deal.store),
+            shop: "",
+            price: typeof deal.newPrice === "number" ? deal.newPrice : null,
+            url: deal.url || "",
+            affiliateUrl: deal.affiliateUrl || ""
+          }
+        ];
+
+  const rows = rawStores.map((s) => {
+    const key = getStorePlatformKey(s.name);
+    const aff = typeof s.affiliateUrl === "string" ? s.affiliateUrl.trim() : "";
+    const isAmazon = key === "Amazon";
+    const hasAff = Boolean(aff) && !isAmazon;
+    const rawUrl = typeof s.url === "string" ? s.url.trim() : "";
+    const href = hasAff ? aff : rawUrl || aff || "#";
+    const isPlaceholder = href === "#";
+    return {
+      platform: s.name || getPlatformDisplayName(deal.store),
+      shop: (s.shop && s.shop.trim()) || getDefaultShopLabel(s.name),
+      price: typeof s.price === "number" ? s.price : null,
+      href,
+      hasAffiliate: hasAff,
+      rel: hasAff ? "sponsored noopener" : "noopener",
+      isPlaceholder,
+      rowClass: getPriceTableRowClass(s.name)
+    };
+  });
+
+  rows.sort((a, b) => {
+    const pa = typeof a.price === "number" ? a.price : Number.POSITIVE_INFINITY;
+    const pb = typeof b.price === "number" ? b.price : Number.POSITIVE_INFINITY;
+    return pa - pb;
+  });
+
+  const numericPrices = rows.map((r) => r.price).filter((p) => typeof p === "number");
+  const minPrice = numericPrices.length > 0 ? Math.min(...numericPrices) : null;
+
+  return {
+    rows: rows.map((r) => ({
+      ...r,
+      isCheapest: minPrice !== null && typeof r.price === "number" && r.price === minPrice
+    })),
+    lowestPrice: minPrice
+  };
+}
+
+function getDealEffectiveSummary(deal, lowestPrice) {
+  const basePrice = typeof lowestPrice === "number" ? lowestPrice : deal.newPrice;
+  const effectiveCost =
+    typeof deal.effectivePrice === "number"
+      ? deal.effectivePrice
+      : typeof basePrice === "number"
+        ? basePrice - (deal.points || 0)
+        : null;
+  const spread =
+    deal.buybackPrice !== null && effectiveCost !== null
+      ? deal.buybackPrice - effectiveCost
+      : null;
+
+  let formulaText = "";
+  if (deal.note && deal.note.trim()) {
+    formulaText = deal.note.trim();
+  } else if (typeof basePrice === "number" && effectiveCost !== null) {
+    formulaText =
+      deal.points > 0
+        ? `Giá thấp nhất ${formatYen(basePrice)} − ${deal.points.toLocaleString("en-US")}pt = giá hiệu quả ${formatYen(effectiveCost)}`
+        : `Giá thấp nhất ${formatYen(basePrice)} = giá hiệu quả ${formatYen(effectiveCost)}`;
+  }
+
+  return { effectiveCost, spread, formulaText };
+}
+
+function renderDealPriceTable(dealOrId, options = {}) {
+  const deal = findDealByIdOrJan(dealOrId);
+  if (!deal) return "";
+
+  const { rows, lowestPrice } = buildSellerRowsForTable(deal);
+  const { effectiveCost, spread, formulaText } = getDealEffectiveSummary(deal, lowestPrice);
+  const dateText = deal.priceDate || deal.buybackDate || (deal.updatedAt ? formatShortDate(deal.updatedAt) : "");
+  const buybackDateText = deal.buybackDate || deal.priceDate || "";
+  const titleTag = options.inModal ? "h2" : "h3";
+  const titleIdAttr = options.inModal ? ` id="deal-modal-title"` : "";
+
+  const buybackHtml =
+    deal.buybackPrice !== null
+      ? `
+        <div class="ptw-buyback">
+          <span class="ptw-buyback-label">
+            Thu mua cao nhất:
+            <strong class="ptw-buyback-price">${formatYen(deal.buybackPrice)}</strong>
+            ${deal.buybackShop ? `tại <strong>${escapeHtml(deal.buybackShop)}</strong>` : ""}
+            (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>${buybackDateText ? `, ${escapeHtml(buybackDateText)}` : ""})
+          </span>
+        </div>
+      `
+      : `
+        <div class="ptw-buyback ptw-buyback-empty">
+          <span>Chưa có dữ liệu giá thu mua đối chiếu (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>).</span>
+        </div>
+      `;
+
+  const tbodyHtml = rows
+    .map((row) => {
+      const priceText =
+        typeof row.price === "number"
+          ? row.price === 0
+            ? "0 yên"
+            : formatYen(row.price)
+          : "—";
+      const btnHtml = row.isPlaceholder
+        ? `<a href="#" class="deal-store-btn ptw-buy-btn ptw-buy-btn-plain" data-placeholder="deal">Xem →</a>`
+        : `<a href="${escapeHtml(row.href)}" class="deal-store-btn ptw-buy-btn${row.hasAffiliate ? "" : " ptw-buy-btn-plain"}" target="_blank" rel="${row.rel}">Mua →</a>`;
+
+      return `
+        <tr class="${row.rowClass}${row.isCheapest ? " is-cheapest" : ""}">
+          <td class="ptw-cell-platform">
+            <span class="ptw-platform">
+              <span class="ptw-platform-dot" aria-hidden="true"></span>
+              <span>${escapeHtml(row.platform)}</span>
+            </span>
+          </td>
+          <td class="ptw-cell-shop">
+            <span class="ptw-shop">${escapeHtml(row.shop)}</span>
+          </td>
+          <td class="ptw-cell-price">
+            <span class="ptw-price-wrap">
+              ${row.isCheapest && rows.length > 1 ? `<span class="ptw-cheapest-badge">Rẻ nhất</span>` : ""}
+              <strong class="ptw-price">${priceText}</strong>
+            </span>
+          </td>
+          <td class="ptw-cell-action">
+            <span class="ptw-action-wrap">
+              ${row.hasAffiliate ? `<span class="pill pill-pr" aria-label="Liên kết tiếp thị PR">PR</span>` : ""}
+              ${btnHtml}
+            </span>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  const effectiveMetricHtml =
+    effectiveCost !== null
+      ? `
+        <div class="ptw-metric">
+          <span class="ptw-metric-label">Giá hiệu quả</span>
+          <strong class="ptw-metric-value">${effectiveCost === 0 ? "0 yên" : formatYen(effectiveCost)}</strong>
+          <span class="ptw-metric-sub">Giá − điểm − coupon</span>
+        </div>
+      `
+      : "";
+
+  const spreadMetricHtml =
+    spread !== null
+      ? `
+        <div class="ptw-metric">
+          <span class="ptw-metric-label">Chênh lệch (Thu mua − Hiệu quả)</span>
+          <strong class="ptw-metric-value ${spread >= 0 ? "profit-pos" : "profit-neg"}">${spread >= 0 ? "+" : "−"}${formatYen(Math.abs(spread))}</strong>
+          <span class="ptw-metric-sub">${formatYen(deal.buybackPrice)} − ${formatYen(effectiveCost)}</span>
+        </div>
+      `
+      : "";
+
+  return `
+    <section class="price-table-widget" data-price-table-deal-id="${escapeHtml(deal.id)}" aria-label="Bảng so sánh giá ${escapeHtml(deal.title)}">
+      <div class="ptw-head">
+        <${titleTag} class="ptw-title"${titleIdAttr}>${escapeHtml(deal.title)}</${titleTag}>
+        <div class="ptw-head-meta">
+          ${deal.jan ? `<span class="deal-jan">JAN ${escapeHtml(deal.jan)}</span>` : ""}
+          <span class="pill pill-cat">${escapeHtml(getCategoryName(deal.category))}</span>
+          <span>${rows.length} sàn đang đối chiếu</span>
+        </div>
+      </div>
+
+      ${buybackHtml}
+
+      <div class="ptw-table-wrap">
+        <table class="ptw-table">
+          <thead>
+            <tr>
+              <th>Sàn</th>
+              <th>Shop</th>
+              <th class="ptw-col-price">Giá</th>
+              <th class="ptw-col-action">Nút mua</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tbodyHtml}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ptw-summary">
+        ${effectiveMetricHtml || spreadMetricHtml ? `<div class="ptw-summary-grid">${effectiveMetricHtml}${spreadMetricHtml}</div>` : ""}
+        ${formulaText ? `<p class="ptw-formula"><strong>Phép tính &amp; ghi chú:</strong> ${escapeHtml(formulaText)}</p>` : ""}
+      </div>
+
+      <div class="ptw-foot">
+        <span class="ptw-foot-trust">Nguồn giá rõ ràng${dateText ? ` · Cập nhật ${escapeHtml(dateText)}` : ""}</span>
+        ${deal.source ? `<span>Nguồn: ${escapeHtml(deal.source)}</span>` : ""}
+      </div>
+    </section>
+  `;
+}
+
+function hydratePriceTables(root = document) {
+  if (!root || typeof root.querySelectorAll !== "function") return;
+  root.querySelectorAll("[data-deal-price-table]").forEach((el) => {
+    const key = el.dataset.dealPriceTable;
+    const html = renderDealPriceTable(key, { inModal: false });
+    if (html) {
+      el.innerHTML = html;
+    }
+  });
+}
+
+const dealModalState = {
+  activeDealId: null,
+  lastFocusedEl: null
+};
+
+function openDealModal(dealOrId, updateHash = true) {
+  const deal = findDealByIdOrJan(dealOrId);
+  const modal = document.getElementById("deal-modal");
+  const metaEl = document.getElementById("deal-modal-meta");
+  const bodyEl = document.getElementById("deal-modal-body");
+  if (!deal || !modal || !metaEl || !bodyEl) return;
+
+  if (!dealModalState.activeDealId) {
+    dealModalState.lastFocusedEl = document.activeElement;
+  }
+  dealModalState.activeDealId = deal.id;
+
+  const { rows } = buildSellerRowsForTable(deal);
+  const dateText = deal.priceDate || (deal.updatedAt ? formatShortDate(deal.updatedAt) : "");
+
+  metaEl.innerHTML = `
+    <span class="pill pill-cat">${escapeHtml(getCategoryName(deal.category))}</span>
+    <span class="pill ${getStorePillClass(deal.store)}">${rows.length} sàn</span>
+    ${dateText ? `<span class="guide-meta-dot" aria-hidden="true">·</span><span>Cập nhật ${escapeHtml(dateText)}</span>` : ""}
+  `;
+
+  const primaryRow = rows.find((r) => getStorePlatformKey(r.platform) === "Yahoo!") || rows[0];
+  let mediaHtml = "";
+  if (deal.imageHtml) {
+    mediaHtml = `<div class="deal-modal-media">${deal.imageHtml}</div>`;
+  } else if (deal.image) {
+    const imgTag = `<img src="${escapeHtml(deal.image)}" alt="${escapeHtml(deal.title)}" loading="lazy">`;
+    mediaHtml =
+      primaryRow && !primaryRow.isPlaceholder
+        ? `<div class="deal-modal-media"><a href="${escapeHtml(primaryRow.href)}" target="_blank" rel="${primaryRow.rel}">${imgTag}</a></div>`
+        : `<div class="deal-modal-media">${imgTag}</div>`;
+  }
+
+  bodyEl.innerHTML = `
+    ${mediaHtml}
+    ${renderDealPriceTable(deal, { inModal: true })}
+  `;
+  bodyEl.scrollTop = 0;
+
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+
+  if (updateHash) {
+    try {
+      window.history.replaceState(null, "", `#deal=${encodeURIComponent(deal.id)}`);
+    } catch (_) {
+      // Bỏ qua nếu môi trường chặn replaceState
+    }
+  }
+
+  const closeBtn = document.getElementById("deal-modal-close");
+  if (closeBtn && typeof closeBtn.focus === "function") closeBtn.focus();
+}
+
+function closeDealModal(clearHash = true) {
+  const modal = document.getElementById("deal-modal");
+  if (!modal || modal.hidden) return;
+
+  modal.hidden = true;
+  const guideModal = document.getElementById("guide-modal");
+  if (!guideModal || guideModal.hidden) {
+    document.body.classList.remove("modal-open");
+  }
+  dealModalState.activeDealId = null;
+
+  if (clearHash && window.location.hash.startsWith("#deal=")) {
+    try {
+      window.history.replaceState(null, "", "#deals");
+    } catch (_) {
+      // Bỏ qua
+    }
+  }
+
+  if (dealModalState.lastFocusedEl && typeof dealModalState.lastFocusedEl.focus === "function") {
+    dealModalState.lastFocusedEl.focus();
+  }
+  dealModalState.lastFocusedEl = null;
+}
+
+window.SanDealPriceTable = {
+  render: renderDealPriceTable,
+  mount(container, dealOrId, options = {}) {
+    if (!container) return false;
+    const html = renderDealPriceTable(dealOrId, options);
+    if (!html) return false;
+    container.innerHTML = html;
+    return true;
+  },
+  hydrate: hydratePriceTables,
+  openModal: openDealModal,
+  closeModal: closeDealModal
+};
 
 function getCategoryName(categoryId) {
   const found = CATEGORIES_DATA.find((c) => c.id === categoryId);
@@ -16919,7 +17280,7 @@ function renderDeals() {
           .join("");
 
         return `
-          <article class="deal-card deal-card-panel">
+          <article class="deal-card deal-card-panel deal-card-clickable" data-deal-id="${deal.id}">
             <div class="deal-card-top">
               <div class="deal-badges">
                 ${deal.store ? `<span class="pill ${getStorePillClass(deal.store)}">${deal.store}</span>` : ""}
@@ -16963,6 +17324,10 @@ function renderDeals() {
                 ${deal.source ? `<span class="deal-source">Nguồn: ${deal.source}</span>` : ""}
                 ${panelDateText ? `<span class="deal-date">Cập nhật ${panelDateText}</span>` : ""}
               </div>
+
+              <div class="deal-detail-row">
+                <button type="button" class="deal-detail-trigger" data-deal-open="${deal.id}">Bảng giá chi tiết →</button>
+              </div>
             </div>
           </article>
         `;
@@ -16979,7 +17344,7 @@ function renderDeals() {
         : "";
 
       return `
-        <article class="deal-card">
+        <article class="deal-card deal-card-clickable" data-deal-id="${deal.id}">
           <div class="deal-card-top">
             <div class="deal-badges">
               <span class="pill ${getStorePillClass(deal.store)}">${deal.store}</span>
@@ -17020,7 +17385,10 @@ function renderDeals() {
               ${CLOCK_SVG}
               <span>${deal.deadline ? `${countdown} · ${shortDate}` : "Đang bán"}</span>
             </span>
-            ${buyLinkHtml}
+            <span class="deal-footer-actions">
+              <button type="button" class="deal-detail-trigger" data-deal-open="${deal.id}">Bảng giá →</button>
+              ${buyLinkHtml}
+            </span>
           </div>
         </article>
       `;
@@ -17324,6 +17692,13 @@ function bindEvents() {
       return;
     }
 
+    const dealOpenTrigger = e.target.closest("[data-deal-open]");
+    if (dealOpenTrigger) {
+      e.preventDefault();
+      openDealModal(dealOpenTrigger.dataset.dealOpen);
+      return;
+    }
+
     const placeholder = e.target.closest("[data-placeholder]");
     if (placeholder) {
       e.preventDefault();
@@ -17345,6 +17720,62 @@ function bindEvents() {
       } else {
         showToast("Deal này chưa gắn liên kết mua hàng.");
       }
+      return;
+    }
+
+    const clickableCard = e.target.closest("[data-deal-id]");
+    if (clickableCard && !e.target.closest("a, button, .deal-stores-list")) {
+      openDealModal(clickableCard.dataset.dealId);
+    }
+  });
+
+  // Deal detail modal events
+  const dealModal = document.getElementById("deal-modal");
+  const dealCloseBtn = document.getElementById("deal-modal-close");
+  const dealCopyBtn = document.getElementById("deal-copy-link");
+
+  if (dealCloseBtn) {
+    dealCloseBtn.addEventListener("click", () => closeDealModal());
+  }
+
+  if (dealModal) {
+    dealModal.addEventListener("click", (e) => {
+      if (e.target === dealModal) {
+        closeDealModal();
+      }
+    });
+  }
+
+  if (dealCopyBtn) {
+    dealCopyBtn.addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+          showToast("Đã sao chép liên kết bảng giá deal.");
+          return;
+        }
+      } catch (_) {
+        // Fallback bên dưới
+      }
+      showToast("Bạn có thể sao chép trực tiếp đường dẫn trên thanh địa chỉ.");
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && dealModalState.activeDealId) {
+      closeDealModal();
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash.startsWith("#deal=")) {
+      const id = decodeURIComponent(window.location.hash.slice("#deal=".length));
+      if (id && id !== dealModalState.activeDealId) {
+        openDealModal(id, false);
+      }
+    } else if (dealModalState.activeDealId) {
+      closeDealModal(false);
     }
   });
 }
@@ -17360,6 +17791,12 @@ document.addEventListener("DOMContentLoaded", () => {
   renderDeals();
   renderCampaigns();
   renderCategoriesGrid();
+  hydratePriceTables(document);
   bindEvents();
   startCarouselAutoplay();
+
+  if (window.location.hash.startsWith("#deal=")) {
+    const id = decodeURIComponent(window.location.hash.slice("#deal=".length));
+    if (id) openDealModal(id, false);
+  }
 });

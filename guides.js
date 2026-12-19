@@ -561,12 +561,17 @@ const GUIDES_DATA = [
           `;
         }
 
+        const dealEmbedHtml = sec.dealEmbed
+          ? `<div class="guide-deal-embed" data-deal-price-table="${escapeHtml(sec.dealEmbed)}"></div>`
+          : "";
+
         return `
           <section class="guide-article-section" id="guide-sec-${i}">
             <h3>${escapeHtml(sec.heading)}</h3>
             ${paras}
             ${bullets}
             ${tableHtml}
+            ${dealEmbedHtml}
           </section>
         `;
       })
@@ -638,6 +643,9 @@ const GUIDES_DATA = [
     `;
 
     bodyEl.innerHTML = renderGuideArticleHtml(guide);
+    if (window.SanDealPriceTable && typeof window.SanDealPriceTable.hydrate === "function") {
+      window.SanDealPriceTable.hydrate(bodyEl);
+    }
     bodyEl.scrollTop = 0;
 
     modal.hidden = false;
@@ -660,7 +668,10 @@ const GUIDES_DATA = [
     if (!modal || modal.hidden) return;
 
     modal.hidden = true;
-    document.body.classList.remove("modal-open");
+    const dealModal = document.getElementById("deal-modal");
+    if (!dealModal || dealModal.hidden) {
+      document.body.classList.remove("modal-open");
+    }
     guideState.activeGuideId = null;
 
     if (clearHash && window.location.hash.startsWith("#guide=")) {

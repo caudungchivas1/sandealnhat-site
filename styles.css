@@ -2523,3 +2523,542 @@ body.modal-open {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Bảng giá kiểu panel đa sàn (component dùng lại cho popup chi tiết & bài viết)
+   ========================================================================== */
+
+.deal-card-clickable {
+  cursor: pointer;
+}
+
+.deal-card-clickable .deal-title {
+  transition: color 0.16s ease;
+}
+
+.deal-card-clickable:hover .deal-title {
+  color: var(--primary);
+}
+
+.deal-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 6px;
+  border-top: 1px dashed #dcebe3;
+}
+
+.deal-detail-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.deal-detail-trigger:hover,
+.deal-detail-trigger:focus-visible {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  outline: none;
+}
+
+.deal-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Modal chi tiết deal */
+.deal-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 310;
+  background: rgba(15, 31, 26, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.deal-modal-dialog {
+  width: 100%;
+  max-width: 720px;
+  max-height: calc(100vh - 48px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 22px 60px rgba(10, 28, 22, 0.24);
+}
+
+.deal-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  background: #f9fdfb;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.deal-modal-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.deal-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.deal-modal-body {
+  padding: 20px 22px 24px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.deal-modal-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 170px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2eee9;
+}
+
+.deal-modal-media a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.deal-modal-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Component bảng giá dùng lại (.price-table-widget) */
+.guide-deal-embed {
+  margin: 16px 0 8px;
+}
+
+.price-table-widget {
+  background: #ffffff;
+  border: 1px solid #cfe2d9;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(16, 48, 36, 0.06);
+}
+
+.ptw-head {
+  padding: 14px 16px 12px;
+  background: linear-gradient(180deg, #f3faf7 0%, #f9fdfb 100%);
+  border-bottom: 1px solid #dcebe3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ptw-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.ptw-head-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ptw-buyback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 11px 16px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-border);
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: #3a2e1d;
+}
+
+.ptw-buyback-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ptw-buyback-price {
+  font-size: 1.02rem;
+  font-weight: 850;
+  color: #13231d;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptw-buyback a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ptw-buyback-empty {
+  background: #f7faf8;
+  border-bottom-color: #e2eee8;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.ptw-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ptw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptw-table thead th {
+  padding: 9px 14px;
+  background: #f7fbf9;
+  border-bottom: 1px solid #dcebe3;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ptw-table thead th.ptw-col-price,
+.ptw-table td.ptw-cell-price {
+  text-align: right;
+}
+
+.ptw-table thead th.ptw-col-action,
+.ptw-table td.ptw-cell-action {
+  text-align: right;
+}
+
+.ptw-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #ebf3ef;
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+.ptw-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ptw-table tbody tr.is-cheapest {
+  background: #eef8f3;
+}
+
+.ptw-table tbody tr.is-cheapest td:first-child {
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.ptw-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #162a23;
+  white-space: nowrap;
+}
+
+.ptw-platform-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--primary);
+}
+
+.ptw-row-yahoo .ptw-platform-dot { background: #d9381e; }
+.ptw-row-rakuten .ptw-platform-dot { background: #bf0000; }
+.ptw-row-amazon .ptw-platform-dot { background: #d97706; }
+
+.ptw-shop {
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+}
+
+.ptw-price-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ptw-price {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #13231d;
+  white-space: nowrap;
+}
+
+.ptw-table tbody tr.is-cheapest .ptw-price {
+  color: var(--primary);
+}
+
+.ptw-cheapest-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ptw-action-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ptw-buy-btn {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+.ptw-buy-btn-plain {
+  background: #2f4b3f;
+}
+
+.ptw-buy-btn-plain:hover {
+  background: #1f352c;
+}
+
+.ptw-summary {
+  padding: 13px 16px;
+  background: #f8fcfa;
+  border-top: 1px solid #dcebe3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ptw-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ptw-metric {
+  background: #ffffff;
+  border: 1px solid #e2eee8;
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ptw-metric-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ptw-metric-value {
+  font-size: 1.05rem;
+  font-weight: 850;
+  color: #13231d;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptw-metric-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ptw-formula {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  background: #ffffff;
+  border: 1px solid #e4f0ea;
+  border-radius: 9px;
+  padding: 8px 11px;
+}
+
+.ptw-formula strong {
+  color: var(--ink);
+}
+
+.ptw-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 10px 16px;
+  background: #f2f8f5;
+  border-top: 1px solid #dcebe3;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.ptw-foot-trust {
+  font-weight: 700;
+  color: #254638;
+}
+
+@media (max-width: 720px) {
+  .deal-modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .deal-modal-dialog {
+    max-height: 92vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .deal-modal-header {
+    padding: 12px 16px;
+  }
+
+  .deal-modal-body {
+    padding: 16px 14px 24px;
+  }
+
+  .deal-modal-media {
+    height: 138px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ptw-head,
+  .ptw-buyback,
+  .ptw-summary,
+  .ptw-foot {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .ptw-table thead {
+    display: none;
+  }
+
+  .ptw-table,
+  .ptw-table tbody,
+  .ptw-table tr,
+  .ptw-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .ptw-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e4f0ea;
+  }
+
+  .ptw-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .ptw-table tbody td {
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .ptw-table tbody tr.is-cheapest td:first-child {
+    box-shadow: none;
+  }
+
+  .ptw-table tbody tr.is-cheapest {
+    box-shadow: inset 3px 0 0 var(--primary);
+  }
+
+  .ptw-cell-platform {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ptw-cell-price {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .ptw-cell-shop {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+  }
+
+  .ptw-cell-action {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+  }
+
+  .ptw-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Săn Deal Nhật — Deal Nhật nguồn giá rõ ràng mỗi ngày</title>
   <meta name="description" content="Cổng tổng hợp deal Nhật nguồn giá rõ ràng từ các sàn thương mại điện tử tại Nhật — giảm giá, chương trình ưu đãi, đối chiếu giá thu mua và hướng dẫn săn deal mỗi ngày.">
-  <link rel="stylesheet" href="styles.css?v=20261219ab">
+  <link rel="stylesheet" href="styles.css?v=20261219ac">
 </head>
 <body id="top">
 
@@ -529,10 +529,33 @@
     </div>
   </div>
 
+  <!-- Modal chi tiết deal & bảng giá đa sàn -->
+  <div class="deal-modal-backdrop" id="deal-modal" role="dialog" aria-modal="true" aria-labelledby="deal-modal-title" hidden>
+    <div class="deal-modal-dialog">
+      <div class="deal-modal-header">
+        <div class="deal-modal-meta" id="deal-modal-meta"></div>
+        <div class="deal-modal-actions">
+          <button type="button" class="guide-icon-btn" id="deal-copy-link" aria-label="Sao chép liên kết deal" title="Sao chép liên kết">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8.5 11.5l3-3"/>
+              <path d="M11 6.5l1.4-1.4a3 3 0 1 1 4.24 4.24L15.2 10.8"/>
+              <path d="M9 13.5l-1.4 1.4a3 3 0 0 1-4.24-4.24L4.8 9.2"/>
+            </svg>
+            <span>Sao chép link</span>
+          </button>
+          <button type="button" class="guide-close-btn" id="deal-modal-close" aria-label="Đóng chi tiết deal">×</button>
+        </div>
+      </div>
+      <div class="deal-modal-body" id="deal-modal-body">
+        <!-- Nội dung chi tiết deal & bảng giá render bằng app.js -->
+      </div>
+    </div>
+  </div>
+
   <!-- Thông báo nổi nhẹ khi bấm liên kết tạm thời -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=20261219ab"></script>
-  <script src="guides.js?v=20261219ab"></script>
+  <script src="app.js?v=20261219ac"></script>
+  <script src="guides.js?v=20261219ac"></script>
 </body>
 </html>
