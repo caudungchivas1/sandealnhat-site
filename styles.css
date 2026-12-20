@@ -3062,3 +3062,41 @@ body.modal-open {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   PHÂN TRANG DANH SÁCH DEAL
+   ========================================================================== */
+
+.deals-pagination {
+  margin-top: 28px;
+}
+
+.deals-pagination-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.deals-pagination-info {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.deals-pagination-info strong {
+  color: var(--ink);
+}
+
+.deals-pagination-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+

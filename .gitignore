@@ -1,0 +1,16 @@
+# Tài liệu bàn giao & tệp nội bộ (không đẩy lên GitHub Pages công khai)
+HANDOVER.md
+*handover*.zip
+BRIEF-*.md
+
+# Bản sao lưu & tệp tạm
+*.bak
+*.bak-*
+*.tmp
+*.log
+
+# Tệp hệ thống macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*

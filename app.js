@@ -19346,10 +19346,13 @@ const UPCOMING_CAMPAIGNS_DATA = [
    TRẠNG THÁI ỨNG DỤNG & TIỆN ÍCH
    ========================================================================== */
 
+const DEALS_PAGE_SIZE = 24;
+
 const state = {
   store: "all",
   category: "all",
   query: "",
+  visibleDealsCount: DEALS_PAGE_SIZE,
   favorites: new Set(),
   slideIndex: 0,
   carouselPaused: false,
@@ -20090,19 +20093,29 @@ function renderDeals() {
   const grid = document.getElementById("deals-grid");
   const empty = document.getElementById("deals-empty");
   const counter = document.getElementById("deals-counter");
+  const pagination = document.getElementById("deals-pagination");
   if (!grid || !empty || !counter) return;
 
   const filtered = getFilteredDeals();
-  counter.textContent = `Hiển thị ${filtered.length} / ${DEALS_DATA.length} deal`;
 
   if (filtered.length === 0) {
     grid.innerHTML = "";
     empty.hidden = false;
+    counter.textContent = `Hiển thị 0 / ${DEALS_DATA.length} deal`;
+    if (pagination) {
+      pagination.innerHTML = "";
+      pagination.hidden = true;
+    }
     return;
   }
 
+  const visibleDeals = filtered.slice(0, state.visibleDealsCount);
+  counter.textContent = filtered.length === DEALS_DATA.length
+    ? `Hiển thị ${visibleDeals.length} / ${DEALS_DATA.length} deal`
+    : `Hiển thị ${visibleDeals.length} / ${filtered.length} deal khớp (tổng ${DEALS_DATA.length})`;
+
   empty.hidden = true;
-  grid.innerHTML = filtered
+  grid.innerHTML = visibleDeals
     .map((deal) => {
       const isFav = state.favorites.has(deal.id);
       const countdown = getDeadlineCountdown(deal.deadline);
@@ -20293,6 +20306,26 @@ function renderDeals() {
       `;
     })
     .join("");
+
+  if (pagination) {
+    const remaining = filtered.length - visibleDeals.length;
+    if (remaining > 0) {
+      const nextStep = Math.min(DEALS_PAGE_SIZE, remaining);
+      pagination.innerHTML = `
+        <div class="deals-pagination-inner">
+          <p class="deals-pagination-info">Đang hiển thị <strong>${visibleDeals.length}</strong> trên <strong>${filtered.length}</strong> deal</p>
+          <div class="deals-pagination-actions">
+            <button type="button" class="btn btn-primary" data-deals-action="more">Xem thêm ${nextStep} deal (còn ${remaining})</button>
+            <button type="button" class="btn btn-outline" data-deals-action="all">Xem tất cả (${filtered.length})</button>
+          </div>
+        </div>
+      `;
+      pagination.hidden = false;
+    } else {
+      pagination.innerHTML = "";
+      pagination.hidden = true;
+    }
+  }
 }
 
 function renderCampaigns() {
@@ -20491,6 +20524,7 @@ function bindEvents() {
 
   const updateSearch = (value) => {
     state.query = value;
+    state.visibleDealsCount = DEALS_PAGE_SIZE;
     if (clearBtn) clearBtn.hidden = !value.trim();
     renderDeals();
   };
@@ -20527,6 +20561,7 @@ function bindEvents() {
       const btn = e.target.closest("[data-store]");
       if (!btn) return;
       state.store = btn.dataset.store;
+      state.visibleDealsCount = DEALS_PAGE_SIZE;
       syncFilterPillStates();
       renderDeals();
     });
@@ -20539,8 +20574,26 @@ function bindEvents() {
       const btn = e.target.closest("[data-category]");
       if (!btn) return;
       state.category = btn.dataset.category;
+      state.visibleDealsCount = DEALS_PAGE_SIZE;
       syncFilterPillStates();
       renderDeals();
+    });
+  }
+
+  // Deals pagination (Xem thêm / Xem tất cả)
+  const dealsPagination = document.getElementById("deals-pagination");
+  if (dealsPagination) {
+    dealsPagination.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-deals-action]");
+      if (!btn) return;
+      const action = btn.dataset.dealsAction;
+      if (action === "more") {
+        state.visibleDealsCount += DEALS_PAGE_SIZE;
+        renderDeals();
+      } else if (action === "all") {
+        state.visibleDealsCount = DEALS_DATA.length;
+        renderDeals();
+      }
     });
   }
 
@@ -20551,6 +20604,7 @@ function bindEvents() {
       state.store = "all";
       state.category = "all";
       state.query = "";
+      state.visibleDealsCount = DEALS_PAGE_SIZE;
       if (searchInput) searchInput.value = "";
       if (clearBtn) clearBtn.hidden = true;
       syncFilterPillStates();
@@ -20582,6 +20636,7 @@ function bindEvents() {
     if (catJump) {
       e.preventDefault();
       state.category = catJump.dataset.jumpCategory;
+      state.visibleDealsCount = DEALS_PAGE_SIZE;
       syncFilterPillStates();
       renderDeals();
       const dealsSection = document.getElementById("deals");
@@ -20608,6 +20663,7 @@ function bindEvents() {
         const cat = placeholder.dataset.featuredCategory;
         if (cat) {
           state.category = cat;
+          state.visibleDealsCount = DEALS_PAGE_SIZE;
           syncFilterPillStates();
           renderDeals();
           const dealsSection = document.getElementById("deals");
