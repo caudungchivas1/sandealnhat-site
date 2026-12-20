@@ -33,10 +33,12 @@
     ]
   }
   </script>
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="images/banner-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Săn Deal Nhật — Deal Nhật nguồn giá rõ ràng mỗi ngày">
   <meta name="twitter:description" content="Tổng hợp deal Nhật từ Amazon, Rakuten, Yahoo! Shopping kèm nguồn giá rõ ràng và đối chiếu giá thu mua mỗi ngày.">
-  <link rel="stylesheet" href="styles.css?v=20261220b">
+  <meta name="twitter:image" content="images/banner-hero.jpg">
+  <link rel="stylesheet" href="styles.css?v=20261220c">
 </head>
 <body id="top">
 
@@ -65,6 +67,11 @@
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Chọn ngôn ngữ / Language / 言語">
+          <button type="button" class="lang-btn is-active" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">JA</button>
+        </div>
         <div class="discord-cta-wrap">
           <a href="#" class="btn btn-primary btn-sm" data-placeholder="discord">
             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
@@ -103,21 +110,26 @@
     <!-- Hero nền bạc hà nhạt -->
     <section class="hero">
       <div class="container">
-        <div class="hero-copy">
-          <p class="hero-kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            Tạp chí săn deal tại Nhật · Cập nhật có chọn lọc
-          </p>
-          <h1>Deal Nhật nguồn giá rõ ràng, gom về một chỗ.</h1>
-          <p class="hero-subtitle">
-            <span>giảm giá</span>
-            <span class="dot-sep" aria-hidden="true">·</span>
-            <span>chương trình ưu đãi</span>
-            <span class="dot-sep" aria-hidden="true">·</span>
-            <span>phiếu giảm giá</span>
-            <span class="dot-sep" aria-hidden="true">·</span>
-            <span>hướng dẫn săn deal</span>
-          </p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              Tạp chí săn deal tại Nhật · Cập nhật có chọn lọc
+            </p>
+            <h1>Deal Nhật nguồn giá rõ ràng, gom về một chỗ.</h1>
+            <p class="hero-subtitle">
+              <span>giảm giá</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span>chương trình ưu đãi</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span>phiếu giảm giá</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span>hướng dẫn săn deal</span>
+            </p>
+          </div>
+          <div class="hero-visual">
+            <img src="images/banner-hero.jpg" alt="Săn Deal Nhật — Amazon, Rakuten, Yahoo! Shopping" width="1344" height="756" loading="eager">
+          </div>
         </div>
 
         <div class="shortcut-grid" aria-label="Lối tắt nhanh">
@@ -431,6 +443,10 @@
           <p class="section-sub">Mỗi deal được tổng hợp và sao chép giá từ các nguồn cố định theo 3 bước.</p>
         </div>
 
+        <div class="section-banner">
+          <img src="images/banner-compare.jpg" alt="So sánh giá Amazon, Rakuten, Yahoo! Shopping và đối chiếu giá thu mua" width="1344" height="756" loading="lazy">
+        </div>
+
         <div class="steps-grid">
           <div class="step-card">
             <div class="step-top">
@@ -592,5 +608,6 @@
 
   <script src="app.js?v=20261220a" defer></script>
   <script src="guides.js?v=20261220a" defer></script>
+  <script src="i18n.js?v=20261220c" defer></script>
 </body>
 </html>
