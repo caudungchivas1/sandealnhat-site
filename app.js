@@ -19421,12 +19421,36 @@ function formatDateTime(isoStr) {
   return `${dd}/${mm} ${hh}:${min}`;
 }
 
+function tr(key, vars, fallback) {
+  if (window.SanDealI18n && typeof window.SanDealI18n.t === "function") {
+    return window.SanDealI18n.t(key, vars);
+  }
+  return fallback !== undefined ? fallback : key;
+}
+
+function getLocalizedStoreLabel(store, countFallback) {
+  if (window.SanDealI18n && typeof window.SanDealI18n.getStoreLabel === "function") {
+    return window.SanDealI18n.getStoreLabel(store, countFallback);
+  }
+  return store || "";
+}
+
+function getLocalizedDealText(deal) {
+  if (window.SanDealI18n && typeof window.SanDealI18n.getDealText === "function") {
+    return window.SanDealI18n.getDealText(deal);
+  }
+  return { title: deal ? deal.title || "" : "", note: deal ? deal.note || "" : "" };
+}
+
 function getDeadlineCountdown(isoStr) {
+  if (window.SanDealI18n && typeof window.SanDealI18n.formatCountdown === "function") {
+    return window.SanDealI18n.formatCountdown(isoStr);
+  }
   const now = Date.now();
   const target = new Date(isoStr).getTime();
   const diffMs = target - now;
 
-  if (Number.isNaN(target)) return "Đang cập nhật";
+  if (Number.isNaN(target)) return "";
   if (diffMs <= 0) return `Đã hết hạn (${formatShortDate(isoStr)})`;
 
   const totalHours = Math.ceil(diffMs / (1000 * 60 * 60));
@@ -19438,12 +19462,15 @@ function getDeadlineCountdown(isoStr) {
 }
 
 function getStartCountdown(isoStr) {
+  if (window.SanDealI18n && typeof window.SanDealI18n.formatStartCountdown === "function") {
+    return window.SanDealI18n.formatStartCountdown(isoStr);
+  }
   const now = Date.now();
   const target = new Date(isoStr).getTime();
   const diffMs = target - now;
 
-  if (Number.isNaN(target)) return "Sắp mở";
-  if (diffMs <= 0) return "Đang mở";
+  if (Number.isNaN(target)) return "";
+  if (diffMs <= 0) return "Đã bắt đầu";
 
   const totalHours = Math.ceil(diffMs / (1000 * 60 * 60));
   if (totalHours < 24) {
@@ -19490,15 +19517,15 @@ function getPlatformDisplayName(storeName) {
   if (key === "Yahoo!") return "Yahoo!ショッピング";
   if (key === "Rakuten") return "楽天市場";
   if (key === "Amazon") return "Amazon.co.jp";
-  return storeName || "Cửa hàng";
+  return storeName || "Store";
 }
 
 function getDefaultShopLabel(storeName) {
   const key = getStorePlatformKey(storeName);
-  if (key === "Amazon") return "Amazon.co.jp";
-  if (key === "Yahoo!") return "Shop trên Yahoo!";
-  if (key === "Rakuten") return "Shop trên Rakuten";
-  return storeName || "Cửa hàng chính thức";
+  if (key === "Amazon") return tr("shopAmazonDefault", null, "Amazon.co.jp");
+  if (key === "Yahoo!") return tr("shopYahooDefault", null, "Gian hàng Yahoo! Shopping");
+  if (key === "Rakuten") return tr("shopRakutenDefault", null, "Gian hàng Rakuten");
+  return tr("shopGenericDefault", { store: storeName || "Store" }, storeName || "Cửa hàng chính thức");
 }
 
 function findDealByIdOrJan(dealOrId) {
@@ -19566,21 +19593,30 @@ function getDealEffectiveSummary(deal, lowestPrice) {
     typeof deal.effectivePrice === "number"
       ? deal.effectivePrice
       : typeof basePrice === "number"
-        ? basePrice - (deal.points || 0)
+        ? Math.max(0, basePrice - (deal.points || 0))
         : null;
   const spread =
     deal.buybackPrice !== null && effectiveCost !== null
       ? deal.buybackPrice - effectiveCost
       : null;
 
+  const dealText = getLocalizedDealText(deal);
   let formulaText = "";
-  if (deal.note && deal.note.trim()) {
-    formulaText = deal.note.trim();
+  if (dealText.note && dealText.note.trim()) {
+    formulaText = dealText.note.trim();
   } else if (typeof basePrice === "number" && effectiveCost !== null) {
     formulaText =
       deal.points > 0
-        ? `Giá thấp nhất ${formatYen(basePrice)} − ${deal.points.toLocaleString("en-US")}pt = giá hiệu quả ${formatYen(effectiveCost)}`
-        : `Giá thấp nhất ${formatYen(basePrice)} = giá hiệu quả ${formatYen(effectiveCost)}`;
+        ? tr(
+            "lowestFormulaPoints",
+            { base: formatYen(basePrice), pts: deal.points.toLocaleString("en-US"), eff: formatYen(effectiveCost) },
+            `Giá thấp nhất ${formatYen(basePrice)} − ${deal.points.toLocaleString("en-US")}pt = giá hiệu quả ${formatYen(effectiveCost)}`
+          )
+        : tr(
+            "lowestFormulaPlain",
+            { base: formatYen(basePrice), eff: formatYen(effectiveCost) },
+            `Giá thấp nhất ${formatYen(basePrice)} = giá hiệu quả ${formatYen(effectiveCost)}`
+          );
   }
 
   return { effectiveCost, spread, formulaText };
@@ -19590,6 +19626,7 @@ function renderDealPriceTable(dealOrId, options = {}) {
   const deal = findDealByIdOrJan(dealOrId);
   if (!deal) return "";
 
+  const dealText = getLocalizedDealText(deal);
   const { rows, lowestPrice } = buildSellerRowsForTable(deal);
   const { effectiveCost, spread, formulaText } = getDealEffectiveSummary(deal, lowestPrice);
   const dateText = deal.priceDate || deal.buybackDate || (deal.updatedAt ? formatShortDate(deal.updatedAt) : "");
@@ -19602,16 +19639,16 @@ function renderDealPriceTable(dealOrId, options = {}) {
       ? `
         <div class="ptw-buyback">
           <span class="ptw-buyback-label">
-            Thu mua cao nhất:
+            ${escapeHtml(tr("topBuyback", null, "Thu mua cao nhất:"))}
             <strong class="ptw-buyback-price">${formatYen(deal.buybackPrice)}</strong>
-            ${deal.buybackShop ? `tại <strong>${escapeHtml(deal.buybackShop)}</strong>` : ""}
+            ${deal.buybackShop ? `${escapeHtml(tr("atShop", null, "tại"))} <strong>${escapeHtml(deal.buybackShop)}</strong>` : ""}
             (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>${buybackDateText ? `, ${escapeHtml(buybackDateText)}` : ""})
           </span>
         </div>
       `
       : `
         <div class="ptw-buyback ptw-buyback-empty">
-          <span>Chưa có dữ liệu giá thu mua đối chiếu (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>).</span>
+          <span>${escapeHtml(tr("noBuybackData", null, "Chưa có dữ liệu giá thu mua đối chiếu"))} (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>).</span>
         </div>
       `;
 
@@ -19620,12 +19657,12 @@ function renderDealPriceTable(dealOrId, options = {}) {
       const priceText =
         typeof row.price === "number"
           ? row.price === 0
-            ? "0 yên"
+            ? tr("zeroYen", null, "0 yên")
             : formatYen(row.price)
           : "—";
       const btnHtml = row.isPlaceholder
-        ? `<a href="#" class="deal-store-btn ptw-buy-btn ptw-buy-btn-plain" data-placeholder="deal">Xem →</a>`
-        : `<a href="${escapeHtml(row.href)}" class="deal-store-btn ptw-buy-btn${row.hasAffiliate ? "" : " ptw-buy-btn-plain"}" target="_blank" rel="${row.rel}">Mua →</a>`;
+        ? `<a href="#" class="deal-store-btn ptw-buy-btn ptw-buy-btn-plain" data-placeholder="deal">${escapeHtml(tr("viewArrow", null, "Xem →"))}</a>`
+        : `<a href="${escapeHtml(row.href)}" class="deal-store-btn ptw-buy-btn${row.hasAffiliate ? "" : " ptw-buy-btn-plain"}" target="_blank" rel="${row.rel}">${escapeHtml(tr("buyArrow", null, "Mua →"))}</a>`;
 
       return `
         <tr class="${row.rowClass}${row.isCheapest ? " is-cheapest" : ""}">
@@ -19640,13 +19677,13 @@ function renderDealPriceTable(dealOrId, options = {}) {
           </td>
           <td class="ptw-cell-price">
             <span class="ptw-price-wrap">
-              ${row.isCheapest && rows.length > 1 ? `<span class="ptw-cheapest-badge">Rẻ nhất</span>` : ""}
+              ${row.isCheapest && rows.length > 1 ? `<span class="ptw-cheapest-badge">${escapeHtml(tr("cheapestBadge", null, "Rẻ nhất"))}</span>` : ""}
               <strong class="ptw-price">${priceText}</strong>
             </span>
           </td>
           <td class="ptw-cell-action">
             <span class="ptw-action-wrap">
-              ${row.hasAffiliate ? `<span class="pill pill-pr" aria-label="Liên kết tiếp thị PR">PR</span>` : ""}
+              ${row.hasAffiliate ? `<span class="pill pill-pr" aria-label="${escapeHtml(tr("prAria", null, "Liên kết tiếp thị PR"))}">PR</span>` : ""}
               ${btnHtml}
             </span>
           </td>
@@ -19659,9 +19696,9 @@ function renderDealPriceTable(dealOrId, options = {}) {
     effectiveCost !== null
       ? `
         <div class="ptw-metric">
-          <span class="ptw-metric-label">Giá hiệu quả</span>
-          <strong class="ptw-metric-value">${effectiveCost === 0 ? "0 yên" : formatYen(effectiveCost)}</strong>
-          <span class="ptw-metric-sub">Giá − điểm − coupon</span>
+          <span class="ptw-metric-label">${escapeHtml(tr("effectiveMetricTitle", null, "Giá hiệu quả"))}</span>
+          <strong class="ptw-metric-value">${effectiveCost === 0 ? escapeHtml(tr("zeroYen", null, "0 yên")) : formatYen(effectiveCost)}</strong>
+          <span class="ptw-metric-sub">${escapeHtml(tr("effectiveMetricSub", null, "Giá − điểm − coupon"))}</span>
         </div>
       `
       : "";
@@ -19670,7 +19707,7 @@ function renderDealPriceTable(dealOrId, options = {}) {
     spread !== null
       ? `
         <div class="ptw-metric">
-          <span class="ptw-metric-label">Chênh lệch (Thu mua − Hiệu quả)</span>
+          <span class="ptw-metric-label">${escapeHtml(tr("spreadMetricTitle", null, "Chênh lệch (Thu mua − Hiệu quả)"))}</span>
           <strong class="ptw-metric-value ${spread >= 0 ? "profit-pos" : "profit-neg"}">${spread >= 0 ? "+" : "−"}${formatYen(Math.abs(spread))}</strong>
           <span class="ptw-metric-sub">${formatYen(deal.buybackPrice)} − ${formatYen(effectiveCost)}</span>
         </div>
@@ -19678,13 +19715,13 @@ function renderDealPriceTable(dealOrId, options = {}) {
       : "";
 
   return `
-    <section class="price-table-widget" data-price-table-deal-id="${escapeHtml(deal.id)}" aria-label="Bảng so sánh giá ${escapeHtml(deal.title)}">
+    <section class="price-table-widget" data-price-table-deal-id="${escapeHtml(deal.id)}" aria-label="${escapeHtml(tr("priceTableAria", { title: dealText.title }, `Bảng so sánh giá ${dealText.title}`))}">
       <div class="ptw-head">
-        <${titleTag} class="ptw-title"${titleIdAttr}>${escapeHtml(deal.title)}</${titleTag}>
+        <${titleTag} class="ptw-title"${titleIdAttr}>${escapeHtml(dealText.title)}</${titleTag}>
         <div class="ptw-head-meta">
           ${deal.jan ? `<span class="deal-jan">JAN ${escapeHtml(deal.jan)}</span>` : ""}
           <span class="pill pill-cat">${escapeHtml(getCategoryName(deal.category))}</span>
-          <span>${rows.length} sàn đang đối chiếu</span>
+          <span>${escapeHtml(tr("storesComparing", { n: rows.length }, `${rows.length} sàn đang đối chiếu`))}</span>
         </div>
       </div>
 
@@ -19694,10 +19731,10 @@ function renderDealPriceTable(dealOrId, options = {}) {
         <table class="ptw-table">
           <thead>
             <tr>
-              <th>Sàn</th>
-              <th>Shop</th>
-              <th class="ptw-col-price">Giá</th>
-              <th class="ptw-col-action">Nút mua</th>
+              <th>${escapeHtml(tr("colPlatform", null, "Sàn"))}</th>
+              <th>${escapeHtml(tr("colShop", null, "Shop"))}</th>
+              <th class="ptw-col-price">${escapeHtml(tr("colPrice", null, "Giá"))}</th>
+              <th class="ptw-col-action">${escapeHtml(tr("colAction", null, "Nút mua"))}</th>
             </tr>
           </thead>
           <tbody>
@@ -19708,12 +19745,12 @@ function renderDealPriceTable(dealOrId, options = {}) {
 
       <div class="ptw-summary">
         ${effectiveMetricHtml || spreadMetricHtml ? `<div class="ptw-summary-grid">${effectiveMetricHtml}${spreadMetricHtml}</div>` : ""}
-        ${formulaText ? `<p class="ptw-formula"><strong>Phép tính &amp; ghi chú:</strong> ${escapeHtml(formulaText)}</p>` : ""}
+        ${formulaText ? `<p class="ptw-formula"><strong>${escapeHtml(tr("formulaNoteLabel", null, "Phép tính & ghi chú:"))}</strong> ${escapeHtml(formulaText)}</p>` : ""}
       </div>
 
       <div class="ptw-foot">
-        <span class="ptw-foot-trust">Nguồn giá rõ ràng${dateText ? ` · Cập nhật ${escapeHtml(dateText)}` : ""}</span>
-        ${deal.source ? `<span>Nguồn: ${escapeHtml(deal.source)}</span>` : ""}
+        <span class="ptw-foot-trust">${escapeHtml(tr("dealsBadge", null, "Nguồn giá rõ ràng"))}${dateText ? ` · ${escapeHtml(tr("updatedPrefix", null, "Cập nhật"))} ${escapeHtml(dateText)}` : ""}</span>
+        ${deal.source ? `<span>${escapeHtml(tr("sourceLabel", null, "Nguồn:"))} ${escapeHtml(deal.source)}</span>` : ""}
       </div>
     </section>
   `;
@@ -19747,13 +19784,14 @@ function openDealModal(dealOrId, updateHash = true) {
   }
   dealModalState.activeDealId = deal.id;
 
+  const dealText = getLocalizedDealText(deal);
   const { rows } = buildSellerRowsForTable(deal);
   const dateText = deal.priceDate || (deal.updatedAt ? formatShortDate(deal.updatedAt) : "");
 
   metaEl.innerHTML = `
     <span class="pill pill-cat">${escapeHtml(getCategoryName(deal.category))}</span>
-    <span class="pill ${getStorePillClass(deal.store)}">${rows.length} sàn</span>
-    ${dateText ? `<span class="guide-meta-dot" aria-hidden="true">·</span><span>Cập nhật ${escapeHtml(dateText)}</span>` : ""}
+    <span class="pill ${getStorePillClass(deal.store)}">${escapeHtml(tr("storesBadge", { n: rows.length }, `${rows.length} sàn`))}</span>
+    ${dateText ? `<span class="guide-meta-dot" aria-hidden="true">·</span><span>${escapeHtml(tr("updatedPrefix", null, "Cập nhật"))} ${escapeHtml(dateText)}</span>` : ""}
   `;
 
   const primaryRow = rows.find((r) => getStorePlatformKey(r.platform) === "Yahoo!") || rows[0];
@@ -19761,7 +19799,7 @@ function openDealModal(dealOrId, updateHash = true) {
   if (deal.imageHtml) {
     mediaHtml = `<div class="deal-modal-media">${deal.imageHtml}</div>`;
   } else if (deal.image) {
-    const imgTag = `<img src="${escapeHtml(deal.image)}" alt="${escapeHtml(deal.title)}" loading="lazy">`;
+    const imgTag = `<img src="${escapeHtml(deal.image)}" alt="${escapeHtml(dealText.title)}" loading="lazy">`;
     mediaHtml =
       primaryRow && !primaryRow.isPlaceholder
         ? `<div class="deal-modal-media"><a href="${escapeHtml(primaryRow.href)}" target="_blank" rel="${primaryRow.rel}">${imgTag}</a></div>`
@@ -19830,7 +19868,11 @@ window.SanDealPriceTable = {
 
 function getCategoryName(categoryId) {
   const found = CATEGORIES_DATA.find((c) => c.id === categoryId);
-  return found ? found.name : categoryId;
+  const fallback = found ? found.name : categoryId;
+  if (window.SanDealI18n && typeof window.SanDealI18n.getCategoryName === "function") {
+    return window.SanDealI18n.getCategoryName(categoryId, fallback);
+  }
+  return fallback;
 }
 
 /* ==========================================================================
@@ -19946,10 +19988,13 @@ function renderCarousel() {
   const statusEl = document.getElementById("carousel-status");
   if (!stage || !dotsWrap || !statusEl) return;
 
-  const slide = FEATURED_SLIDES_DATA[state.slideIndex];
+  const rawSlide = FEATURED_SLIDES_DATA[state.slideIndex];
+  const slide = window.SanDealI18n && typeof window.SanDealI18n.getSlideText === "function"
+    ? window.SanDealI18n.getSlideText(rawSlide)
+    : rawSlide;
   const hasValidDeadline = Boolean(slide.deadline && !Number.isNaN(new Date(slide.deadline).getTime()));
   const metaBadgeText = hasValidDeadline
-    ? `${getDeadlineCountdown(slide.deadline)} · Hạn ${formatShortDate(slide.deadline)}`
+    ? `${getDeadlineCountdown(slide.deadline)} · ${tr("deadlinePrefix", null, "Hạn")} ${formatShortDate(slide.deadline)}`
     : (slide.dateLabel || "");
   const slideDesc = slide.description || slide.note || "";
   const slideEditorialNote = slide.editorialNote || "";
@@ -19963,55 +20008,58 @@ function renderCarousel() {
       <div class="featured-left">
         <div>
           <div class="featured-badges">
-            <span class="pill ${getStorePillClass(slide.store)}">${slide.store}</span>
-            ${slide.isNew ? `<span class="pill pill-new">Mới</span>` : ""}
-            ${slide.isSample ? `<span class="pill pill-sample">Mẫu</span>` : ""}
+            <span class="pill ${getStorePillClass(slide.store)}">${escapeHtml(getLocalizedStoreLabel(slide.store))}</span>
+            ${slide.isNew ? `<span class="pill pill-new">${escapeHtml(tr("newBadge", null, "Mới"))}</span>` : ""}
+            ${slide.isSample ? `<span class="pill pill-sample">${escapeHtml(tr("sampleBadge", null, "Mẫu"))}</span>` : ""}
           </div>
-          <h3 class="featured-title" style="margin-top: 12px;">${slide.title}</h3>
-          ${slideDesc ? `<p class="featured-desc" style="margin-top: 10px;">${slideDesc}</p>` : ""}
+          <h3 class="featured-title" style="margin-top: 12px;">${escapeHtml(slide.title)}</h3>
+          ${slideDesc ? `<p class="featured-desc" style="margin-top: 10px;">${escapeHtml(slideDesc)}</p>` : ""}
         </div>
 
         <div>
           ${metaBadgeText ? `<div class="featured-meta">
             <span class="pill pill-deadline">
               ${CLOCK_SVG}
-              <span>${metaBadgeText}</span>
+              <span>${escapeHtml(metaBadgeText)}</span>
             </span>
           </div>` : ""}
 
           <div class="featured-actions">
-            <a href="${slide.url}" class="btn btn-primary" data-featured-category="${slide.category}" data-placeholder="featured-deal">Xem deal</a>
-            ${slideEditorialNote ? `<span class="featured-editorial-note">${slideEditorialNote}</span>` : ""}
+            <a href="${escapeHtml(slide.url)}" class="btn btn-primary" data-featured-category="${escapeHtml(slide.category)}" data-placeholder="featured-deal">${escapeHtml(tr("viewDealBtn", null, "Xem deal"))}</a>
+            ${slideEditorialNote ? `<span class="featured-editorial-note">${escapeHtml(slideEditorialNote)}</span>` : ""}
           </div>
         </div>
       </div>
 
-      <div class="featured-right" aria-label="Mức ưu đãi nổi bật ${slideNumber} ${slideUnit}">
+      <div class="featured-right" aria-label="${escapeHtml(tr("slideAria", { num: slideNumber, unit: slideUnit }, `Mức ưu đãi nổi bật ${slideNumber} ${slideUnit}`))}">
         <div class="cream-top">
-          <span>${slideTag}</span>
+          <span>${escapeHtml(slideTag)}</span>
           <span>#${String(state.slideIndex + 1).padStart(2, "0")}</span>
         </div>
         <div class="cream-figure">
-          <span class="cream-number">${slideNumber}</span>
-          ${slideUnit ? `<span class="cream-unit">${slideUnit}</span>` : ""}
+          <span class="cream-number">${escapeHtml(slideNumber)}</span>
+          ${slideUnit ? `<span class="cream-unit">${escapeHtml(slideUnit)}</span>` : ""}
         </div>
-        ${slideCaption ? `<p class="cream-caption">${slideCaption}</p>` : ""}
+        ${slideCaption ? `<p class="cream-caption">${escapeHtml(slideCaption)}</p>` : ""}
       </div>
     </article>
   `;
 
-  dotsWrap.innerHTML = FEATURED_SLIDES_DATA.map(
-    (item, idx) => `
+  dotsWrap.innerHTML = FEATURED_SLIDES_DATA.map((item, idx) => {
+    const locItem = window.SanDealI18n && typeof window.SanDealI18n.getSlideText === "function"
+      ? window.SanDealI18n.getSlideText(item)
+      : item;
+    return `
       <button
         type="button"
         class="carousel-dot ${idx === state.slideIndex ? "is-active" : ""}"
         role="tab"
         aria-selected="${idx === state.slideIndex ? "true" : "false"}"
-        aria-label="Chuyển tới slide ${idx + 1}: ${item.title}"
+        aria-label="${escapeHtml(tr("slideDotAria", { idx: idx + 1, title: locItem.title }, `Chuyển tới slide ${idx + 1}: ${locItem.title}`))}"
         data-slide-index="${idx}"
       ></button>
-    `
-  ).join("");
+    `;
+  }).join("");
 
   statusEl.textContent = `${state.slideIndex + 1} / ${FEATURED_SLIDES_DATA.length}`;
 }
@@ -20045,7 +20093,7 @@ function renderQuickCategoriesAndFilters() {
     quickWrap.innerHTML = CATEGORIES_DATA.map(
       (cat) => `
         <a href="#deals" class="quick-cat-link" data-jump-category="${cat.id}">
-          ${cat.name}
+          ${escapeHtml(getCategoryName(cat.id))}
         </a>
       `
     ).join("");
@@ -20053,11 +20101,11 @@ function renderQuickCategoriesAndFilters() {
 
   if (filterWrap) {
     const pills = [
-      `<button type="button" class="filter-pill ${state.category === "all" ? "is-active" : ""}" data-category="all">Tất cả danh mục</button>`,
+      `<button type="button" class="filter-pill ${state.category === "all" ? "is-active" : ""}" data-category="all">${escapeHtml(tr("allCategories", null, "Tất cả danh mục"))}</button>`,
       ...CATEGORIES_DATA.map(
         (cat) => `
           <button type="button" class="filter-pill ${state.category === cat.id ? "is-active" : ""}" data-category="${cat.id}">
-            ${cat.name}
+            ${escapeHtml(getCategoryName(cat.id))}
           </button>
         `
       )
@@ -20080,8 +20128,10 @@ function getFilteredDeals() {
     if (state.category !== "all" && deal.category !== state.category) return false;
     if (normQuery) {
       const storeNames = Array.isArray(deal.stores) ? deal.stores.map((s) => s.name).join(" ") : "";
+      const i18nEntry = window.DEALS_I18N && window.DEALS_I18N[deal.id];
+      const extraText = Array.isArray(i18nEntry) ? i18nEntry.join(" ") : "";
       const haystack = normalizeVietnamese(
-        `${deal.title} ${deal.note} ${deal.store} ${storeNames} ${deal.jan} ${deal.source} ${deal.buybackShop} ${getCategoryName(deal.category)}`
+        `${deal.title} ${deal.note} ${extraText} ${deal.store} ${storeNames} ${deal.jan} ${deal.source} ${deal.buybackShop} ${getCategoryName(deal.category)}`
       );
       if (!haystack.includes(normQuery)) return false;
     }
@@ -20101,7 +20151,7 @@ function renderDeals() {
   if (filtered.length === 0) {
     grid.innerHTML = "";
     empty.hidden = false;
-    counter.textContent = `Hiển thị 0 / ${DEALS_DATA.length} deal`;
+    counter.textContent = tr("dealsCountZero", { total: DEALS_DATA.length }, `Hiển thị 0 / ${DEALS_DATA.length} deal`);
     if (pagination) {
       pagination.innerHTML = "";
       pagination.hidden = true;
@@ -20111,37 +20161,61 @@ function renderDeals() {
 
   const visibleDeals = filtered.slice(0, state.visibleDealsCount);
   counter.textContent = filtered.length === DEALS_DATA.length
-    ? `Hiển thị ${visibleDeals.length} / ${DEALS_DATA.length} deal`
-    : `Hiển thị ${visibleDeals.length} / ${filtered.length} deal khớp (tổng ${DEALS_DATA.length})`;
+    ? tr("dealsCountAll", { visible: visibleDeals.length, total: DEALS_DATA.length }, `Hiển thị ${visibleDeals.length} / ${DEALS_DATA.length} deal`)
+    : tr(
+        "dealsCountFiltered",
+        { visible: visibleDeals.length, matched: filtered.length, total: DEALS_DATA.length },
+        `Hiển thị ${visibleDeals.length} / ${filtered.length} deal khớp (tổng ${DEALS_DATA.length})`
+      );
 
   empty.hidden = true;
   grid.innerHTML = visibleDeals
     .map((deal) => {
       const isFav = state.favorites.has(deal.id);
+      const dealText = getLocalizedDealText(deal);
       const countdown = getDeadlineCountdown(deal.deadline);
       const shortDate = formatShortDate(deal.deadline);
       const catName = getCategoryName(deal.category);
-      const stores = Array.isArray(deal.stores)
+      const rawStores = Array.isArray(deal.stores)
         ? deal.stores.filter((s) => s && (s.affiliateUrl || s.url)).slice(0, 3)
         : [];
-      const hasMultiStores = stores.length > 0;
+      const hasBuyback = deal.buybackPrice !== null && deal.buybackPrice !== undefined;
+      // Unified 1-formula panel for ALL buyback deals (657/664, matching the 620 newer deals)
+      const panelStores = rawStores.length > 0
+        ? rawStores
+        : hasBuyback
+          ? [
+              {
+                name: getPlatformDisplayName(deal.store),
+                shop: "",
+                price: typeof deal.newPrice === "number" ? deal.newPrice : null,
+                url: deal.url || "",
+                affiliateUrl: deal.affiliateUrl || ""
+              }
+            ]
+          : [];
+      const useUnifiedPanel = panelStores.length > 0;
 
-      const updatedLabel = deal.updatedAt ? `Cập nhật ${formatShortDate(deal.updatedAt)}` : "";
+      const updatedPrefix = tr("updatedPrefix", null, "Cập nhật");
+      const recordedPrefix = tr("recordedPrefix", null, "Ghi nhận");
+      const updatedLabel = deal.updatedAt ? `${updatedPrefix} ${formatShortDate(deal.updatedAt)}` : "";
       const priceDateShort = deal.priceDate ? deal.priceDate.slice(0, 5) : "";
       const dateLabel = priceDateShort && (!deal.updatedAt || priceDateShort !== formatShortDate(deal.updatedAt))
-        ? `Ghi nhận ${priceDateShort} · ${updatedLabel}`
-        : (priceDateShort ? `Ghi nhận ${priceDateShort}` : updatedLabel);
+        ? `${recordedPrefix} ${priceDateShort} · ${updatedLabel}`
+        : (priceDateShort ? `${recordedPrefix} ${priceDateShort}` : updatedLabel);
       const affiliateHref = typeof deal.affiliateUrl === "string" ? deal.affiliateUrl.trim() : "";
-      const hasAffiliate = Boolean(affiliateHref);
+      const isAmazonDeal = getStorePlatformKey(deal.store) === "Amazon";
+      const hasAffiliate = Boolean(affiliateHref) && !isAmazonDeal;
 
-      // Link khi bấm vào ảnh sản phẩm (ưu tiên sàn Yahoo khi dùng stores)
+      // Link khi bấm vào ảnh sản phẩm (ưu tiên sàn Yahoo khi dùng panel)
       let imgHref = "";
       let imgIsAff = false;
-      if (hasMultiStores) {
-        const yahooStore = stores.find((s) => getStorePlatformKey(s.name) === "Yahoo!");
-        const primaryStore = yahooStore || stores[0];
+      if (useUnifiedPanel) {
+        const yahooStore = panelStores.find((s) => getStorePlatformKey(s.name) === "Yahoo!");
+        const primaryStore = yahooStore || panelStores[0];
         const pAff = typeof primaryStore.affiliateUrl === "string" ? primaryStore.affiliateUrl.trim() : "";
-        if (pAff) {
+        const pIsAmazon = getStorePlatformKey(primaryStore.name) === "Amazon";
+        if (pAff && !pIsAmazon) {
           imgHref = pAff;
           imgIsAff = true;
         } else if (primaryStore.url && primaryStore.url !== "#") {
@@ -20158,54 +20232,66 @@ function renderDeals() {
         ? deal.imageHtml
         : deal.image
           ? (imgHref
-              ? `<a href="${imgHref}" class="deal-thumb-link" target="_blank" rel="${imgRel}"><img class="deal-img" src="${deal.image}" alt="${deal.title}" loading="lazy"></a>`
-              : `<img class="deal-img" src="${deal.image}" alt="${deal.title}" loading="lazy">`)
+              ? `<a href="${escapeHtml(imgHref)}" class="deal-thumb-link" target="_blank" rel="${imgRel}"><img class="deal-img" src="${escapeHtml(deal.image)}" alt="${escapeHtml(dealText.title)}" loading="lazy"></a>`
+              : `<img class="deal-img" src="${escapeHtml(deal.image)}" alt="${escapeHtml(dealText.title)}" loading="lazy">`)
           : getProductIllustrationSvg(deal.illustration);
 
-      if (hasMultiStores) {
-        const pricedStores = stores.filter((s) => typeof s.price === "number");
+      const storeBadgeText = getLocalizedStoreLabel(deal.store, panelStores.length);
+
+      if (useUnifiedPanel) {
+        const pricedStores = panelStores.filter((s) => typeof s.price === "number");
         const lowestStorePrice = pricedStores.length > 0
           ? Math.min(...pricedStores.map((s) => s.price))
           : deal.newPrice;
         const effectiveCost = typeof deal.effectivePrice === "number"
           ? deal.effectivePrice
-          : lowestStorePrice - deal.points;
-        const panelSpread = deal.buybackPrice !== null ? deal.buybackPrice - effectiveCost : null;
+          : Math.max(0, lowestStorePrice - (deal.points || 0));
+        const panelSpread = hasBuyback ? deal.buybackPrice - effectiveCost : null;
         const panelDateText = deal.priceDate || (deal.updatedAt ? formatShortDate(deal.updatedAt) : "");
-        const storeRowsHtml = stores
+        const storeRowsHtml = panelStores
           .map((s) => {
             const sAff = typeof s.affiliateUrl === "string" ? s.affiliateUrl.trim() : "";
-            const sHasAff = Boolean(sAff);
-            const sHref = sHasAff ? sAff : (s.url || "#");
+            const sIsAmazon = getStorePlatformKey(s.name) === "Amazon";
+            const sHasAff = Boolean(sAff) && !sIsAmazon;
+            const sHref = sHasAff ? sAff : (s.url || sAff || "#");
             const sRel = sHasAff ? "sponsored noopener" : "noopener";
+            const sPlaceholder = sHref === "#";
+            const btnHtml = sPlaceholder
+              ? `<a href="#" class="deal-store-btn" data-placeholder="deal">${escapeHtml(tr("viewArrow", null, "Xem →"))}</a>`
+              : `<a href="${escapeHtml(sHref)}" class="deal-store-btn" target="_blank" rel="${sRel}">${escapeHtml(tr("buyArrow", null, "Mua →"))}</a>`;
             return `
               <div class="deal-store-row ${getStoreRowClass(s.name)}">
-                <span class="deal-store-name">${s.name}</span>
+                <span class="deal-store-name">${escapeHtml(s.name)}</span>
                 <span class="deal-store-price">${typeof s.price === "number" ? formatYen(s.price) : "—"}</span>
                 <span class="deal-store-action">
-                  ${sHasAff ? `<span class="pill pill-pr" aria-label="Liên kết tiếp thị PR">PR</span>` : ""}
-                  <a href="${sHref}" class="deal-store-btn" target="_blank" rel="${sRel}">Mua →</a>
+                  ${sHasAff ? `<span class="pill pill-pr" aria-label="${escapeHtml(tr("prAria", null, "Liên kết tiếp thị PR"))}">PR</span>` : ""}
+                  ${btnHtml}
                 </span>
               </div>
             `;
           })
           .join("");
 
+        const pointsSubText =
+          typeof deal.effectivePrice !== "number" && deal.points > 0
+            ? ` <span class="deal-panel-disclaimer">(−${deal.points.toLocaleString("en-US")}pt)</span>`
+            : "";
+
         return `
-          <article class="deal-card deal-card-panel deal-card-clickable" data-deal-id="${deal.id}">
+          <article class="deal-card deal-card-panel deal-card-clickable" data-deal-id="${escapeHtml(deal.id)}">
             <div class="deal-card-top">
               <div class="deal-badges">
-                ${deal.store ? `<span class="pill ${getStorePillClass(deal.store)}">${deal.store}</span>` : ""}
-                <span class="pill pill-cat">${catName}</span>
-                ${deal.isSample ? `<span class="pill pill-sample">Mẫu</span>` : ""}
+                ${storeBadgeText ? `<span class="pill ${getStorePillClass(deal.store)}">${escapeHtml(storeBadgeText)}</span>` : ""}
+                <span class="pill pill-cat">${escapeHtml(catName)}</span>
+                ${deal.isSample ? `<span class="pill pill-sample">${escapeHtml(tr("sampleBadge", null, "Mẫu"))}</span>` : ""}
               </div>
               <button
                 type="button"
                 class="fav-btn"
-                data-fav-id="${deal.id}"
+                data-fav-id="${escapeHtml(deal.id)}"
                 aria-pressed="${isFav ? "true" : "false"}"
-                aria-label="${isFav ? "Bỏ yêu thích" : "Thêm vào yêu thích"}"
-                title="${isFav ? "Đã lưu" : "Lưu deal"}"
+                aria-label="${escapeHtml(isFav ? tr("favRemove", null, "Bỏ yêu thích") : tr("favAdd", null, "Thêm vào yêu thích"))}"
+                title="${escapeHtml(isFav ? tr("favSavedTitle", null, "Đã lưu") : tr("favSaveTitle", null, "Lưu deal"))}"
               >
                 ${HEART_SVG}
               </button>
@@ -20215,62 +20301,58 @@ function renderDeals() {
               ${thumbInner}
             </div>
 
-            <h3 class="deal-title">${deal.title}</h3>
-            ${deal.note ? `<p class="deal-note">${deal.note}</p>` : ""}
+            <h3 class="deal-title">${escapeHtml(dealText.title)}</h3>
+            ${dealText.note ? `<p class="deal-note">${escapeHtml(dealText.note)}</p>` : ""}
 
             <div class="deal-panel">
               <div class="deal-panel-head">
-                ${deal.jan ? `<span class="deal-jan">JAN ${deal.jan}</span>` : ""}
-                ${deal.buybackPrice !== null ? `<span class="deal-buyback-info">Thu mua cao nhất: <strong>${formatYen(deal.buybackPrice)}</strong>${deal.buybackShop ? ` tại ${deal.buybackShop}` : ""} (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>${deal.buybackDate ? `, ${deal.buybackDate}` : ""})</span>` : ""}
+                ${deal.jan ? `<span class="deal-jan">JAN ${escapeHtml(deal.jan)}</span>` : ""}
+                ${hasBuyback ? `<span class="deal-buyback-info">${escapeHtml(tr("topBuyback", null, "Thu mua cao nhất:"))} <strong>${formatYen(deal.buybackPrice)}</strong>${deal.buybackShop ? ` ${escapeHtml(tr("atShop", null, "tại"))} ${escapeHtml(deal.buybackShop)}` : ""} (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>${deal.buybackDate ? `, ${escapeHtml(deal.buybackDate)}` : ""})</span>` : ""}
               </div>
 
               <div class="deal-stores-list">
                 ${storeRowsHtml}
               </div>
 
-              ${typeof deal.effectivePrice === "number" ? `<div class="deal-panel-effective">Giá thực chất: <strong>${formatYen(deal.effectivePrice)}</strong></div>` : ""}
+              <div class="deal-panel-effective">${escapeHtml(tr("effectivePriceLabel", null, "Giá thực chất:"))} <strong>${formatYen(effectiveCost)}</strong>${pointsSubText}</div>
 
-              ${panelSpread !== null ? `<div class="deal-panel-spread"><span>Chênh lệch: <strong class="${panelSpread >= 0 ? "profit-pos" : "profit-neg"}">${panelSpread >= 0 ? "+" : "−"}${formatYen(Math.abs(panelSpread))}</strong></span> <span class="deal-panel-disclaimer">(phép tính trên giá tại thời điểm lấy thông tin, chưa gồm phí vận chuyển)</span></div>` : ""}
+              ${panelSpread !== null ? `<div class="deal-panel-spread"><span>${escapeHtml(tr("spreadLabel", null, "Chênh lệch:"))} <strong class="${panelSpread >= 0 ? "profit-pos" : "profit-neg"}">${panelSpread >= 0 ? "+" : "−"}${formatYen(Math.abs(panelSpread))}</strong></span> <span class="deal-panel-disclaimer">${escapeHtml(tr("spreadDisclaimer", null, "(phép tính trên giá tại thời điểm lấy thông tin, chưa gồm phí vận chuyển)"))}</span></div>` : ""}
 
               <div class="deal-panel-meta">
-                ${deal.source ? `<span class="deal-source">Nguồn: ${deal.source}</span>` : ""}
-                ${panelDateText ? `<span class="deal-date">Cập nhật ${panelDateText}</span>` : ""}
+                ${deal.source ? `<span class="deal-source">${escapeHtml(tr("sourceLabel", null, "Nguồn:"))} ${escapeHtml(deal.source)}</span>` : ""}
+                ${panelDateText ? `<span class="deal-date">${escapeHtml(updatedPrefix)} ${escapeHtml(panelDateText)}</span>` : ""}
               </div>
 
               <div class="deal-detail-row">
-                <button type="button" class="deal-detail-trigger" data-deal-open="${deal.id}">Bảng giá chi tiết →</button>
+                <button type="button" class="deal-detail-trigger" data-deal-open="${escapeHtml(deal.id)}">${escapeHtml(tr("priceTableDetail", null, "Bảng giá chi tiết →"))}</button>
               </div>
             </div>
           </article>
         `;
       }
 
-      const spread = deal.buybackPrice !== null ? deal.buybackPrice - (deal.newPrice - deal.points) : null;
       const buyLinkHtml = hasAffiliate
-        ? `<a href="${affiliateHref}" class="deal-link" target="_blank" rel="sponsored noopener">Xem deal →</a>`
+        ? `<a href="${escapeHtml(affiliateHref)}" class="deal-link" target="_blank" rel="sponsored noopener">${escapeHtml(tr("viewDealArrow", null, "Xem deal →"))}</a>`
         : deal.url && deal.url !== "#"
-          ? `<a href="${deal.url}" class="deal-link" target="_blank" rel="noopener">Xem deal →</a>`
-          : `<a href="#" class="deal-link" data-placeholder="deal">Xem deal →</a>`;
-      const buybackHtml = spread !== null
-        ? `<div class="deal-buyback"><span class="deal-buyback-info">Thu mua cao nhất: ${formatYen(deal.buybackPrice)}${deal.buybackShop ? ` tại ${deal.buybackShop}` : ""} (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>${deal.buybackDate ? `, ${deal.buybackDate}` : ""})${deal.points > 0 ? ` · Điểm nguồn ${deal.points.toLocaleString("en-US")}pt` : ""}</span><span class="${spread >= 0 ? "profit-pos" : "profit-neg"}">Chênh ${spread >= 0 ? "+" : "−"}${formatYen(Math.abs(spread))}</span></div>`
-        : "";
+          ? `<a href="${escapeHtml(deal.url)}" class="deal-link" target="_blank" rel="noopener">${escapeHtml(tr("viewDealArrow", null, "Xem deal →"))}</a>`
+          : `<a href="#" class="deal-link" data-placeholder="deal">${escapeHtml(tr("viewDealArrow", null, "Xem deal →"))}</a>`;
 
       return `
-        <article class="deal-card deal-card-clickable" data-deal-id="${deal.id}">
+        <article class="deal-card deal-card-clickable" data-deal-id="${escapeHtml(deal.id)}">
           <div class="deal-card-top">
             <div class="deal-badges">
-              <span class="pill ${getStorePillClass(deal.store)}">${deal.store}</span>
-              ${hasAffiliate ? `<span class="pill pill-pr" aria-label="Liên kết tiếp thị PR">PR</span>` : ""}
-              <span class="pill pill-cat">${catName}</span>
-              ${deal.isSample ? `<span class="pill pill-sample">Mẫu</span>` : ""}
+              <span class="pill ${getStorePillClass(deal.store)}">${escapeHtml(storeBadgeText)}</span>
+              ${hasAffiliate ? `<span class="pill pill-pr" aria-label="${escapeHtml(tr("prAria", null, "Liên kết tiếp thị PR"))}">PR</span>` : ""}
+              <span class="pill pill-cat">${escapeHtml(catName)}</span>
+              ${deal.isSample ? `<span class="pill pill-sample">${escapeHtml(tr("sampleBadge", null, "Mẫu"))}</span>` : ""}
             </div>
             <button
               type="button"
               class="fav-btn"
-              data-fav-id="${deal.id}"
+              data-fav-id="${escapeHtml(deal.id)}"
               aria-pressed="${isFav ? "true" : "false"}"
-              aria-label="${isFav ? "Bỏ yêu thích" : "Thêm vào yêu thích"}"
-              title="${isFav ? "Đã lưu" : "Lưu deal"}"
+              aria-label="${escapeHtml(isFav ? tr("favRemove", null, "Bỏ yêu thích") : tr("favAdd", null, "Thêm vào yêu thích"))}"
+              title="${escapeHtml(isFav ? tr("favSavedTitle", null, "Đã lưu") : tr("favSaveTitle", null, "Lưu deal"))}"
             >
               ${HEART_SVG}
             </button>
@@ -20280,25 +20362,24 @@ function renderDeals() {
             ${thumbInner}
           </div>
 
-          <h3 class="deal-title">${deal.title}</h3>
-          <p class="deal-note">${deal.note}</p>
+          <h3 class="deal-title">${escapeHtml(dealText.title)}</h3>
+          <p class="deal-note">${escapeHtml(dealText.note)}</p>
 
           <div class="deal-pricing">
             ${deal.oldPrice > deal.newPrice ? `<span class="price-old">${formatYen(deal.oldPrice)}</span>` : ""}
-            <span class="price-new">${deal.newPrice === 0 ? "0 yên" : formatYen(deal.newPrice)}</span>
+            <span class="price-new">${deal.newPrice === 0 ? escapeHtml(tr("zeroYen", null, "0 yên")) : formatYen(deal.newPrice)}</span>
             ${deal.discountPercent > 0 ? `<span class="price-off">-${deal.discountPercent}%</span>` : ""}
           </div>
 
-          ${(deal.jan || deal.source || dateLabel) ? `<div class="deal-meta">${deal.jan ? `<span class="deal-jan">JAN ${deal.jan}</span>` : ""}${deal.source ? `<span class="deal-source">Nguồn: ${deal.source}</span>` : ""}${dateLabel ? `<span class="deal-date">${dateLabel}</span>` : ""}</div>` : ""}
-          ${buybackHtml}
+          ${(deal.jan || deal.source || dateLabel) ? `<div class="deal-meta">${deal.jan ? `<span class="deal-jan">JAN ${escapeHtml(deal.jan)}</span>` : ""}${deal.source ? `<span class="deal-source">${escapeHtml(tr("sourceLabel", null, "Nguồn:"))} ${escapeHtml(deal.source)}</span>` : ""}${dateLabel ? `<span class="deal-date">${escapeHtml(dateLabel)}</span>` : ""}</div>` : ""}
 
           <div class="deal-footer">
             <span class="deal-deadline">
               ${CLOCK_SVG}
-              <span>${deal.deadline ? `${countdown} · ${shortDate}` : "Đang bán"}</span>
+              <span>${deal.deadline ? `${escapeHtml(countdown)} · ${shortDate}` : escapeHtml(tr("onSaleNow", null, "Đang bán"))}</span>
             </span>
             <span class="deal-footer-actions">
-              <button type="button" class="deal-detail-trigger" data-deal-open="${deal.id}">Bảng giá →</button>
+              <button type="button" class="deal-detail-trigger" data-deal-open="${escapeHtml(deal.id)}">${escapeHtml(tr("priceTableShort", null, "Bảng giá →"))}</button>
               ${buyLinkHtml}
             </span>
           </div>
@@ -20313,10 +20394,10 @@ function renderDeals() {
       const nextStep = Math.min(DEALS_PAGE_SIZE, remaining);
       pagination.innerHTML = `
         <div class="deals-pagination-inner">
-          <p class="deals-pagination-info">Đang hiển thị <strong>${visibleDeals.length}</strong> trên <strong>${filtered.length}</strong> deal</p>
+          <p class="deals-pagination-info">${tr("paginationInfo", { visible: visibleDeals.length, total: filtered.length }, `Đang hiển thị <strong>${visibleDeals.length}</strong> trên <strong>${filtered.length}</strong> deal`)}</p>
           <div class="deals-pagination-actions">
-            <button type="button" class="btn btn-primary" data-deals-action="more">Xem thêm ${nextStep} deal (còn ${remaining})</button>
-            <button type="button" class="btn btn-outline" data-deals-action="all">Xem tất cả (${filtered.length})</button>
+            <button type="button" class="btn btn-primary" data-deals-action="more">${escapeHtml(tr("loadMoreDeals", { step: nextStep, remaining }, `Xem thêm ${nextStep} deal (còn ${remaining})`))}</button>
+            <button type="button" class="btn btn-outline" data-deals-action="all">${escapeHtml(tr("viewAllDeals", { total: filtered.length }, `Xem tất cả (${filtered.length})`))}</button>
           </div>
         </div>
       `;
@@ -20338,27 +20419,30 @@ function renderCampaigns() {
     );
 
     listEl.innerHTML = sorted
-      .map((camp) => {
+      .map((rawCamp) => {
+        const camp = window.SanDealI18n && typeof window.SanDealI18n.getCampaignText === "function"
+          ? window.SanDealI18n.getCampaignText(rawCamp)
+          : rawCamp;
         const countdown = getDeadlineCountdown(camp.endDate);
         const endFormatted = formatDateTime(camp.endDate);
         const entryPill = camp.requiresEntry
-          ? `<span class="pill pill-entry-yes">Cần đăng ký</span>`
-          : `<span class="pill pill-entry-no">Không cần đăng ký</span>`;
+          ? `<span class="pill pill-entry-yes">${escapeHtml(tr("entryYes", null, "Cần đăng ký"))}</span>`
+          : `<span class="pill pill-entry-no">${escapeHtml(tr("entryNo", null, "Không cần đăng ký"))}</span>`;
 
         return `
           <article class="campaign-row">
             <div class="campaign-pills">
-              <span class="pill ${getStorePillClass(camp.store)}">${camp.store}</span>
+              <span class="pill ${getStorePillClass(camp.store)}">${escapeHtml(camp.store)}</span>
               ${entryPill}
             </div>
             <div class="campaign-info">
-              <h3>${camp.title}</h3>
-              <p class="campaign-jp">${camp.jpSubtitle}</p>
+              <h3>${escapeHtml(camp.title)}</h3>
+              <p class="campaign-jp">${escapeHtml(camp.jpSubtitle)}</p>
             </div>
-            <div class="campaign-benefit">${camp.benefit}</div>
+            <div class="campaign-benefit">${escapeHtml(camp.benefit)}</div>
             <div class="campaign-deadline">
-              <span class="campaign-countdown">${countdown}</span>
-              <span class="campaign-date">Hết hạn ${endFormatted}</span>
+              <span class="campaign-countdown">${escapeHtml(countdown)}</span>
+              <span class="campaign-date">${escapeHtml(tr("expiresPrefix", null, "Hết hạn"))} ${endFormatted}</span>
             </div>
           </article>
         `;
@@ -20372,7 +20456,10 @@ function renderCampaigns() {
     );
 
     timelineEl.innerHTML = sortedUpcoming
-      .map((item) => {
+      .map((rawItem) => {
+        const item = window.SanDealI18n && typeof window.SanDealI18n.getUpcomingText === "function"
+          ? window.SanDealI18n.getUpcomingText(rawItem)
+          : rawItem;
         const startLabel = getStartCountdown(item.startDate);
         const rangeText = `${formatShortDate(item.startDate)} – ${formatShortDate(item.endDate)}`;
 
@@ -20380,17 +20467,17 @@ function renderCampaigns() {
           <li class="timeline-item">
             <span class="timeline-dot" aria-hidden="true"></span>
             <div class="timeline-when">
-              <span class="timeline-start">${startLabel}</span>
+              <span class="timeline-start">${escapeHtml(startLabel)}</span>
               <span class="timeline-dates">${rangeText}</span>
             </div>
             <div class="timeline-content">
               <div class="timeline-title-row">
-                <span class="pill ${getStorePillClass(item.store)}">${item.store}</span>
-                <span class="timeline-title">${item.title}</span>
+                <span class="pill ${getStorePillClass(item.store)}">${escapeHtml(item.store)}</span>
+                <span class="timeline-title">${escapeHtml(item.title)}</span>
               </div>
-              <span class="timeline-jp">${item.jpSubtitle}</span>
+              <span class="timeline-jp">${escapeHtml(item.jpSubtitle)}</span>
             </div>
-            <div class="timeline-benefit">${item.benefit}</div>
+            <div class="timeline-benefit">${escapeHtml(item.benefit)}</div>
           </li>
         `;
       })
@@ -20408,8 +20495,8 @@ function renderCategoriesGrid() {
       <button type="button" class="category-card" data-jump-category="${cat.id}">
         <span class="category-icon" aria-hidden="true">${getCategoryIconSvg(cat.icon)}</span>
         <span class="category-meta">
-          <span class="category-name">${cat.name}</span>
-          <span class="category-count">${count} deal</span>
+          <span class="category-name">${escapeHtml(getCategoryName(cat.id))}</span>
+          <span class="category-count">${escapeHtml(tr("catDealCount", { n: count }, `${count} deal`))}</span>
         </span>
       </button>
     `;
@@ -20493,7 +20580,7 @@ function bindEvents() {
       const icon = pauseBtn.querySelector(".pause-icon");
       const label = pauseBtn.querySelector(".pause-label");
       if (icon) icon.textContent = state.carouselPaused ? "▶" : "❚❚";
-      if (label) label.textContent = state.carouselPaused ? "Tiếp tục" : "Tạm dừng";
+      if (label) label.textContent = state.carouselPaused ? tr("resumeLabel", null, "Tiếp tục") : tr("pauseLabel", null, "Tạm dừng");
 
       if (state.carouselPaused) {
         stopCarouselAutoplay();
@@ -20620,13 +20707,15 @@ function bindEvents() {
       if (state.favorites.has(id)) {
         state.favorites.delete(id);
         favBtn.setAttribute("aria-pressed", "false");
-        favBtn.setAttribute("aria-label", "Thêm vào yêu thích");
-        showToast("Đã bỏ khỏi danh sách yêu thích.");
+        favBtn.setAttribute("aria-label", tr("favAdd", null, "Thêm vào yêu thích"));
+        favBtn.setAttribute("title", tr("favSaveTitle", null, "Lưu deal"));
+        showToast(tr("favRemovedToast", null, "Đã bỏ khỏi danh sách yêu thích."));
       } else {
         state.favorites.add(id);
         favBtn.setAttribute("aria-pressed", "true");
-        favBtn.setAttribute("aria-label", "Bỏ yêu thích");
-        showToast("Đã lưu vào danh sách yêu thích.");
+        favBtn.setAttribute("aria-label", tr("favRemove", null, "Bỏ yêu thích"));
+        favBtn.setAttribute("title", tr("favSavedTitle", null, "Đã lưu"));
+        showToast(tr("favAddedToast", null, "Đã lưu vào danh sách yêu thích."));
       }
       saveFavorites();
       return;
@@ -20657,9 +20746,7 @@ function bindEvents() {
     if (placeholder) {
       e.preventDefault();
       const kind = placeholder.dataset.placeholder;
-      if (kind === "discord") {
-        showToast("Link mời Discord Săn Deal Nhật sẽ được cập nhật tại đây.");
-      } else if (kind === "featured-deal") {
+      if (kind === "featured-deal") {
         const cat = placeholder.dataset.featuredCategory;
         if (cat) {
           state.category = cat;
@@ -20669,11 +20756,9 @@ function bindEvents() {
           const dealsSection = document.getElementById("deals");
           if (dealsSection) dealsSection.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-        showToast("Đã lọc tới danh mục tương ứng bên dưới.");
-      } else if (kind === "guide") {
-        showToast("Bài hướng dẫn chi tiết sẽ được xuất bản trong bản cập nhật tới.");
+        showToast(tr("filteredCategoryToast", null, "Đã lọc tới danh mục tương ứng bên dưới."));
       } else {
-        showToast("Deal này chưa gắn liên kết mua hàng.");
+        showToast(tr("noBuyLinkToast", null, "Deal này chưa gắn liên kết mua hàng."));
       }
       return;
     }
@@ -20707,13 +20792,13 @@ function bindEvents() {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(url);
-          showToast("Đã sao chép liên kết bảng giá deal.");
+          showToast(tr("copiedDealToast", null, "Đã sao chép liên kết bảng giá deal."));
           return;
         }
       } catch (_) {
         // Fallback bên dưới
       }
-      showToast("Bạn có thể sao chép trực tiếp đường dẫn trên thanh địa chỉ.");
+      showToast(tr("copyFallbackToast", null, "Bạn có thể sao chép trực tiếp đường dẫn trên thanh địa chỉ."));
     });
   }
 
@@ -20749,6 +20834,19 @@ document.addEventListener("DOMContentLoaded", () => {
   hydratePriceTables(document);
   bindEvents();
   startCarouselAutoplay();
+
+  window.addEventListener("sandeal:langchange", () => {
+    renderCarousel();
+    renderQuickCategoriesAndFilters();
+    syncFilterPillStates();
+    renderDeals();
+    renderCampaigns();
+    renderCategoriesGrid();
+    hydratePriceTables(document);
+    if (dealModalState.activeDealId) {
+      openDealModal(dealModalState.activeDealId, false);
+    }
+  });
 
   if (window.location.hash.startsWith("#deal=")) {
     const id = decodeURIComponent(window.location.hash.slice("#deal=".length));

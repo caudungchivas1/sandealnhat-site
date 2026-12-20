@@ -445,6 +445,27 @@ const GUIDES_DATA = [
       .replace(/"/g, "&quot;");
   }
 
+  function tr(key, vars, fallback) {
+    if (window.SanDealI18n && typeof window.SanDealI18n.t === "function") {
+      return window.SanDealI18n.t(key, vars);
+    }
+    return fallback !== undefined ? fallback : key;
+  }
+
+  function getLocalizedTopicLabel(topic) {
+    if (window.SanDealI18n && typeof window.SanDealI18n.getGuideTopicLabel === "function") {
+      return window.SanDealI18n.getGuideTopicLabel(topic);
+    }
+    return topic.label;
+  }
+
+  function getLocalizedGuide(guide) {
+    if (window.SanDealI18n && typeof window.SanDealI18n.getGuideData === "function") {
+      return window.SanDealI18n.getGuideData(guide);
+    }
+    return guide;
+  }
+
   function renderGuideFilters() {
     const wrap = document.getElementById("guide-filters");
     if (!wrap) return;
@@ -462,7 +483,7 @@ const GUIDES_DATA = [
           data-guide-topic="${topic.id}"
           aria-pressed="${isActive ? "true" : "false"}"
         >
-          ${escapeHtml(topic.label)} <span class="guide-pill-count">(${count})</span>
+          ${escapeHtml(getLocalizedTopicLabel(topic))} <span class="guide-pill-count">(${count})</span>
         </button>
       `;
     }).join("");
@@ -481,17 +502,21 @@ const GUIDES_DATA = [
     if (counter) {
       counter.textContent =
         guideState.topic === "all"
-          ? `${filtered.length} bài hướng dẫn thực tế cho người mua sắm tại Nhật`
-          : `Hiển thị ${filtered.length} / ${GUIDES_DATA.length} bài hướng dẫn`;
+          ? tr("guidesCounterAll", { n: filtered.length }, `${filtered.length} bài hướng dẫn thực tế cho người mua sắm tại Nhật`)
+          : tr("guidesCounterFiltered", { shown: filtered.length, total: GUIDES_DATA.length }, `Hiển thị ${filtered.length} / ${GUIDES_DATA.length} bài hướng dẫn`);
     }
 
+    const updatedPrefix = tr("updatedPrefix", null, "Cập nhật");
+    const readGuideArrow = tr("readGuideArrow", null, "Đọc hướng dẫn →");
+
     grid.innerHTML = filtered
-      .map(
-        (guide, idx) => `
+      .map((rawGuide, idx) => {
+        const guide = getLocalizedGuide(rawGuide);
+        return `
           <article class="guide-card guide-card-interactive" data-guide-open="${guide.id}">
             <div class="guide-meta">
               <span class="pill pill-mint">${escapeHtml(guide.topicLabel)}</span>
-              <span class="read-time">${escapeHtml(guide.readTime)} · Cập nhật ${escapeHtml(guide.updatedAt)}</span>
+              <span class="read-time">${escapeHtml(guide.readTime)} · ${escapeHtml(updatedPrefix)} ${escapeHtml(guide.updatedAt)}</span>
             </div>
             <h3>
               <button type="button" class="guide-title-btn" data-guide-open="${guide.id}">
@@ -502,16 +527,17 @@ const GUIDES_DATA = [
             <div class="guide-card-foot">
               <span class="guide-index">#${String(idx + 1).padStart(2, "0")}</span>
               <button type="button" class="text-link guide-read-btn" data-guide-open="${guide.id}">
-                Đọc hướng dẫn →
+                ${escapeHtml(readGuideArrow)}
               </button>
             </div>
           </article>
-        `
-      )
+        `;
+      })
       .join("");
   }
 
-  function renderGuideArticleHtml(guide) {
+  function renderGuideArticleHtml(rawGuide) {
+    const guide = getLocalizedGuide(rawGuide);
     const tocHtml = guide.sections
       .map(
         (sec, i) => `
@@ -579,15 +605,16 @@ const GUIDES_DATA = [
 
     const related = GUIDES_DATA.filter((g) => g.id !== guide.id).slice(0, 3);
     const relatedHtml = related
-      .map(
-        (rel) => `
+      .map((rawRel) => {
+        const rel = getLocalizedGuide(rawRel);
+        return `
           <button type="button" class="guide-related-card" data-guide-open="${rel.id}">
             <span class="pill pill-mint">${escapeHtml(rel.topicLabel)}</span>
             <span class="guide-related-title">${escapeHtml(rel.title)}</span>
             <span class="guide-related-time">${escapeHtml(rel.readTime)} →</span>
           </button>
-        `
-      )
+        `;
+      })
       .join("");
 
     return `
@@ -595,12 +622,12 @@ const GUIDES_DATA = [
       <p class="guide-modal-lead">${escapeHtml(guide.summary)}</p>
 
       <div class="guide-takeaways">
-        <p class="guide-box-title">Điểm chính cần nhớ</p>
+        <p class="guide-box-title">${escapeHtml(tr("guideTakeaways", null, "Điểm chính cần nhớ"))}</p>
         <ul>${takeawaysHtml}</ul>
       </div>
 
-      <nav class="guide-toc" aria-label="Mục lục bài viết">
-        <p class="guide-box-title">Mục lục nhanh</p>
+      <nav class="guide-toc" aria-label="${escapeHtml(tr("guideTocAria", null, "Mục lục bài viết"))}">
+        <p class="guide-box-title">${escapeHtml(tr("guideToc", null, "Mục lục nhanh"))}</p>
         <ol>${tocHtml}</ol>
       </nav>
 
@@ -609,25 +636,27 @@ const GUIDES_DATA = [
       ${
         guide.tip
           ? `<div class="guide-tip-box">
-               <p class="guide-box-title">Mẹo từ Săn Deal Nhật</p>
+               <p class="guide-box-title">${escapeHtml(tr("guideTipTitle", null, "Mẹo từ Săn Deal Nhật"))}</p>
                <p>${escapeHtml(guide.tip)}</p>
              </div>`
           : ""
       }
 
       <div class="guide-related">
-        <p class="guide-box-title">Đọc tiếp hướng dẫn khác</p>
+        <p class="guide-box-title">${escapeHtml(tr("guideRelatedTitle", null, "Đọc tiếp hướng dẫn khác"))}</p>
         <div class="guide-related-grid">${relatedHtml}</div>
       </div>
     `;
   }
 
   function openGuideModal(guideId, updateHash = true) {
-    const guide = GUIDES_DATA.find((g) => g.id === guideId);
+    const rawGuide = GUIDES_DATA.find((g) => g.id === guideId);
     const modal = document.getElementById("guide-modal");
     const metaEl = document.getElementById("guide-modal-meta");
     const bodyEl = document.getElementById("guide-modal-body");
-    if (!guide || !modal || !metaEl || !bodyEl) return;
+    if (!rawGuide || !modal || !metaEl || !bodyEl) return;
+
+    const guide = getLocalizedGuide(rawGuide);
 
     if (!guideState.activeGuideId) {
       guideState.lastFocusedEl = document.activeElement;
@@ -639,10 +668,10 @@ const GUIDES_DATA = [
       <span class="guide-meta-dot" aria-hidden="true">·</span>
       <span>${escapeHtml(guide.readTime)}</span>
       <span class="guide-meta-dot" aria-hidden="true">·</span>
-      <span>Cập nhật ${escapeHtml(guide.updatedAt)}</span>
+      <span>${escapeHtml(tr("updatedPrefix", null, "Cập nhật"))} ${escapeHtml(guide.updatedAt)}</span>
     `;
 
-    bodyEl.innerHTML = renderGuideArticleHtml(guide);
+    bodyEl.innerHTML = renderGuideArticleHtml(rawGuide);
     if (window.SanDealPriceTable && typeof window.SanDealPriceTable.hydrate === "function") {
       window.SanDealPriceTable.hydrate(bodyEl);
     }
@@ -757,13 +786,13 @@ const GUIDES_DATA = [
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(url);
-            notify("Đã sao chép liên kết bài hướng dẫn.");
+            notify(tr("copiedGuideToast", null, "Đã sao chép liên kết bài hướng dẫn."));
             return;
           }
         } catch (_) {
           // Fallback bên dưới
         }
-        notify("Bạn có thể sao chép trực tiếp đường dẫn trên thanh địa chỉ.");
+        notify(tr("copyFallbackToast", null, "Bạn có thể sao chép trực tiếp đường dẫn trên thanh địa chỉ."));
       });
     }
 
@@ -789,6 +818,14 @@ const GUIDES_DATA = [
     renderGuideFilters();
     renderGuidesGrid();
     bindGuideEvents();
+
+    window.addEventListener("sandeal:langchange", () => {
+      renderGuideFilters();
+      renderGuidesGrid();
+      if (guideState.activeGuideId) {
+        openGuideModal(guideState.activeGuideId, false);
+      }
+    });
 
     if (window.location.hash.startsWith("#guide=")) {
       const id = decodeURIComponent(window.location.hash.slice("#guide=".length));
