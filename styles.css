@@ -4,37 +4,46 @@
    ========================================================================== */
 
 :root {
-  --bg: #f6fbf9;
-  --bg-tint: #eef7f3;
-  --hero-bg: #e9f5ef;
+  --bg: #f3f5f7;
+  --bg-tint: #eaeef2;
+  --hero-bg: #ffffff;
   --surface: #ffffff;
-  --cream: #fcf6ea;
+  --cream: #faf9ca;
   --cream-border: #eadbc0;
 
-  --ink: #13231d;
-  --ink-secondary: #394d46;
-  --muted: #5d726a;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --muted: #64748b;
 
-  --line: #d9e7e1;
-  --line-strong: #c2d7ce;
+  --line: #dfe1e4;
+  --line-strong: #cbd5e1;
 
   --primary: #147a5e;
   --primary-hover: #0e614a;
-  --primary-soft: #e6f4ef;
-  --primary-border: #b8ded0;
+  --primary-strong: #197e25;
+  --primary-soft: #defde4;
+  --primary-border: #a7e8be;
 
-  --accent: #d9481f;
-  --accent-soft: #fff1eb;
-  --accent-border: #f7cbb9;
+  --accent: #ea580c;
+  --accent-soft: #fff3eb;
+  --accent-border: #fed7aa;
 
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 16px;
+  --hot: #ce1736;
+  --hot-soft: #fde8ec;
+  --hot-border: #f8b4c0;
+  --warm: #fb6001;
+  --cold: #034eb1;
+  --warning-surface: #faf9ca;
+  --warning-text: #9f5c0c;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
   --radius-pill: 999px;
 
-  --container: 1180px;
-  --shadow-subtle: 0 1px 2px rgba(15, 42, 34, 0.04);
-  --shadow-hover: 0 6px 18px rgba(15, 42, 34, 0.06);
+  --container: 1200px;
+  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 8px 20px rgba(15, 23, 42, 0.08);
 }
 
 *,
@@ -50,13 +59,20 @@ html {
 
 body {
   margin: 0;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
-    "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-family: "Be Vietnam Pro", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
   background-color: var(--bg);
   color: var(--ink);
-  line-height: 1.6;
-  font-size: 16px;
+  line-height: 1.55;
+  font-size: 15.5px;
   -webkit-font-smoothing: antialiased;
+}
+
+a,
+button,
+select,
+input {
+  touch-action: manipulation;
 }
 
 img,
@@ -3321,6 +3337,764 @@ body.modal-open {
   .lang-btn {
     padding: 4px 7px;
     font-size: 0.72rem;
+  }
+}
+
+/* ==========================================================================
+   Đợt 1 UI — mydealz/DESIGN.md + ui-ux-pro-max (Logo, Above-the-Fold, Card, Sort)
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header {
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 64px;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.header-saved-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.header-saved-btn:hover,
+.header-saved-btn[aria-pressed="true"] {
+  border-color: var(--hot-border);
+  background: var(--hot-soft);
+  color: var(--hot);
+}
+
+.header-saved-btn[aria-pressed="true"] svg path {
+  fill: currentColor;
+}
+
+.header-saved-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.header-saved-btn[aria-pressed="true"] .header-saved-count {
+  background: var(--hot);
+  color: #ffffff;
+}
+
+.btn-subtle-community {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--line-strong);
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-subtle-community:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+  background: var(--surface);
+}
+
+/* Compact Hero — puts Search + Deals straight into the first viewport */
+.hero.hero-compact {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0 16px;
+}
+
+.hero-compact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 20px 28px;
+}
+
+.hero.hero-compact .hero-kicker {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.hero.hero-compact h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.32rem, 2.2vw, 1.72rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero-kpi-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-kpi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.hero-kpi-pill strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.hero-kpi-profit {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary-strong);
+}
+
+.hero-kpi-profit strong {
+  color: var(--primary-strong);
+}
+
+.hero-search-col .search-form {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-search-col .search-input-wrap input {
+  border-radius: var(--radius-pill);
+  height: 44px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 0.92rem;
+}
+
+.hero-search-col .search-input-wrap input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(20, 122, 94, 0.14);
+}
+
+.hero-search-col .search-submit {
+  border-radius: var(--radius-pill);
+  height: 44px;
+  padding: 0 20px;
+  font-weight: 700;
+}
+
+.quick-cat-compact {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.quick-cat-compact::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-cat-compact .quick-cat-link {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  background: var(--surface);
+}
+
+/* Main Deals Section & Toolbar */
+.deals-main-section {
+  padding-top: 20px;
+}
+
+.deals-head {
+  margin-bottom: 12px;
+}
+
+.deals-notice-bar {
+  margin-bottom: 14px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+
+.deals-toolbar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  gap: 10px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.toolbar-primary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.toolbar-quick-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+}
+
+.filter-pill-profit {
+  border-color: var(--primary-border);
+  background: #f3fdf6;
+  color: var(--primary-strong);
+}
+
+.filter-pill-profit[aria-pressed="true"] {
+  background: var(--primary-strong);
+  border-color: var(--primary-strong);
+  color: #ffffff;
+}
+
+.filter-pill-saved {
+  border-color: var(--line);
+}
+
+.filter-pill-saved[aria-pressed="true"] {
+  background: var(--hot);
+  border-color: var(--hot);
+  color: #ffffff;
+}
+
+.filter-pill-saved .pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.08);
+  font-size: 0.72rem;
+}
+
+.filter-pill-saved[aria-pressed="true"] .pill-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sort-select {
+  height: 36px;
+  padding: 0 28px 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sort-select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.filter-group-cats {
+  padding-top: 8px;
+  border-top: 1px solid #eef0f3;
+}
+
+.pill-row-scroll {
+  flex-wrap: wrap;
+}
+
+/* Redesigned Deal Card (mydealz high-scannability hierarchy) */
+.deals-grid {
+  gap: 16px;
+}
+
+.deal-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  padding: 15px;
+  background: var(--surface);
+  box-shadow: var(--shadow-subtle);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.deal-card:hover {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.deal-thumb {
+  height: 152px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid #edf0f3;
+  margin-bottom: 10px;
+}
+
+.deal-title {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.38;
+  min-height: 2.76em;
+  color: var(--ink);
+}
+
+.deal-price-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.deal-price-main {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.deal-price-caption {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.deal-price-value {
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.deal-price-pts {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.spread-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.spread-badge.is-hot {
+  background: var(--hot);
+  color: #ffffff;
+}
+
+.spread-badge.is-pos {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  border: 1px solid var(--primary-border);
+}
+
+.spread-badge.is-neg {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.deal-buyback-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background: #f3faf6;
+  border: 1px solid #d7efe1;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.deal-buyback-strip strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.deal-buyback-strip a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.deal-card-panel .deal-panel {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  margin-top: 0;
+}
+
+.deal-stores-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.deal-store-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.deal-store-row.store-row-amazon {
+  border-left-color: #d97706;
+}
+
+.deal-store-row.store-row-rakuten {
+  border-left-color: #bf0000;
+}
+
+.deal-store-row.store-row-yahoo {
+  border-left-color: #e11d48;
+}
+
+.deal-store-row.is-cheapest-store {
+  background: #f4fdf7;
+  border-color: var(--primary-border);
+  border-left-color: var(--primary);
+}
+
+.deal-store-name-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.deal-store-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.store-cheapest-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  border: 1px solid var(--primary-border);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.deal-store-price {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.deal-store-row.is-cheapest-store .deal-store-price {
+  color: var(--primary-strong);
+}
+
+.deal-store-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.deal-store-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.77rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.deal-store-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.deal-store-row.is-cheapest-store .deal-store-btn {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.deal-store-row.is-cheapest-store .deal-store-btn:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #ffffff;
+}
+
+.deal-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid #eef0f3;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.deal-panel-foot-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.deal-detail-trigger {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.deal-detail-trigger:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Demoted Discord Banner (placeholder honest styling) */
+.discord-banner.discord-banner-subtle {
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.discord-banner.discord-banner-subtle .banner-eyebrow {
+  color: var(--muted);
+}
+
+.discord-banner.discord-banner-subtle h2 {
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+.discord-banner.discord-banner-subtle p {
+  color: var(--muted);
+}
+
+.discord-banner.discord-banner-subtle .btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.discord-banner.discord-banner-subtle .btn-outline-light:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.discord-banner.discord-banner-subtle .banner-subnote {
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .hero-compact-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .header-saved-label {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .deals-toolbar {
+    padding: 10px 12px;
+  }
+
+  .filter-pill,
+  .sort-select,
+  .fav-btn,
+  .deal-store-btn {
+    min-height: 40px;
+  }
+
+  .pill-row-scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+
+  .pill-row-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pill-row-scroll .filter-pill {
+    flex-shrink: 0;
+  }
+
+  .filter-group-cats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .deals-grid {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 

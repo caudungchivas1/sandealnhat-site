@@ -480,12 +480,12 @@
       metaTitle: "Săn Deal Nhật — Deal Nhật nguồn giá rõ ràng mỗi ngày",
       metaDesc:
         "Cổng tổng hợp deal Nhật nguồn giá rõ ràng từ các sàn thương mại điện tử tại Nhật — giảm giá, chương trình ưu đãi, đối chiếu giá thu mua và hướng dẫn săn deal mỗi ngày.",
-      brandTagline: "Nguồn giá rõ ràng · Cập nhật mỗi ngày",
+      brandTagline: "Deal Nhật · Đối chiếu Kaitori X",
       nav: ["Deal hôm nay", "Chương trình", "Hướng dẫn", "Danh mục"],
-      discordCta: "Vào Discord",
-      discordSubnote: "Cộng đồng miễn phí",
-      heroKicker: "Tạp chí săn deal tại Nhật · Cập nhật có chọn lọc",
-      heroH1: "Deal Nhật nguồn giá rõ ràng, gom về một chỗ.",
+      discordCta: "Cộng đồng (Sắp mở)",
+      discordSubnote: "Kênh đang hoàn thiện",
+      heroKicker: "Săn Deal Nhật · Amazon · Rakuten · Yahoo!",
+      heroH1: "Deal Nhật nguồn giá rõ ràng, đối chiếu thu mua Kaitori X.",
       heroSub: ["giảm giá", "chương trình ưu đãi", "phiếu giảm giá", "hướng dẫn săn deal"],
       shortcuts: [
         ["Deal hôm nay", "Giá giảm & mã ưu đãi mới"],
@@ -506,11 +506,15 @@
         "Cập nhật mỗi ngày",
         "Miễn phí hoàn toàn"
       ],
-      dealsEyebrow: "Tổng hợp giảm giá",
+      dealsEyebrow: "Tổng hợp 3 sàn · Đối chiếu Kaitori X",
       dealsTitle: "Deal hôm nay",
       dealsBadge: "Nguồn giá rõ ràng",
       dealsNoticeHtml:
-        'Giá bán &amp; ngày ghi nhận theo trang sàn / mottoku, giá thu mua cao nhất từ <a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a> · Cập nhật 19/12/2026',
+        'Giá bán &amp; ngày ghi nhận theo trang sàn / mottoku, giá thu mua cao nhất từ <a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a> · <span id="deals-latest-date">Cập nhật gần nhất</span> · Chênh lệch tính tại thời điểm ghi nhận, chưa gồm phí vận chuyển.',
+      profitOnlyLabel: "Chỉ deal có lãi (+¥)",
+      savedOnlyLabel: "Đã lưu",
+      sortLabel: "Sắp xếp:",
+      sortOptions: ["Mặc định", "Lãi Kaitori X cao nhất", "Mới cập nhật", "Giá thấp → cao"],
       storeFilterLabel: "Sàn:",
       catFilterLabel: "Danh mục:",
       emptyTitle: "Không tìm thấy deal nào khớp với bộ lọc hiện tại.",
@@ -545,11 +549,11 @@
           "Mỗi thẻ deal ghi rõ nguồn giá, ngày ghi nhận và dẫn về trang bán gốc để bạn tự xem thêm trước khi mua."
         ]
       ],
-      discordEyebrow: "Cộng đồng miễn phí",
-      discordH2: "Nhận thông báo deal sớm ngay trên Discord",
+      discordEyebrow: "Cộng đồng (Sắp mở)",
+      discordH2: "Kênh thông báo deal sớm trên Discord đang chuẩn bị mở",
       discordDesc:
-        "Deal ngon tại Nhật thường hết suất hoặc quay về giá cũ chỉ sau vài giờ. Tham gia cộng đồng Săn Deal Nhật để theo dõi theo đúng danh mục bạn cần — gọn gàng, không spam.",
-      discordBannerBtn: "Vào Discord Săn Deal Nhật",
+        "Kênh Discord chia theo danh mục sẽ sớm ra mắt để thông báo deal giảm sâu và kèo Kaitori X. Trong lúc chờ mở chính thức, bạn có thể lưu trang hoặc theo dõi trực tiếp lưới deal phía trên.",
+      discordBannerBtn: "Cộng đồng (Sắp mở)",
       footerLinks: [
         "Deal hôm nay",
         "Chương trình",
@@ -558,7 +562,7 @@
         "Cách tra deal",
         "Giới thiệu",
         "Chính sách bảo mật & PR",
-        "Vào Discord"
+        "Cộng đồng (Sắp mở)"
       ],
       footerPR:
         "<strong>Công khai PR / Liên kết tiếp thị:</strong> Một số liên kết sản phẩm hoặc chương trình trên Săn Deal Nhật có thể là liên kết tiếp thị liên kết (PR/Affiliate). Săn Deal Nhật có thể nhận hoa hồng giới thiệu từ sàn thương mại điện tử khi bạn mua qua liên kết đó — mức giá bạn trả hoàn toàn không thay đổi.",
@@ -570,12 +574,12 @@
       metaTitle: "San Deal Nhat — Daily Japan Deals with Clear Price Sources",
       metaDesc:
         "Curated Japan e-commerce deals from Amazon Japan, Rakuten, and Yahoo! Shopping — price drops, point campaigns, Kaitori X buyback comparisons, and shopping guides updated daily.",
-      brandTagline: "Clear price sources · Updated daily",
+      brandTagline: "Japan Deals · Kaitori X Spread",
       nav: ["Today's Deals", "Campaigns", "Guides", "Categories"],
-      discordCta: "Join Discord",
-      discordSubnote: "Free community",
-      heroKicker: "Japan Deal Magazine · Curated Daily",
-      heroH1: "Clear-source Japan deals, all in one place.",
+      discordCta: "Community (Soon)",
+      discordSubnote: "Opening soon",
+      heroKicker: "San Deal Nhat · Amazon · Rakuten · Yahoo!",
+      heroH1: "Clear-source Japan deals with Kaitori X buyback spreads.",
       heroSub: ["price drops", "point campaigns", "coupons", "shopping guides"],
       shortcuts: [
         ["Today's Deals", "Latest price drops & promos"],
@@ -596,11 +600,15 @@
         "Updated daily",
         "100% free"
       ],
-      dealsEyebrow: "Price Drops & Spreads",
+      dealsEyebrow: "3 Marketplaces · Kaitori X Cross-Check",
       dealsTitle: "Today's Deals",
       dealsBadge: "Clear price sources",
       dealsNoticeHtml:
-        'Retail prices &amp; recorded dates from store listings / mottoku; top buyback prices from <a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a> · Updated 19/12/2026',
+        'Retail prices &amp; recorded dates from store listings / mottoku; top buyback from <a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a> · <span id="deals-latest-date">Latest update</span> · Spread calculated at capture time, excluding shipping.',
+      profitOnlyLabel: "Profitable only (+¥)",
+      savedOnlyLabel: "Saved",
+      sortLabel: "Sort:",
+      sortOptions: ["Default", "Highest Kaitori X profit", "Newest updated", "Price: Low → High"],
       storeFilterLabel: "Store:",
       catFilterLabel: "Category:",
       emptyTitle: "No deals match your current filters.",
@@ -635,11 +643,11 @@
           "Every deal card clearly shows its price source, date, and direct store link so you can double-check before ordering."
         ]
       ],
-      discordEyebrow: "Free Community",
-      discordH2: "Get Early Deal Alerts on Discord",
+      discordEyebrow: "Community (Coming Soon)",
+      discordH2: "Early Deal Alert Discord Opening Soon",
       discordDesc:
-        "Great deals in Japan often sell out or jump back in price within hours. Join the San Deal Nhat Discord to follow only the categories you care about — clean, zero spam.",
-      discordBannerBtn: "Join San Deal Nhat Discord",
+        "Category-based Discord alerts for Japan price drops and Kaitori X spreads are launching soon. Meanwhile, bookmark this page to browse all deals live.",
+      discordBannerBtn: "Community (Coming Soon)",
       footerLinks: [
         "Today's Deals",
         "Campaigns",
@@ -648,7 +656,7 @@
         "How We Track",
         "About",
         "Privacy & PR Policy",
-        "Join Discord"
+        "Community (Soon)"
       ],
       footerPR:
         "<strong>PR / Affiliate Disclosure:</strong> Some product or campaign links on San Deal Nhat are affiliate (PR) links. We may earn a referral commission when you purchase through them — at zero extra cost to you.",
@@ -660,12 +668,12 @@
       metaTitle: "サンディール日本 — 価格出典が明確な日本の最新お得情報",
       metaDesc:
         "Amazon・楽天市場・Yahoo!ショッピングのセール情報、ポイント還元キャンペーン、Kaitori X最高買取価格比較、買い物ガイドを毎日更新。",
-      brandTagline: "価格出典を明記 · 毎日更新",
+      brandTagline: "価格出典明記 · Kaitori X照合",
       nav: ["本日のディール", "キャンペーン", "ガイド", "カテゴリ"],
-      discordCta: "Discordに参加",
-      discordSubnote: "無料コミュニティ",
-      heroKicker: "日本のお得情報マガジン · 厳選更新",
-      heroH1: "出典明確な日本のディールを、ひと目で。",
+      discordCta: "コミュニティ（準備中）",
+      discordSubnote: "近日公開予定",
+      heroKicker: "サンディール日本 · Amazon · 楽天 · Yahoo!",
+      heroH1: "出典明確な日本のディールを、Kaitori X買取価格と一括比較。",
       heroSub: ["値下げ情報", "ポイント還元企画", "クーポン", "お得ガイド"],
       shortcuts: [
         ["本日のディール", "最新の値下げ＆クーポン"],
@@ -686,11 +694,15 @@
         "毎日更新",
         "完全無料"
       ],
-      dealsEyebrow: "値下げ・価格差まとめ",
+      dealsEyebrow: "3モール比較 · Kaitori X買取照合",
       dealsTitle: "本日のディール",
       dealsBadge: "価格出典を明記",
       dealsNoticeHtml:
-        '販売価格・取得日は各モール／mottokuより引用、最高買取価格は <a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a> 参照 · 更新 2026/12/19',
+        '販売価格・取得日は各モール／mottokuより引用、最高買取価格は <a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a> 参照 · <span id="deals-latest-date">最新更新</span> · 差額は取得時点の参考値（送料別）。',
+      profitOnlyLabel: "プラス差額のみ (+¥)",
+      savedOnlyLabel: "保存済み",
+      sortLabel: "並び替え:",
+      sortOptions: ["おすすめ順", "買取差額が高い順", "更新が新しい順", "価格が安い順"],
       storeFilterLabel: "モール:",
       catFilterLabel: "カテゴリ:",
       emptyTitle: "条件に一致するディールが見つかりませんでした。",
@@ -725,11 +737,11 @@
           "すべてのカードに出典・取得日と販売ページへの直リンクを記載し、購入前にご自身で確認できるようにしています。"
         ]
       ],
-      discordEyebrow: "無料コミュニティ",
-      discordH2: "最新ディール速報をDiscordで受け取る",
+      discordEyebrow: "コミュニティ（準備中）",
+      discordH2: "Discord速報コミュニティを準備中です",
       discordDesc:
-        "日本のお得商品は数時間で売り切れや価格変動が起きがちです。サンディール日本Discordに参加して欲しいカテゴリだけスマートにチェックしましょう。",
-      discordBannerBtn: "サンディール日本 Discordへ",
+        "ジャンル別のディール速報Discordは近日公開予定です。公開まではこのページから全ディールをご確認いただけます。",
+      discordBannerBtn: "コミュニティ（準備中）",
       footerLinks: [
         "本日のディール",
         "キャンペーン",
@@ -738,7 +750,7 @@
         "調査方法",
         "サイトについて",
         "プライバシー・PR表記",
-        "Discordに参加"
+        "コミュニティ（準備中）"
       ],
       footerPR:
         "<strong>PR・アフィリエイト表記:</strong> 当サイトの商品リンク・キャンペーンリンクの一部にはアフィリエイト（PR）リンクが含まれています。リンク経由のご購入により当サイトが紹介料を受け取る場合がありますが、お客様の購入価格が変わることはありません。",
@@ -1294,6 +1306,18 @@
     setText("#deals .section-title", d.dealsTitle);
     setText("#deals .sample-notice-badge", d.dealsBadge);
     setHtml("#deals .sample-notice > span:last-child", d.dealsNoticeHtml);
+
+    if (d.profitOnlyLabel) setText("#profit-only-label", d.profitOnlyLabel);
+    if (d.savedOnlyLabel) {
+      setText("#saved-only-label", d.savedOnlyLabel);
+      setText(".header-saved-label", d.savedOnlyLabel);
+    }
+    if (d.sortLabel) setText("#sort-label", d.sortLabel);
+    if (Array.isArray(d.sortOptions)) {
+      document.querySelectorAll("#deal-sort option").forEach((opt, i) => {
+        if (d.sortOptions[i]) opt.textContent = d.sortOptions[i];
+      });
+    }
 
     const filterLabels = document.querySelectorAll(".filter-label");
     if (filterLabels[0]) filterLabels[0].textContent = d.storeFilterLabel;

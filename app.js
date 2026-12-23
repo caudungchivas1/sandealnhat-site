@@ -23693,12 +23693,222 @@ const state = {
   store: "all",
   category: "all",
   query: "",
+  sort: "default",
+  profitOnly: false,
+  savedOnly: false,
   visibleDealsCount: DEALS_PAGE_SIZE,
   favorites: new Set(),
   slideIndex: 0,
   carouselPaused: false,
   carouselTimer: null
 };
+
+/* ==========================================================================
+   UTM ATTRIBUTION & OUTBOUND CLICK EVENT TRACKER (không sửa link affiliate)
+   ========================================================================== */
+
+const SDNTracker = (function initSDNTracker() {
+  const LANDING_KEY = "sdn_landing_utm_v1";
+  const STATS_KEY = "sdn_click_stats_v1";
+
+  function captureLandingUtm() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const utm = {};
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach((k) => {
+        const v = params.get(k);
+        if (v) utm[k] = v;
+      });
+      if (Object.keys(utm).length > 0) {
+        sessionStorage.setItem(LANDING_KEY, JSON.stringify(utm));
+        return utm;
+      }
+      const saved = sessionStorage.getItem(LANDING_KEY);
+      return saved ? JSON.parse(saved) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  const landingUtm = captureLandingUtm();
+
+  function loadStats() {
+    try {
+      const raw = localStorage.getItem(STATS_KEY);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (obj && typeof obj === "object") return obj;
+      }
+    } catch (_) {}
+    return { totalClicks: 0, byStore: {}, bySlot: {}, byCampaign: {}, recent: [] };
+  }
+
+  function saveStats(stats) {
+    try {
+      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+    } catch (_) {}
+  }
+
+  function track(eventName, detail) {
+    const payload = {
+      event: eventName,
+      ...detail,
+      landing_utm: landingUtm,
+      ts: new Date().toISOString()
+    };
+
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(payload);
+    } catch (_) {}
+
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, payload);
+      }
+      if (typeof window.plausible === "function") {
+        window.plausible(eventName, { props: detail });
+      }
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(eventName, detail);
+      }
+    } catch (_) {}
+
+    if (eventName === "outbound_click") {
+      const stats = loadStats();
+      stats.totalClicks = (stats.totalClicks || 0) + 1;
+      const storeKey = detail.store || "other";
+      const slotKey = detail.slot || "card";
+      const campKey = detail.utm_campaign || "general";
+      stats.byStore[storeKey] = (stats.byStore[storeKey] || 0) + 1;
+      stats.bySlot[slotKey] = (stats.bySlot[slotKey] || 0) + 1;
+      stats.byCampaign[campKey] = (stats.byCampaign[campKey] || 0) + 1;
+      stats.recent = [
+        {
+          deal_id: detail.deal_id || "",
+          store: storeKey,
+          slot: slotKey,
+          utm_content: detail.utm_content || "",
+          ts: payload.ts
+        },
+        ...(Array.isArray(stats.recent) ? stats.recent : [])
+      ].slice(0, 40);
+      saveStats(stats);
+    }
+
+    try {
+      window.dispatchEvent(new CustomEvent("sandeal:track", { detail: payload }));
+    } catch (_) {}
+    return payload;
+  }
+
+  function buildTrackAttrs({ deal, storeName, slot, hasAffiliate, price, spread }) {
+    const storeKey = getStorePlatformKey(storeName) || "store";
+    const cat = (deal && deal.category) || "general";
+    const dealId = (deal && deal.id) || "";
+    const utmMedium = hasAffiliate ? "affiliate" : "referral";
+    const utmCampaign = `deal_${cat}`;
+    const utmContent = `${dealId}_${storeKey.toLowerCase().replace(/[^a-z0-9]/g, "")}_${slot}`;
+    return [
+      `data-track-event="outbound_click"`,
+      `data-track-deal-id="${escapeHtml(dealId)}"`,
+      `data-track-jan="${escapeHtml((deal && deal.jan) || "")}"`,
+      `data-track-store="${escapeHtml(storeKey)}"`,
+      `data-track-slot="${escapeHtml(slot)}"`,
+      `data-track-affiliate="${hasAffiliate ? "1" : "0"}"`,
+      `data-track-price="${typeof price === "number" ? price : ""}"`,
+      `data-track-spread="${typeof spread === "number" ? spread : ""}"`,
+      `data-track-utm-source="sandealnhat"`,
+      `data-track-utm-medium="${utmMedium}"`,
+      `data-track-utm-campaign="${escapeHtml(utmCampaign)}"`,
+      `data-track-utm-content="${escapeHtml(utmContent)}"`
+    ].join(" ");
+  }
+
+  return {
+    track,
+    buildTrackAttrs,
+    getLandingUtm: () => ({ ...landingUtm }),
+    getSummary: () => loadStats()
+  };
+})();
+
+window.SDNTracker = SDNTracker;
+
+function parseDateToTimestamp(raw) {
+  if (!raw) return 0;
+  const s = String(raw).trim();
+  const dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dmy) {
+    return Date.UTC(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]));
+  }
+  const t = Date.parse(s);
+  return Number.isNaN(t) ? 0 : t;
+}
+
+function getDealMetrics(deal) {
+  const rawStores = Array.isArray(deal.stores)
+    ? deal.stores.filter((s) => s && (s.affiliateUrl || s.url)).slice(0, 3)
+    : [];
+  const priced = rawStores.filter((s) => typeof s.price === "number");
+  const lowestPrice =
+    priced.length > 0
+      ? Math.min(...priced.map((s) => s.price))
+      : typeof deal.newPrice === "number"
+        ? deal.newPrice
+        : null;
+  const effectiveCost =
+    typeof deal.effectivePrice === "number"
+      ? deal.effectivePrice
+      : lowestPrice !== null
+        ? Math.max(0, lowestPrice - (deal.points || 0))
+        : null;
+  const hasBuyback = deal.buybackPrice !== null && deal.buybackPrice !== undefined;
+  const spread = hasBuyback && effectiveCost !== null ? deal.buybackPrice - effectiveCost : null;
+  const latestTs = Math.max(
+    parseDateToTimestamp(deal.updatedAt),
+    parseDateToTimestamp(deal.priceDate),
+    parseDateToTimestamp(deal.buybackDate)
+  );
+  return { lowestPrice, effectiveCost, hasBuyback, spread, latestTs };
+}
+
+function hydrateHeroAndDateStats() {
+  let profitDeals = 0;
+  let maxTs = 0;
+  for (const d of DEALS_DATA) {
+    const m = getDealMetrics(d);
+    if (m.spread !== null && m.spread > 0) profitDeals++;
+    if (m.latestTs > maxTs) maxTs = m.latestTs;
+  }
+  const totalEl = document.getElementById("hero-total-deals");
+  if (totalEl) totalEl.textContent = DEALS_DATA.length.toLocaleString("en-US");
+  const profitEl = document.getElementById("hero-profit-deals");
+  if (profitEl) profitEl.textContent = profitDeals.toLocaleString("en-US");
+  const latestEl = document.getElementById("deals-latest-date");
+  if (latestEl && maxTs > 0) {
+    const dt = new Date(maxTs);
+    const dd = String(dt.getUTCDate()).padStart(2, "0");
+    const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+    const yyyy = dt.getUTCFullYear();
+    const prefix = tr("updatedPrefix", null, "Cập nhật");
+    latestEl.textContent = `${prefix} ${dd}/${mm}/${yyyy}`;
+  }
+}
+
+function syncSavedCounters() {
+  const n = state.favorites.size;
+  const hCount = document.getElementById("header-saved-count");
+  const sCount = document.getElementById("saved-only-count");
+  if (hCount) hCount.textContent = String(n);
+  if (sCount) sCount.textContent = String(n);
+  const hBtn = document.getElementById("header-saved-btn");
+  const sBtn = document.getElementById("saved-only-btn");
+  if (hBtn) hBtn.setAttribute("aria-pressed", String(state.savedOnly));
+  if (sBtn) sBtn.setAttribute("aria-pressed", String(state.savedOnly));
+  const pBtn = document.getElementById("profit-only-btn");
+  if (pBtn) pBtn.setAttribute("aria-pressed", String(state.profitOnly));
+}
 
 const FAVORITES_STORAGE_KEY = "sandealnhat_sample_favorites_v1";
 
@@ -24001,9 +24211,17 @@ function renderDealPriceTable(dealOrId, options = {}) {
             ? tr("zeroYen", null, "0 yên")
             : formatYen(row.price)
           : "—";
+      const trackAttrs = SDNTracker.buildTrackAttrs({
+        deal,
+        storeName: row.platform,
+        slot: "modal",
+        hasAffiliate: row.hasAffiliate,
+        price: row.price,
+        spread
+      });
       const btnHtml = row.isPlaceholder
         ? `<a href="#" class="deal-store-btn ptw-buy-btn ptw-buy-btn-plain" data-placeholder="deal">${escapeHtml(tr("viewArrow", null, "Xem →"))}</a>`
-        : `<a href="${escapeHtml(row.href)}" class="deal-store-btn ptw-buy-btn${row.hasAffiliate ? "" : " ptw-buy-btn-plain"}" target="_blank" rel="${row.rel}">${escapeHtml(tr("buyArrow", null, "Mua →"))}</a>`;
+        : `<a href="${escapeHtml(row.href)}" class="deal-store-btn ptw-buy-btn${row.hasAffiliate ? "" : " ptw-buy-btn-plain"}" target="_blank" rel="${row.rel}" ${trackAttrs}>${escapeHtml(tr("buyArrow", null, "Mua →"))}</a>`;
 
       return `
         <tr class="${row.rowClass}${row.isCheapest ? " is-cheapest" : ""}">
@@ -24457,7 +24675,12 @@ function renderQuickCategoriesAndFilters() {
 
 function getFilteredDeals() {
   const normQuery = normalizeVietnamese(state.query);
-  return DEALS_DATA.filter((deal) => {
+  const list = DEALS_DATA.filter((deal) => {
+    if (state.savedOnly && !state.favorites.has(deal.id)) return false;
+    if (state.profitOnly) {
+      const m = getDealMetrics(deal);
+      if (m.spread === null || m.spread <= 0) return false;
+    }
     if (state.store !== "all") {
       const storeMatch =
         deal.store === state.store ||
@@ -24478,6 +24701,27 @@ function getFilteredDeals() {
     }
     return true;
   });
+
+  if (state.sort === "profit-desc") {
+    return [...list].sort((a, b) => {
+      const ma = getDealMetrics(a);
+      const mb = getDealMetrics(b);
+      const sa = ma.spread !== null ? ma.spread : -1e12;
+      const sb = mb.spread !== null ? mb.spread : -1e12;
+      return sb - sa;
+    });
+  }
+  if (state.sort === "newest") {
+    return [...list].sort((a, b) => getDealMetrics(b).latestTs - getDealMetrics(a).latestTs);
+  }
+  if (state.sort === "price-asc") {
+    return [...list].sort((a, b) => {
+      const pa = getDealMetrics(a).effectiveCost;
+      const pb = getDealMetrics(b).effectiveCost;
+      return (pa !== null ? pa : 1e12) - (pb !== null ? pb : 1e12);
+    });
+  }
+  return list;
 }
 
 function renderDeals() {
@@ -24548,12 +24792,14 @@ function renderDeals() {
       const isAmazonDeal = getStorePlatformKey(deal.store) === "Amazon";
       const hasAffiliate = Boolean(affiliateHref) && !isAmazonDeal;
 
-      // Link khi bấm vào ảnh sản phẩm (ưu tiên sàn Yahoo khi dùng panel)
+      // Link khi bấm vào ảnh sản phẩm (ưu tiên sàn Yahoo khi dùng panel, giữ nguyên href gốc)
       let imgHref = "";
       let imgIsAff = false;
+      let imgStoreName = deal.store;
       if (useUnifiedPanel) {
         const yahooStore = panelStores.find((s) => getStorePlatformKey(s.name) === "Yahoo!");
         const primaryStore = yahooStore || panelStores[0];
+        imgStoreName = primaryStore.name;
         const pAff = typeof primaryStore.affiliateUrl === "string" ? primaryStore.affiliateUrl.trim() : "";
         const pIsAmazon = getStorePlatformKey(primaryStore.name) === "Amazon";
         if (pAff && !pIsAmazon) {
@@ -24569,11 +24815,20 @@ function renderDeals() {
         imgHref = deal.url;
       }
       const imgRel = imgIsAff ? "sponsored noopener" : "noopener";
+      const metrics = getDealMetrics(deal);
+      const thumbTrackAttrs = SDNTracker.buildTrackAttrs({
+        deal,
+        storeName: imgStoreName,
+        slot: "thumb",
+        hasAffiliate: imgIsAff,
+        price: metrics.lowestPrice,
+        spread: metrics.spread
+      });
       const thumbInner = deal.imageHtml
         ? deal.imageHtml
         : deal.image
           ? (imgHref
-              ? `<a href="${escapeHtml(imgHref)}" class="deal-thumb-link" target="_blank" rel="${imgRel}"><img class="deal-img" src="${escapeHtml(deal.image)}" alt="${escapeHtml(dealText.title)}" loading="lazy"></a>`
+              ? `<a href="${escapeHtml(imgHref)}" class="deal-thumb-link" target="_blank" rel="${imgRel}" ${thumbTrackAttrs}><img class="deal-img" src="${escapeHtml(deal.image)}" alt="${escapeHtml(dealText.title)}" loading="lazy"></a>`
               : `<img class="deal-img" src="${escapeHtml(deal.image)}" alt="${escapeHtml(dealText.title)}" loading="lazy">`)
           : getProductIllustrationSvg(deal.illustration);
 
@@ -24589,20 +24844,40 @@ function renderDeals() {
           : Math.max(0, lowestStorePrice - (deal.points || 0));
         const panelSpread = hasBuyback ? deal.buybackPrice - effectiveCost : null;
         const panelDateText = deal.priceDate || (deal.updatedAt ? formatShortDate(deal.updatedAt) : "");
+
+        // Strictly 1 cheapest store row highlighted with "Rẻ nhất"
+        let cheapestIndex = -1;
+        if (pricedStores.length > 0) {
+          cheapestIndex = panelStores.findIndex((s) => typeof s.price === "number" && s.price === lowestStorePrice);
+        }
+
+        const cheapestBadgeText = tr("cheapestBadge", null, "Rẻ nhất");
         const storeRowsHtml = panelStores
-          .map((s) => {
+          .map((s, idx) => {
             const sAff = typeof s.affiliateUrl === "string" ? s.affiliateUrl.trim() : "";
             const sIsAmazon = getStorePlatformKey(s.name) === "Amazon";
             const sHasAff = Boolean(sAff) && !sIsAmazon;
             const sHref = sHasAff ? sAff : (s.url || sAff || "#");
             const sRel = sHasAff ? "sponsored noopener" : "noopener";
             const sPlaceholder = sHref === "#";
+            const isCheapestRow = idx === cheapestIndex;
+            const sTrackAttrs = SDNTracker.buildTrackAttrs({
+              deal,
+              storeName: s.name,
+              slot: "card",
+              hasAffiliate: sHasAff,
+              price: s.price,
+              spread: panelSpread
+            });
             const btnHtml = sPlaceholder
               ? `<a href="#" class="deal-store-btn" data-placeholder="deal">${escapeHtml(tr("viewArrow", null, "Xem →"))}</a>`
-              : `<a href="${escapeHtml(sHref)}" class="deal-store-btn" target="_blank" rel="${sRel}">${escapeHtml(tr("buyArrow", null, "Mua →"))}</a>`;
+              : `<a href="${escapeHtml(sHref)}" class="deal-store-btn" target="_blank" rel="${sRel}" ${sTrackAttrs}>${escapeHtml(tr("buyArrow", null, "Mua →"))}</a>`;
             return `
-              <div class="deal-store-row ${getStoreRowClass(s.name)}">
-                <span class="deal-store-name">${escapeHtml(s.name)}</span>
+              <div class="deal-store-row ${getStoreRowClass(s.name)}${isCheapestRow ? " is-cheapest-store" : ""}">
+                <span class="deal-store-name-wrap">
+                  <span class="deal-store-name">${escapeHtml(s.name)}</span>
+                  ${isCheapestRow ? `<span class="store-cheapest-badge">${escapeHtml(cheapestBadgeText)}</span>` : ""}
+                </span>
                 <span class="deal-store-price">${typeof s.price === "number" ? formatYen(s.price) : "—"}</span>
                 <span class="deal-store-action">
                   ${sHasAff ? `<span class="pill pill-pr" aria-label="${escapeHtml(tr("prAria", null, "Liên kết tiếp thị PR"))}">PR</span>` : ""}
@@ -24615,8 +24890,22 @@ function renderDeals() {
 
         const pointsSubText =
           typeof deal.effectivePrice !== "number" && deal.points > 0
-            ? ` <span class="deal-panel-disclaimer">(−${deal.points.toLocaleString("en-US")}pt)</span>`
+            ? `<span class="deal-price-pts">(−${deal.points.toLocaleString("en-US")}pt)</span>`
             : "";
+
+        let spreadBadgeHtml = "";
+        if (panelSpread !== null) {
+          const spreadClass = panelSpread >= 1000 ? "is-hot" : panelSpread >= 0 ? "is-pos" : "is-neg";
+          const spreadSign = panelSpread >= 0 ? "+" : "−";
+          const hotArrow = panelSpread >= 1000
+            ? `<svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10L6 6L8.5 8.5L12 4"/><path d="M9 4H12V7"/></svg>`
+            : "";
+          spreadBadgeHtml = `<span class="spread-badge ${spreadClass}" title="${escapeHtml(tr("spreadLabel", null, "Chênh lệch:"))}">${hotArrow}${spreadSign}${formatYen(Math.abs(panelSpread))}</span>`;
+        }
+
+        const buybackStripHtml = hasBuyback
+          ? `<div class="deal-buyback-strip"><span>${escapeHtml(tr("topBuyback", null, "Thu mua cao nhất:"))} <strong>${formatYen(deal.buybackPrice)}</strong>${deal.buybackShop ? ` ${escapeHtml(tr("atShop", null, "tại"))} ${escapeHtml(deal.buybackShop)}` : ""}</span><a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a></div>`
+          : "";
 
         return `
           <article class="deal-card deal-card-panel deal-card-clickable" data-deal-id="${escapeHtml(deal.id)}">
@@ -24643,28 +24932,27 @@ function renderDeals() {
             </div>
 
             <h3 class="deal-title">${escapeHtml(dealText.title)}</h3>
-            ${dealText.note ? `<p class="deal-note">${escapeHtml(dealText.note)}</p>` : ""}
+
+            <div class="deal-price-hero">
+              <div class="deal-price-main">
+                <span class="deal-price-caption">${escapeHtml(tr("effectivePriceLabel", null, "Giá thực chất:"))}</span>
+                <span><strong class="deal-price-value">${formatYen(effectiveCost)}</strong>${pointsSubText}</span>
+              </div>
+              ${spreadBadgeHtml}
+            </div>
+
+            ${buybackStripHtml}
 
             <div class="deal-panel">
-              <div class="deal-panel-head">
-                ${deal.jan ? `<span class="deal-jan">JAN ${escapeHtml(deal.jan)}</span>` : ""}
-                ${hasBuyback ? `<span class="deal-buyback-info">${escapeHtml(tr("topBuyback", null, "Thu mua cao nhất:"))} <strong>${formatYen(deal.buybackPrice)}</strong>${deal.buybackShop ? ` ${escapeHtml(tr("atShop", null, "tại"))} ${escapeHtml(deal.buybackShop)}` : ""} (<a href="https://kaitorix.app" target="_blank" rel="noopener">Kaitori X</a>${deal.buybackDate ? `, ${escapeHtml(deal.buybackDate)}` : ""})</span>` : ""}
-              </div>
-
               <div class="deal-stores-list">
                 ${storeRowsHtml}
               </div>
 
-              <div class="deal-panel-effective">${escapeHtml(tr("effectivePriceLabel", null, "Giá thực chất:"))} <strong>${formatYen(effectiveCost)}</strong>${pointsSubText}</div>
-
-              ${panelSpread !== null ? `<div class="deal-panel-spread"><span>${escapeHtml(tr("spreadLabel", null, "Chênh lệch:"))} <strong class="${panelSpread >= 0 ? "profit-pos" : "profit-neg"}">${panelSpread >= 0 ? "+" : "−"}${formatYen(Math.abs(panelSpread))}</strong></span> <span class="deal-panel-disclaimer">${escapeHtml(tr("spreadDisclaimer", null, "(phép tính trên giá tại thời điểm lấy thông tin, chưa gồm phí vận chuyển)"))}</span></div>` : ""}
-
-              <div class="deal-panel-meta">
-                ${deal.source ? `<span class="deal-source">${escapeHtml(tr("sourceLabel", null, "Nguồn:"))} ${escapeHtml(deal.source)}</span>` : ""}
-                ${panelDateText ? `<span class="deal-date">${escapeHtml(updatedPrefix)} ${escapeHtml(panelDateText)}</span>` : ""}
-              </div>
-
-              <div class="deal-detail-row">
+              <div class="deal-panel-foot">
+                <span class="deal-panel-foot-left">
+                  ${deal.jan ? `<span class="deal-jan">JAN ${escapeHtml(deal.jan)}</span>` : ""}
+                  ${panelDateText ? `<span class="deal-date">${escapeHtml(panelDateText)}</span>` : ""}
+                </span>
                 <button type="button" class="deal-detail-trigger" data-deal-open="${escapeHtml(deal.id)}">${escapeHtml(tr("priceTableDetail", null, "Bảng giá chi tiết →"))}</button>
               </div>
             </div>
@@ -24672,10 +24960,18 @@ function renderDeals() {
         `;
       }
 
+      const cardTrackAttrs = SDNTracker.buildTrackAttrs({
+        deal,
+        storeName: deal.store,
+        slot: "card",
+        hasAffiliate,
+        price: deal.newPrice,
+        spread: metrics.spread
+      });
       const buyLinkHtml = hasAffiliate
-        ? `<a href="${escapeHtml(affiliateHref)}" class="deal-link" target="_blank" rel="sponsored noopener">${escapeHtml(tr("viewDealArrow", null, "Xem deal →"))}</a>`
+        ? `<a href="${escapeHtml(affiliateHref)}" class="deal-link" target="_blank" rel="sponsored noopener" ${cardTrackAttrs}>${escapeHtml(tr("viewDealArrow", null, "Xem deal →"))}</a>`
         : deal.url && deal.url !== "#"
-          ? `<a href="${escapeHtml(deal.url)}" class="deal-link" target="_blank" rel="noopener">${escapeHtml(tr("viewDealArrow", null, "Xem deal →"))}</a>`
+          ? `<a href="${escapeHtml(deal.url)}" class="deal-link" target="_blank" rel="noopener" ${cardTrackAttrs}>${escapeHtml(tr("viewDealArrow", null, "Xem deal →"))}</a>`
           : `<a href="#" class="deal-link" data-placeholder="deal">${escapeHtml(tr("viewDealArrow", null, "Xem deal →"))}</a>`;
 
       return `
@@ -25025,6 +25321,49 @@ function bindEvents() {
     });
   }
 
+  // Sort dropdown, Profit-only toggle, Saved-only tab
+  const dealSort = document.getElementById("deal-sort");
+  if (dealSort) {
+    dealSort.addEventListener("change", (e) => {
+      state.sort = e.target.value || "default";
+      state.visibleDealsCount = DEALS_PAGE_SIZE;
+      SDNTracker.track("deals_sort_change", { sort: state.sort });
+      renderDeals();
+    });
+  }
+
+  const profitOnlyBtn = document.getElementById("profit-only-btn");
+  if (profitOnlyBtn) {
+    profitOnlyBtn.addEventListener("click", () => {
+      state.profitOnly = !state.profitOnly;
+      state.visibleDealsCount = DEALS_PAGE_SIZE;
+      syncSavedCounters();
+      SDNTracker.track("deals_filter_profit", { profit_only: state.profitOnly });
+      renderDeals();
+    });
+  }
+
+  const toggleSavedFilter = (scrollToDeals) => {
+    state.savedOnly = !state.savedOnly;
+    state.visibleDealsCount = DEALS_PAGE_SIZE;
+    syncSavedCounters();
+    SDNTracker.track("deals_filter_saved", { saved_only: state.savedOnly, saved_count: state.favorites.size });
+    renderDeals();
+    if (scrollToDeals) {
+      const dealsSection = document.getElementById("deals");
+      if (dealsSection) dealsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const savedOnlyBtn = document.getElementById("saved-only-btn");
+  if (savedOnlyBtn) {
+    savedOnlyBtn.addEventListener("click", () => toggleSavedFilter(false));
+  }
+  const headerSavedBtn = document.getElementById("header-saved-btn");
+  if (headerSavedBtn) {
+    headerSavedBtn.addEventListener("click", () => toggleSavedFilter(true));
+  }
+
   // Reset filters button
   const resetBtn = document.getElementById("reset-filters-btn");
   if (resetBtn) {
@@ -25032,13 +25371,38 @@ function bindEvents() {
       state.store = "all";
       state.category = "all";
       state.query = "";
+      state.sort = "default";
+      state.profitOnly = false;
+      state.savedOnly = false;
       state.visibleDealsCount = DEALS_PAGE_SIZE;
       if (searchInput) searchInput.value = "";
       if (clearBtn) clearBtn.hidden = true;
+      if (dealSort) dealSort.value = "default";
       syncFilterPillStates();
+      syncSavedCounters();
       renderDeals();
     });
   }
+
+  // Outbound click & UTM event tracking (never modifies href or interrupts navigation)
+  document.addEventListener("click", (e) => {
+    const tracked = e.target.closest('[data-track-event="outbound_click"]');
+    if (tracked) {
+      SDNTracker.track("outbound_click", {
+        deal_id: tracked.dataset.trackDealId || "",
+        jan: tracked.dataset.trackJan || "",
+        store: tracked.dataset.trackStore || "",
+        slot: tracked.dataset.trackSlot || "card",
+        is_affiliate: tracked.dataset.trackAffiliate === "1",
+        price: tracked.dataset.trackPrice ? Number(tracked.dataset.trackPrice) : null,
+        spread: tracked.dataset.trackSpread ? Number(tracked.dataset.trackSpread) : null,
+        utm_source: tracked.dataset.trackUtmSource || "sandealnhat",
+        utm_medium: tracked.dataset.trackUtmMedium || "referral",
+        utm_campaign: tracked.dataset.trackUtmCampaign || "",
+        utm_content: tracked.dataset.trackUtmContent || ""
+      });
+    }
+  });
 
   // Favorite toggle & jump-to-category & placeholder links (event delegation)
   document.addEventListener("click", (e) => {
@@ -25059,6 +25423,8 @@ function bindEvents() {
         showToast(tr("favAddedToast", null, "Đã lưu vào danh sách yêu thích."));
       }
       saveFavorites();
+      syncSavedCounters();
+      if (state.savedOnly) renderDeals();
       return;
     }
 
@@ -25129,7 +25495,15 @@ function bindEvents() {
 
   if (dealCopyBtn) {
     dealCopyBtn.addEventListener("click", async () => {
-      const url = window.location.href;
+      const shareUrl = new URL(window.location.href);
+      if (dealModalState.activeDealId) {
+        shareUrl.searchParams.set("utm_source", "sandealnhat");
+        shareUrl.searchParams.set("utm_medium", "share");
+        shareUrl.searchParams.set("utm_campaign", "deal_modal");
+        shareUrl.searchParams.set("utm_content", dealModalState.activeDealId);
+      }
+      const url = shareUrl.toString();
+      SDNTracker.track("share_deal_link", { deal_id: dealModalState.activeDealId || "" });
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(url);
@@ -25167,6 +25541,8 @@ function bindEvents() {
 
 document.addEventListener("DOMContentLoaded", () => {
   loadFavorites();
+  hydrateHeroAndDateStats();
+  syncSavedCounters();
   renderCarousel();
   renderQuickCategoriesAndFilters();
   renderDeals();
@@ -25177,6 +25553,8 @@ document.addEventListener("DOMContentLoaded", () => {
   startCarouselAutoplay();
 
   window.addEventListener("sandeal:langchange", () => {
+    hydrateHeroAndDateStats();
+    syncSavedCounters();
     renderCarousel();
     renderQuickCategoriesAndFilters();
     syncFilterPillStates();
